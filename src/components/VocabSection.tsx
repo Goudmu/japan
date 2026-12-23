@@ -514,8 +514,8 @@ export default function VocabSection({
         </div>
 
         {/* View Mode Switcher & Search Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div className="inline-flex flex-wrap bg-slate-100 p-1 rounded-xl self-start gap-1">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div className="flex md:inline-flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar bg-slate-100 p-1 rounded-xl gap-1">
             {(
               [
                 ['list', '📚 Daftar Kamus'],
@@ -528,7 +528,7 @@ export default function VocabSection({
                 key={mode}
                 type="button"
                 onClick={() => handleViewModeChange(mode)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   viewMode === mode
                     ? 'bg-white text-sakura-600 shadow-2xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -540,7 +540,7 @@ export default function VocabSection({
           </div>
 
           {viewMode === 'list' && (
-            <div className="relative w-full sm:w-72">
+            <div className="relative w-full md:w-64 xl:w-72">
               <input
                 type="text"
                 value={search}
@@ -555,8 +555,8 @@ export default function VocabSection({
           )}
         </div>
 
-        {/* Main Category Tabs */}
-        <div className="flex flex-wrap gap-2">
+        {/* Main Category Tabs (Scrollable on HP, wrapped on Tablet/Laptop) */}
+        <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-0.5 md:pb-0">
           {mainPills.map((p) => {
             const active = mainCat === p.id;
             return (
@@ -564,7 +564,7 @@ export default function VocabSection({
                 key={p.id}
                 type="button"
                 onClick={() => applyCategoryChange(p.id, 'all')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                   active
                     ? 'bg-indigojp-700 text-white border-indigojp-700 shadow-2xs'
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigojp-50 hover:text-indigojp-700'
@@ -576,8 +576,8 @@ export default function VocabSection({
           })}
         </div>
 
-        {/* Subcategory Filter Pills */}
-        <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+        {/* Subcategory Filter Pills (Scrollable strip on HP, wrapped on Tablet/Laptop) */}
+        <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-1.5 pt-2 border-t border-slate-100 pb-0.5 md:pb-0">
           {subPills.map((p) => {
             const active = subCat === p.id;
             return (
@@ -585,7 +585,7 @@ export default function VocabSection({
                 key={p.id}
                 type="button"
                 onClick={() => applyCategoryChange(mainCat, p.id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-all cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-all cursor-pointer ${
                   active
                     ? 'bg-sakura-600 text-white border-sakura-600'
                     : 'bg-white text-slate-600 border-slate-200 hover:bg-sakura-50 hover:text-sakura-700 hover:border-sakura-200'
@@ -636,7 +636,7 @@ export default function VocabSection({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 xl:gap-3">
                     {group.items.map((v) => {
                       const mastered = vocabMastered.has(v.id);
                       return (

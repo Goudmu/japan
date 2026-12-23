@@ -93,8 +93,8 @@ export default function BunpouSection({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-0.5 md:pb-0">
             {pills.map((p) => {
               const active = category === p.id;
               return (
@@ -102,7 +102,7 @@ export default function BunpouSection({
                   key={p.id}
                   type="button"
                   onClick={() => setCategory(p.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                  className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     active
                       ? 'bg-indigojp-700 text-white border-indigojp-700 shadow-2xs'
                       : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigojp-50 hover:text-indigojp-700'
@@ -113,7 +113,7 @@ export default function BunpouSection({
               );
             })}
           </div>
-          <div className="relative w-full sm:w-64 shrink-0">
+          <div className="relative w-full md:w-64 shrink-0">
             <input
               type="text"
               value={search}
@@ -151,7 +151,7 @@ export default function BunpouSection({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:gap-5">
                   {group.filteredItems.map((item) => {
                     const mastered = bunpouMastered.has(item.id);
                     return (

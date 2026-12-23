@@ -160,13 +160,18 @@ export default function AccountModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 my-auto space-y-5"
+        className="bg-white rounded-t-3xl md:rounded-3xl max-w-md xl:max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 pb-7 md:p-6 xl:p-7 shadow-2xl border-t md:border border-slate-200 md:my-auto space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Mobile Bottom-Sheet Drag Indicator */}
+        <div className="md:hidden flex justify-center -mt-1 pb-1">
+          <div className="w-10 h-1.5 rounded-full bg-slate-200" />
+        </div>
+
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-3">
           <div>

@@ -26,18 +26,18 @@ export default function RoadmapSection({
     : 0;
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-4 md:space-y-6">
       {/* Hero / Progress Overview Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 xl:p-6 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4">
           <div>
             <span className="inline-block px-2.5 py-1 rounded-full bg-sakura-50 text-sakura-700 text-xs font-semibold mb-2">
               Target 12 Minggu • 4 Fase
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+            <h2 className="text-lg sm:text-xl xl:text-2xl font-bold text-slate-900">
               Roadmap Belajar JLPT N5
             </h2>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Centang materi yang sudah kamu kuasai. Progres tersimpan otomatis
               di perangkatmu.
             </p>
@@ -45,15 +45,15 @@ export default function RoadmapSection({
           <button
             type="button"
             onClick={() => setShowResetModal(true)}
-            className="self-start sm:self-center px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-sakura-50 hover:text-sakura-700 hover:border-sakura-200 transition-colors cursor-pointer"
+            className="self-start sm:self-center px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-sakura-50 hover:text-sakura-700 hover:border-sakura-200 transition-colors cursor-pointer shrink-0"
           >
             ↺ Reset Progres
           </button>
         </div>
 
-        {/* Progress Bar */}
-        <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-          <div className="flex items-center justify-between text-sm mb-2">
+        {/* Progress Bar + Laptop Phase Summary Strip */}
+        <div className="bg-slate-50 rounded-xl p-3.5 sm:p-4 border border-slate-100 space-y-3">
+          <div className="flex items-center justify-between text-xs sm:text-sm">
             <span className="font-semibold text-slate-700">
               Progres Keseluruhan
             </span>
@@ -61,17 +61,41 @@ export default function RoadmapSection({
               {doneCount}/{TOTAL_ROADMAP_ITEMS} Materi ({percent}%)
             </span>
           </div>
-          <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div className="w-full h-2.5 sm:h-3 bg-slate-200 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-indigojp-600 to-sakura-600 rounded-full transition-all duration-500"
               style={{ width: `${percent}%` }}
             />
           </div>
+          <div className="hidden xl:grid grid-cols-4 gap-2.5 pt-1">
+            {ROADMAP_DATA.map((phase) => {
+              const pDone = phase.items.filter((it) =>
+                roadmapDone.has(it.id)
+              ).length;
+              const pTotal = phase.items.length;
+              const done = pDone === pTotal;
+              return (
+                <div
+                  key={`summary-${phase.id}`}
+                  className={`rounded-xl px-3 py-2 border text-xs flex items-center justify-between ${
+                    done
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                      : 'bg-white border-slate-200/80 text-slate-700'
+                  }`}
+                >
+                  <span className="font-bold">{phase.phase}</span>
+                  <span className="font-semibold">
+                    {pDone}/{pTotal}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Phases Container */}
-      <div className="space-y-4">
+      {/* Phases Container: 1-col on HP, 2-col board on Tablet & Laptop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:gap-5 items-start">
         {ROADMAP_DATA.map((phase) => {
           const pDone = phase.items.filter((it) =>
             roadmapDone.has(it.id)
@@ -152,16 +176,19 @@ export default function RoadmapSection({
         })}
       </div>
 
-      {/* Custom Reset Modal */}
+      {/* Custom Reset Modal (Bottom Sheet on HP, Centered on Tablet/Laptop) */}
       {showResetModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-4"
           onClick={() => setShowResetModal(false)}
         >
           <div
-            className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200"
+            className="bg-white rounded-t-3xl md:rounded-2xl max-w-sm w-full p-6 pb-8 md:pb-6 shadow-xl border-t md:border border-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="md:hidden flex justify-center -mt-2 mb-3">
+              <div className="w-10 h-1.5 rounded-full bg-slate-200" />
+            </div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">
               Reset Progres Roadmap?
             </h3>

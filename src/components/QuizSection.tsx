@@ -331,12 +331,12 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
               </div>
             </div>
 
-            {/* Type Filter Pills */}
+            {/* Type Filter Pills (Scrollable strip on HP, wrapped on Tablet/Laptop) */}
             <div className="pt-3 border-t border-slate-100 space-y-2">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Filter Tipe Soal
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-0.5 md:pb-0">
                 {(
                   [
                     ['all', '✨ Semua Tipe (Campuran)'],
@@ -352,7 +352,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                       key={t}
                       type="button"
                       onClick={() => setTypeFilter(t)}
-                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                      className={`whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                         active
                           ? 'bg-indigojp-700 text-white border-indigojp-700 shadow-2xs'
                           : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigojp-50 hover:text-indigojp-700'
@@ -366,8 +366,8 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
             </div>
           </div>
 
-          {/* Topic Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Topic Cards Grid: 1-col on HP, 2-col on Tablet, 3-col on Laptop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {/* Mixed All Topics Card */}
             <div className="bg-gradient-to-br from-indigojp-800 to-indigojp-900 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4 border border-indigojp-700">
               <div className="space-y-2">
@@ -445,7 +445,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
 
       {/* ACTIVE QUIZ RUNNER */}
       {screen === 'active' && currentQuestion && (
-        <div className="max-w-2xl mx-auto space-y-5">
+        <div className="max-w-2xl xl:max-w-3xl mx-auto space-y-5">
           <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
             {/* Top Status Row */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">

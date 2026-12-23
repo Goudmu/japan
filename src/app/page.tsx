@@ -24,8 +24,10 @@ import AccountModal, {
   type AuthActionResult,
   type SyncState,
 } from '@/components/AccountModal';
-
-type TabKey = 'roadmap' | 'aksara' | 'kanji' | 'kosakata' | 'bunpou' | 'kuis';
+import AppShell, {
+  type NavTabItem,
+  type TabKey,
+} from '@/components/AppShell';
 
 interface ProgressSnapshot {
   roadmapDone: string[];
@@ -597,179 +599,106 @@ export default function NihongoN5Page() {
     }
   };
 
-  const roadmapPercent = useMemo(() => {
-    const done = ROADMAP_DATA.reduce(
-      (sum, phase) =>
-        sum + phase.items.filter((it) => roadmapDone.has(it.id)).length,
-      0
-    );
-    return TOTAL_ROADMAP_ITEMS
-      ? Math.round((done / TOTAL_ROADMAP_ITEMS) * 100)
-      : 0;
-  }, [roadmapDone]);
+  const roadmapDoneCount = useMemo(
+    () =>
+      ROADMAP_DATA.reduce(
+        (sum, phase) =>
+          sum + phase.items.filter((it) => roadmapDone.has(it.id)).length,
+        0
+      ),
+    [roadmapDone]
+  );
 
-  const statusDotClass = (() => {
-    if (!account) return cloudEnabled ? 'bg-amber-400' : 'bg-slate-400';
-    if (syncState === 'syncing') return 'bg-amber-400 animate-pulse';
-    if (syncState === 'error') return 'bg-sakura-500';
-    return 'bg-emerald-500';
-  })();
+  const roadmapPercent = TOTAL_ROADMAP_ITEMS
+    ? Math.round((roadmapDoneCount / TOTAL_ROADMAP_ITEMS) * 100)
+    : 0;
 
-  const navTabs: {
-    key: TabKey;
-    icon: string;
-    label: string;
-    badge?: number;
-    badgeTone?: 'sakura' | 'indigo';
-  }[] = [
-    { key: 'roadmap', icon: '🗺️', label: 'Roadmap' },
-    { key: 'aksara', icon: 'あ', label: 'Aksara' },
+  const navTabs: NavTabItem[] = [
+    {
+      key: 'roadmap',
+      icon: '🗺️',
+      label: 'Roadmap',
+      shortLabel: 'Roadmap',
+      description: 'Target 12 minggu • 4 fase belajar terstruktur',
+      progressLabel: `${roadmapDoneCount}/${TOTAL_ROADMAP_ITEMS} selesai`,
+    },
+    {
+      key: 'aksara',
+      icon: 'あ',
+      label: 'Aksara',
+      shortLabel: 'Aksara',
+      description: 'Tabel Gojuon Hiragana & Katakana dengan audio',
+      progressLabel: 'Hiragana & Katakana',
+    },
     {
       key: 'kanji',
       icon: '漢',
       label: 'Kanji N5',
+      shortLabel: 'Kanji',
+      description: 'Daftar kanji, flashcard 3D, kuis & latihan menulis',
       badge: ALL_KANJI_LIST.length,
       badgeTone: 'sakura',
+      progressLabel: `${kanjiMastered.size}/${ALL_KANJI_LIST.length} hafal`,
     },
     {
       key: 'kosakata',
       icon: '📖',
       label: 'Kosakata',
+      shortLabel: 'Kata',
+      description: 'Kamus kosakata N5, flashcard, kuis & menulis',
       badge: ALL_VOCAB_LIST.length,
       badgeTone: 'indigo',
+      progressLabel: `${vocabMastered.size}/${ALL_VOCAB_LIST.length} hafal`,
     },
     {
       key: 'bunpou',
       icon: '📘',
       label: 'Tata Bahasa',
+      shortLabel: 'Bunpou',
+      description: 'Pola kalimat, partikel & contoh percakapan',
       badge: ALL_BUNPOU_LIST.length,
       badgeTone: 'sakura',
+      progressLabel: `${bunpouMastered.size}/${ALL_BUNPOU_LIST.length} hafal`,
     },
     {
       key: 'kuis',
       icon: '✍️',
       label: 'Latihan Soal',
+      shortLabel: 'Kuis',
+      description: '4 tipe soal interaktif lintas 9 topik JLPT N5',
       badge: TOTAL_QUIZ_COUNT,
       badgeTone: 'indigo',
+      progressLabel: 'Furigana, Isian, Susun, Dialog',
     },
   ];
 
   return (
     <>
-      {/* ================= HEADER & NAVIGATION ================= */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16">
-            {/* Brand Logo */}
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-sakura-600 text-white flex items-center justify-center font-jp font-bold text-xl shadow-sm">
-                日
-              </div>
-              <div>
-                <h1 className="font-bold text-slate-900 text-base sm:text-lg leading-tight tracking-tight">
-                  Nihongo <span className="text-sakura-600">N5</span>
-                </h1>
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
-                  Panduan &amp; Roadmap JLPT N5
-                </p>
-              </div>
-            </div>
-
-            {/* Right Controls */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              {/* Global Progress Pill (Desktop) */}
-              <div className="hidden md:flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-full px-4 py-1.5">
-                <span className="text-xs font-medium text-slate-600">
-                  Progres Roadmap
-                </span>
-                <div className="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-sakura-600 rounded-full transition-all duration-500"
-                    style={{ width: `${roadmapPercent}%` }}
-                  />
-                </div>
-                <span className="text-xs font-bold text-indigojp-700">
-                  {roadmapPercent}%
-                </span>
-              </div>
-
-              {/* Sound Mute/Unmute Toggle */}
-              <button
-                type="button"
-                onClick={toggleSoundMuted}
-                title="Matikan / nyalakan suara pelafalan"
-                aria-label="Matikan atau nyalakan suara pelafalan"
-                className={`flex items-center gap-1.5 border rounded-full px-3 py-1.5 transition-all shadow-2xs text-xs font-semibold cursor-pointer ${
-                  soundMuted
-                    ? 'bg-sakura-50 hover:bg-sakura-100 border-sakura-200 text-sakura-700'
-                    : 'bg-white hover:bg-indigojp-50/70 border-slate-200 hover:border-indigojp-200 text-slate-700'
-                }`}
-              >
-                <span>{soundMuted ? '🔇' : '🔊'}</span>
-                <span className="hidden sm:inline">
-                  {soundMuted ? 'Mati' : 'Suara'}
-                </span>
-              </button>
-
-              {/* Account & Cloud Sync Button */}
-              <button
-                type="button"
-                onClick={() => setAccountModalOpen(true)}
-                className="flex items-center gap-2 bg-white hover:bg-indigojp-50/70 border border-slate-200 hover:border-indigojp-200 rounded-full px-3 sm:px-3.5 py-1.5 transition-all shadow-2xs cursor-pointer"
-              >
-                <span className={`w-2 h-2 rounded-full ${statusDotClass}`} />
-                <span className="text-xs font-semibold text-slate-700 max-w-[110px] sm:max-w-[150px] truncate">
-                  {account
-                    ? account.displayName || account.email
-                    : cloudEnabled
-                      ? 'Masuk / Sinkron'
-                      : 'Akun (Lokal)'}
-                </span>
-                <span className="text-xs text-indigojp-600">☁️</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Main Tab Navigation */}
-          <nav
-            aria-label="Navigasi Utama"
-            className="flex gap-1 overflow-x-auto no-scrollbar -mb-px pt-1"
-          >
-            {navTabs.map((tab) => {
-              const active = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={`whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
-                    active
-                      ? 'border-sakura-600 text-sakura-600'
-                      : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
-                  }`}
-                >
-                  <span>{tab.icon}</span>
-                  <span>{tab.label}</span>
-                  {tab.badge !== undefined && (
-                    <span
-                      className={`text-[11px] px-1.5 py-0.5 rounded-full font-bold ${
-                        tab.badgeTone === 'sakura'
-                          ? 'bg-sakura-50 text-sakura-600'
-                          : 'bg-indigojp-50 text-indigojp-700'
-                      }`}
-                    >
-                      {tab.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </header>
-
-      {/* ================= MAIN CONTENT ================= */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <AppShell
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        navTabs={navTabs}
+        roadmapPercent={roadmapPercent}
+        stats={{
+          roadmapDone: roadmapDoneCount,
+          roadmapTotal: TOTAL_ROADMAP_ITEMS,
+          kanjiDone: kanjiMastered.size,
+          kanjiTotal: ALL_KANJI_LIST.length,
+          vocabDone: vocabMastered.size,
+          vocabTotal: ALL_VOCAB_LIST.length,
+          bunpouDone: bunpouMastered.size,
+          bunpouTotal: ALL_BUNPOU_LIST.length,
+        }}
+        soundMuted={soundMuted}
+        onToggleSound={toggleSoundMuted}
+        account={account}
+        cloudEnabled={cloudEnabled}
+        syncState={syncState}
+        lastSyncedAt={lastSyncedAt}
+        onOpenAccountModal={() => setAccountModalOpen(true)}
+        toastMsg={toastMsg}
+        toastVisible={toastVisible}
+      >
         {activeTab === 'roadmap' && (
           <RoadmapSection
             roadmapDone={roadmapDone}
@@ -805,15 +734,7 @@ export default function NihongoN5Page() {
         )}
 
         {activeTab === 'kuis' && <QuizSection speakJP={speakJP} />}
-      </main>
-
-      {/* ================= FOOTER ================= */}
-      <footer className="border-t border-slate-200 bg-white py-5 mt-8">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
-          Nihongo N5 • Belajar Bahasa Jepang Mandiri dengan Terstruktur •
-          頑張ってね！(Ganbatte ne!)
-        </div>
-      </footer>
+      </AppShell>
 
       {/* ================= ACCOUNT & SYNC MODAL ================= */}
       <AccountModal
@@ -836,19 +757,6 @@ export default function NihongoN5Page() {
         onManualSync={handleManualSync}
         onCopyUid={handleCopyUid}
       />
-
-      {/* ================= TOAST NOTIFICATION ================= */}
-      <div
-        role="status"
-        aria-live="polite"
-        className={`fixed bottom-5 right-5 z-50 transform transition-all duration-300 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg pointer-events-none ${
-          toastVisible
-            ? 'translate-y-0 opacity-100'
-            : 'translate-y-20 opacity-0'
-        }`}
-      >
-        {toastMsg || 'Notifikasi'}
-      </div>
     </>
   );
 }

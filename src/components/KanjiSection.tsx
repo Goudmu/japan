@@ -411,8 +411,8 @@ export default function KanjiSection({
         </div>
 
         {/* View Mode Switcher & Search Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div className="inline-flex flex-wrap bg-slate-100 p-1 rounded-xl self-start gap-1">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div className="flex md:inline-flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar bg-slate-100 p-1 rounded-xl gap-1">
             {(
               [
                 ['group', '🗂️ Tampilan Kelompok'],
@@ -425,7 +425,7 @@ export default function KanjiSection({
                 key={mode}
                 type="button"
                 onClick={() => handleViewModeChange(mode)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   viewMode === mode
                     ? 'bg-white text-sakura-600 shadow-2xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -437,7 +437,7 @@ export default function KanjiSection({
           </div>
 
           {viewMode === 'group' && (
-            <div className="relative w-full sm:w-72">
+            <div className="relative w-full md:w-64 xl:w-72">
               <input
                 type="text"
                 value={search}
@@ -452,8 +452,8 @@ export default function KanjiSection({
           )}
         </div>
 
-        {/* 7 Category Filter Pills */}
-        <div className="flex flex-wrap gap-2">
+        {/* 7 Category Filter Pills (Scrollable strip on HP, wrapped on Tablet/Laptop) */}
+        <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-0.5 md:pb-0">
           {categoryPills.map((p) => {
             const active = category === p.id;
             return (
@@ -461,7 +461,7 @@ export default function KanjiSection({
                 key={p.id}
                 type="button"
                 onClick={() => handleCategoryChange(p.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                   active
                     ? 'bg-indigojp-700 text-white border-indigojp-700 shadow-2xs'
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigojp-50 hover:text-indigojp-700'
@@ -507,7 +507,7 @@ export default function KanjiSection({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
                     {group.filteredItems.map((item) => {
                       const mastered = kanjiMastered.has(item.k);
                       return (
