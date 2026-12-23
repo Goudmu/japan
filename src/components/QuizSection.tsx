@@ -1,0 +1,1093 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import {
+  QUIZ_TOPIC_GROUPS,
+  QUIZ_TYPE_META,
+  buildQuestionsForTopic,
+  getAllQuizItems,
+  type QuizQuestion,
+  type QuizQuestionType,
+  type QuizTypeFilter,
+} from '@/data/quiz';
+import { hasKanji, shuffleArray } from '@/lib/utils';
+import FuriganaText from './FuriganaText';
+
+type QuizScreen = 'lobby' | 'active' | 'result';
+type QuizLengthMode = '10' | 'all';
+
+interface TokenItem {
+  id: number;
+  text: string;
+}
+
+interface MissedItem {
+  q: QuizQuestion;
+  userAnswer: string;
+}
+
+type TypeStatsMap = Record<QuizQuestionType, { correct: number; total: number }>;
+
+function emptyTypeStats(): TypeStatsMap {
+  return {
+    furigana: { correct: 0, total: 0 },
+    grammar: { correct: 0, total: 0 },
+    arrange: { correct: 0, total: 0 },
+    dialog: { correct: 0, total: 0 },
+  };
+}
+
+interface QuizSectionProps {
+  speakJP: (text: string) => void;
+}
+
+export default function QuizSection({ speakJP }: QuizSectionProps) {
+  const [screen, setScreen] = useState<QuizScreen>('lobby');
+  const [typeFilter, setTypeFilter] = useState<QuizTypeFilter>('all');
+  const [lengthMode, setLengthMode] = useState<QuizLengthMode>('10');
+  const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
+
+  // Active session state
+  const [queue, setQueue] = useState<QuizQuestion[]>([]);
+  const [idx, setIdx] = useState(0);
+  const [score, setScore] = useState(0);
+  const [locked, setLocked] = useState(false);
+  const [lastIsCorrect, setLastIsCorrect] = useState<boolean | null>(null);
+  const [selectedChoiceIdx, setSelectedChoiceIdx] = useState<number | null>(
+    null
+  );
+  const [missed, setMissed] = useState<MissedItem[]>([]);
+  const [typeStats, setTypeStats] = useState<TypeStatsMap>(emptyTypeStats);
+
+  // Arrange state
+  const [arrangePool, setArrangePool] = useState<TokenItem[]>([]);
+  const [arrangePicked, setArrangePicked] = useState<number[]>([]);
+  const [arrangeFuriganaMode, setArrangeFuriganaMode] = useState(false);
+  const [arrangeRevealedIds, setArrangeRevealedIds] = useState<Set<number>>(
+    () => new Set()
+  );
+
+  // Dialog state
+  const [dialogBank, setDialogBank] = useState<TokenItem[]>([]);
+  const [dialogSlots, setDialogSlots] = useState<
+    [number | null, number | null, number | null]
+  >([null, null, null]);
+  const [dialogActiveSlot, setDialogActiveSlot] = useState(0);
+  const [dialogShowFurigana, setDialogShowFurigana] = useState(false);
+  const [dialogShowTranslation, setDialogShowTranslation] = useState(false);
+
+  const currentQuestion = queue[idx] ?? null;
+
+  const prepareQuestionState = (q: QuizQuestion | undefined) => {
+    setLocked(false);
+    setLastIsCorrect(null);
+    setSelectedChoiceIdx(null);
+
+    if (!q) return;
+
+    if (q.type === 'arrange') {
+      setArrangePool(
+        shuffleArray(q.tokens.map((text, i) => ({ id: i, text })))
+      );
+      setArrangePicked([]);
+      setArrangeFuriganaMode(false);
+      setArrangeRevealedIds(new Set());
+    } else if (q.type === 'dialog') {
+      const rawBank = [...q.answers, ...q.distractors].map((text, i) => ({
+        id: i,
+        text,
+      }));
+      setDialogBank(shuffleArray(rawBank));
+      setDialogSlots([null, null, null]);
+      setDialogActiveSlot(0);
+    }
+  };
+
+  const startTopicQuiz = (topicId: string) => {
+    setActiveTopicId(topicId);
+    let pool: QuizQuestion[] = [];
+    if (topicId === 'all') {
+      pool = getAllQuizItems(typeFilter);
+    } else {
+      const grp = QUIZ_TOPIC_GROUPS.find((g) => g.id === topicId);
+      if (!grp) return;
+      pool = buildQuestionsForTopic(grp, typeFilter);
+    }
+
+    const shuffled = shuffleArray(pool);
+    const nextQueue = lengthMode === '10' ? shuffled.slice(0, 10) : shuffled;
+    setQueue(nextQueue);
+    setIdx(0);
+    setScore(0);
+    setMissed([]);
+    setTypeStats(emptyTypeStats());
+    prepareQuestionState(nextQueue[0]);
+    setScreen('active');
+  };
+
+  const recordOutcome = (
+    q: QuizQuestion,
+    isCorrect: boolean,
+    userAnswer: string
+  ) => {
+    setLocked(true);
+    setLastIsCorrect(isCorrect);
+    setTypeStats((prev) => ({
+      ...prev,
+      [q.type]: {
+        total: prev[q.type].total + 1,
+        correct: prev[q.type].correct + (isCorrect ? 1 : 0),
+      },
+    }));
+    if (isCorrect) {
+      setScore((s) => s + 1);
+    } else {
+      setMissed((prev) => [...prev, { q, userAnswer }]);
+    }
+    speakJP(q.fullJp);
+  };
+
+  const handleChoiceAnswer = (choiceIdx: number) => {
+    if (locked || !currentQuestion) return;
+    if (
+      currentQuestion.type !== 'furigana' &&
+      currentQuestion.type !== 'grammar'
+    ) {
+      return;
+    }
+    setSelectedChoiceIdx(choiceIdx);
+    const isCorrect = choiceIdx === currentQuestion.answerIdx;
+    recordOutcome(currentQuestion, isCorrect, currentQuestion.options[choiceIdx]);
+  };
+
+  // Arrange handlers
+  const toggleArrangeChipFurigana = (tokenId: number) => {
+    setArrangeRevealedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(tokenId)) next.delete(tokenId);
+      else next.add(tokenId);
+      return next;
+    });
+  };
+
+  const handlePickArrangeToken = (poolIdx: number) => {
+    if (locked) return;
+    const tok = arrangePool[poolIdx];
+    if (!tok) return;
+    if (arrangeFuriganaMode && hasKanji(tok.text)) {
+      toggleArrangeChipFurigana(tok.id);
+      return;
+    }
+    if (!arrangePicked.includes(poolIdx)) {
+      setArrangePicked((prev) => [...prev, poolIdx]);
+    }
+  };
+
+  const handleRemoveArrangeToken = (slotPos: number) => {
+    if (locked) return;
+    const poolIdx = arrangePicked[slotPos];
+    const tok = arrangePool[poolIdx];
+    if (arrangeFuriganaMode && tok && hasKanji(tok.text)) {
+      toggleArrangeChipFurigana(tok.id);
+      return;
+    }
+    setArrangePicked((prev) => prev.filter((_, i) => i !== slotPos));
+  };
+
+  const handleSubmitArrange = () => {
+    if (locked || !currentQuestion || currentQuestion.type !== 'arrange') return;
+    if (arrangePicked.length < currentQuestion.tokens.length) return;
+    const userSentence = arrangePicked
+      .map((i) => arrangePool[i].text)
+      .join('');
+    const isCorrect = currentQuestion.validSentences.includes(userSentence);
+    recordOutcome(currentQuestion, isCorrect, userSentence);
+  };
+
+  // Dialog handlers
+  const handleSelectDialogBlank = (slotIdx: number) => {
+    if (locked) return;
+    setDialogSlots((prev) => {
+      if (prev[slotIdx] === null) return prev;
+      const next: [number | null, number | null, number | null] = [...prev];
+      next[slotIdx] = null;
+      return next;
+    });
+    setDialogActiveSlot(slotIdx);
+  };
+
+  const handlePickDialogToken = (bankId: number) => {
+    if (locked) return;
+    const next: [number | null, number | null, number | null] = [...dialogSlots];
+    let targetSlot = dialogActiveSlot;
+    if (next[targetSlot] !== null) {
+      const firstEmpty = next.findIndex((x) => x === null);
+      if (firstEmpty !== -1) targetSlot = firstEmpty;
+    }
+    next[targetSlot] = bankId;
+    setDialogSlots(next);
+    const nextEmpty = next.findIndex((x) => x === null);
+    if (nextEmpty !== -1) setDialogActiveSlot(nextEmpty);
+  };
+
+  const handleUndoDialogToken = () => {
+    if (locked) return;
+    const next: [number | null, number | null, number | null] = [...dialogSlots];
+    for (let i = 2; i >= 0; i--) {
+      if (next[i] !== null) {
+        next[i] = null;
+        setDialogSlots(next);
+        setDialogActiveSlot(i);
+        break;
+      }
+    }
+  };
+
+  const handleSubmitDialog = () => {
+    if (locked || !currentQuestion || currentQuestion.type !== 'dialog') return;
+    if (dialogSlots.some((x) => x === null)) return;
+    const userAnswers = dialogSlots.map((id) => {
+      const tok = dialogBank.find((t) => t.id === id);
+      return tok ? tok.text : '';
+    });
+    const isCorrect = userAnswers.every(
+      (ans, i) => ans === currentQuestion.answers[i]
+    );
+    recordOutcome(
+      currentQuestion,
+      isCorrect,
+      userAnswers.map((a, i) => `(${i + 1}) ${a}`).join(', ')
+    );
+  };
+
+  const handleNextQuestion = () => {
+    const nextIdx = idx + 1;
+    if (nextIdx >= queue.length) {
+      setScreen('result');
+    } else {
+      setIdx(nextIdx);
+      prepareQuestionState(queue[nextIdx]);
+    }
+  };
+
+  // Lobby counts
+  const allFilteredCount = useMemo(
+    () => getAllQuizItems(typeFilter).length,
+    [typeFilter]
+  );
+  const allSessionCount =
+    lengthMode === '10' ? Math.min(10, allFilteredCount) : allFilteredCount;
+
+  const resultTotal = queue.length;
+  const resultPct = resultTotal ? Math.round((score / resultTotal) * 100) : 0;
+  const activeTopicObj = QUIZ_TOPIC_GROUPS.find((g) => g.id === activeTopicId);
+
+  return (
+    <section className="space-y-6">
+      {/* LOBBY VIEW */}
+      {screen === 'lobby' && (
+        <div className="space-y-6">
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold">
+                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik • 4 Tipe Soal
+                  </span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  Latihan Soal Interaktif JLPT N5
+                </h2>
+                <p className="text-sm text-slate-600 mt-0.5">
+                  Pilih kelompok topik, tipe soal, serta jumlah soal (10 acak
+                  atau full semua). Klik kanji pada soal untuk memunculkan
+                  furigana.
+                </p>
+              </div>
+
+              <div className="inline-flex bg-slate-100 p-1 rounded-xl self-start md:self-center shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setLengthMode('10')}
+                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    lengthMode === '10'
+                      ? 'bg-white text-sakura-600 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  🎲 10 Soal Acak
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLengthMode('all')}
+                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    lengthMode === 'all'
+                      ? 'bg-white text-sakura-600 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  📚 Full Semua Soal
+                </button>
+              </div>
+            </div>
+
+            {/* Type Filter Pills */}
+            <div className="pt-3 border-t border-slate-100 space-y-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Filter Tipe Soal
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    ['all', '✨ Semua Tipe (Campuran)'],
+                    ['furigana', '🔤 1. Tebak Furigana'],
+                    ['grammar', '🧩 2. Tata Bahasa (Isian)'],
+                    ['arrange', '🧱 3. Susun Kalimat (ID → JP)'],
+                    ['dialog', '💬 4. Percakapan (Dialog)'],
+                  ] as const
+                ).map(([t, label]) => {
+                  const active = typeFilter === t;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setTypeFilter(t)}
+                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                        active
+                          ? 'bg-indigojp-700 text-white border-indigojp-700 shadow-2xs'
+                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigojp-50 hover:text-indigojp-700'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Topic Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Mixed All Topics Card */}
+            <div className="bg-gradient-to-br from-indigojp-800 to-indigojp-900 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4 border border-indigojp-700">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl">
+                    🎯
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+                    {allFilteredCount} Soal Tersedia
+                  </span>
+                </div>
+                <h3 className="text-base font-bold">Semua Topik (Campuran)</h3>
+                <p className="text-xs text-indigojp-200">
+                  Latihan acak lintas 9 kelompok kosakata &amp; tata bahasa N5.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => startTopicQuiz('all')}
+                className="w-full py-2.5 px-4 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+              >
+                Mulai ({allSessionCount} Soal) →
+              </button>
+            </div>
+
+            {QUIZ_TOPIC_GROUPS.map((g) => {
+              const avail = buildQuestionsForTopic(g, typeFilter).length;
+              const sessionCount =
+                lengthMode === '10' ? Math.min(10, avail) : avail;
+              return (
+                <div
+                  key={g.id}
+                  className="bg-white rounded-2xl border border-slate-200 hover:border-indigojp-300 p-5 shadow-sm flex flex-col justify-between gap-4 transition-all"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="w-10 h-10 rounded-xl bg-indigojp-50 flex items-center justify-center text-xl">
+                        {g.icon}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">
+                        {avail} Soal
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      {g.title}
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-500">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        🔤 {g.furigana.length}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        🧩 {g.grammar.length}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        🧱 {g.arrange.length}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        💬 {g.dialog.length}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => startTopicQuiz(g.id)}
+                    className="w-full py-2.5 px-4 rounded-xl bg-indigojp-50 hover:bg-indigojp-700 text-indigojp-700 hover:text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    Mulai ({sessionCount} Soal) →
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ACTIVE QUIZ RUNNER */}
+      {screen === 'active' && currentQuestion && (
+        <div className="max-w-2xl mx-auto space-y-5">
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+            {/* Top Status Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <button
+                type="button"
+                onClick={() => setScreen('lobby')}
+                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+              >
+                ← Pilih Topik
+              </button>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="px-2.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700 font-bold">
+                  {currentQuestion.topicTitle}
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-sakura-50 text-sakura-700 font-bold">
+                  {QUIZ_TYPE_META[currentQuestion.type].label}
+                </span>
+                <span className="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-bold">
+                  Soal {idx + 1} / {queue.length}
+                </span>
+                <span className="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+                  Skor: {score}
+                </span>
+              </div>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-indigojp-600 to-sakura-600 rounded-full transition-all duration-300"
+                style={{
+                  width: `${
+                    queue.length ? Math.round((idx / queue.length) * 100) : 0
+                  }%`,
+                }}
+              />
+            </div>
+
+            {/* Interactive Furigana Tip */}
+            <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-500 bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2">
+              <span>
+                💡 Ketuk kosakata berkanji (bergaris titik) untuk
+                memunculkan/menyembunyikan furigana kecil.
+              </span>
+            </div>
+
+            {/* TYPE 1 & 2: FURIGANA / GRAMMAR */}
+            {(currentQuestion.type === 'furigana' ||
+              currentQuestion.type === 'grammar') && (
+              <div key={currentQuestion.uid} className="space-y-4">
+                <p className="text-xs sm:text-sm font-semibold text-slate-500">
+                  {currentQuestion.type === 'furigana'
+                    ? 'Pilih cara baca (furigana) yang tepat untuk kata bergaris bawah:'
+                    : 'Pilih partikel / bentuk tata bahasa yang tepat untuk melengkapi kalimat:'}
+                </p>
+                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 font-jp text-xl sm:text-2xl font-bold text-slate-900 leading-loose text-center">
+                  <FuriganaText
+                    text={currentQuestion.promptHtml}
+                    skipUnderlined={currentQuestion.type === 'furigana'}
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {currentQuestion.options.map((opt, optIdx) => {
+                    let style =
+                      'border-slate-200 bg-white hover:bg-indigojp-50 hover:border-indigojp-300 text-slate-800';
+                    if (locked) {
+                      if (optIdx === currentQuestion.answerIdx) {
+                        style =
+                          'border-emerald-500 bg-emerald-50 text-emerald-800';
+                      } else if (
+                        optIdx === selectedChoiceIdx &&
+                        !lastIsCorrect
+                      ) {
+                        style = 'border-sakura-500 bg-sakura-50 text-sakura-700';
+                      }
+                    }
+                    return (
+                      <button
+                        key={`${currentQuestion.uid}-opt-${optIdx}`}
+                        type="button"
+                        disabled={locked}
+                        onClick={() => handleChoiceAnswer(optIdx)}
+                        className={`py-3.5 px-4 rounded-xl border-2 font-jp font-bold text-base sm:text-lg transition-all text-left flex items-center gap-3 cursor-pointer disabled:cursor-default ${style}`}
+                      >
+                        <span className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-sans font-bold flex items-center justify-center shrink-0">
+                          {String.fromCharCode(65 + optIdx)}
+                        </span>
+                        <span>{opt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* TYPE 3: ARRANGE SENTENCE (ID -> JP) */}
+            {currentQuestion.type === 'arrange' && (
+              <div key={currentQuestion.uid} className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-500">
+                    Susun potongan kata Jepang untuk kalimat berikut:
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setArrangeFuriganaMode((m) => !m)}
+                    className={`px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                      arrangeFuriganaMode
+                        ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-indigojp-50'
+                    }`}
+                  >
+                    🔍 Mode Klik Furigana:{' '}
+                    {arrangeFuriganaMode ? 'AKTIF' : 'OFF'}
+                  </button>
+                </div>
+
+                <div className="p-4 sm:p-5 rounded-2xl bg-indigojp-50/60 border border-indigojp-100 text-center">
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-indigojp-500 mb-1">
+                    Bahasa Indonesia
+                  </span>
+                  <p className="text-base sm:text-lg font-bold text-slate-900">
+                    “{currentQuestion.artiId}”
+                  </p>
+                </div>
+
+                {/* Answer Construction Slot */}
+                <div className="min-h-[76px] p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-2">
+                  {arrangePicked.length === 0 ? (
+                    <span className="text-xs sm:text-sm text-slate-400">
+                      Ketuk potongan kata di bawah secara berurutan...
+                    </span>
+                  ) : (
+                    arrangePicked.map((poolIdx, slotPos) => {
+                      const tok = arrangePool[poolIdx];
+                      const showF = arrangeRevealedIds.has(tok.id);
+                      return (
+                        <div
+                          key={`picked-${tok.id}-${slotPos}`}
+                          className="inline-flex items-center gap-1 rounded-xl bg-indigojp-700 text-white px-3 py-2 font-jp font-bold text-sm sm:text-base shadow-2xs"
+                        >
+                          <button
+                            type="button"
+                            disabled={locked}
+                            onClick={() => handleRemoveArrangeToken(slotPos)}
+                            className="text-left cursor-pointer disabled:cursor-default"
+                          >
+                            {showF ? (
+                              <FuriganaText
+                                text={tok.text}
+                                plainOnly
+                                forceShow
+                              />
+                            ) : (
+                              tok.text
+                            )}
+                          </button>
+                          {hasKanji(tok.text) && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleArrangeChipFurigana(tok.id);
+                              }}
+                              title="Tampilkan furigana"
+                              className="ml-1 px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px] font-jp cursor-pointer"
+                            >
+                              ふ
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+
+                {/* Shuffled Word Bank */}
+                <div className="flex flex-wrap gap-2 justify-center py-1">
+                  {arrangePool.map((tok, poolIdx) => {
+                    const used = arrangePicked.includes(poolIdx);
+                    const showF = arrangeRevealedIds.has(tok.id);
+                    const kanjiPresent = hasKanji(tok.text);
+                    return (
+                      <div
+                        key={`bank-${tok.id}`}
+                        className={`inline-flex items-center rounded-xl border-2 transition-all ${
+                          used
+                            ? 'border-slate-100 bg-slate-100 text-slate-300 pointer-events-none'
+                            : 'border-slate-200 bg-white hover:border-indigojp-300 hover:bg-indigojp-50/50 text-slate-800 shadow-2xs'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          disabled={used || locked}
+                          onClick={() => handlePickArrangeToken(poolIdx)}
+                          className="px-3.5 py-2.5 font-jp font-bold text-sm sm:text-base cursor-pointer disabled:cursor-default"
+                        >
+                          {showF ? (
+                            <FuriganaText
+                              text={tok.text}
+                              plainOnly
+                              forceShow
+                            />
+                          ) : (
+                            tok.text
+                          )}
+                        </button>
+                        {!used && kanjiPresent && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleArrangeChipFurigana(tok.id);
+                            }}
+                            title="Tampilkan/sembunyikan furigana"
+                            className={`mr-1.5 px-1.5 py-1 rounded-lg text-[10px] font-jp font-bold border transition-colors cursor-pointer ${
+                              showF
+                                ? 'bg-sakura-100 text-sakura-700 border-sakura-200'
+                                : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-sakura-50 hover:text-sakura-600'
+                            }`}
+                          >
+                            ふ
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Arrange Action Controls */}
+                {!locked && (
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setArrangePicked((prev) => prev.slice(0, -1))
+                      }
+                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                    >
+                      ↩ Undo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setArrangePicked([])}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                    >
+                      🗑️ Reset
+                    </button>
+                    <button
+                      type="button"
+                      disabled={
+                        arrangePicked.length < currentQuestion.tokens.length
+                      }
+                      onClick={handleSubmitArrange}
+                      className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors shadow-sm ${
+                        arrangePicked.length === currentQuestion.tokens.length
+                          ? 'bg-sakura-600 hover:bg-sakura-700 text-white cursor-pointer'
+                          : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                      }`}
+                    >
+                      ✓ Cek Jawaban
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* TYPE 4: DIALOG FILL-IN-THE-BLANK (PERCAKAPAN) */}
+            {currentQuestion.type === 'dialog' && (
+              <div key={currentQuestion.uid} className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="text-xs font-bold text-indigojp-600 uppercase tracking-wider">
+                      Percakapan
+                    </span>
+                    <h4 className="text-base font-bold text-slate-900">
+                      {currentQuestion.title}
+                    </h4>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDialogShowFurigana((v) => !v)}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                        dialogShowFurigana
+                          ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      ふ Furigana: {dialogShowFurigana ? 'ON' : 'OFF'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDialogShowTranslation((v) => !v)}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                        dialogShowTranslation
+                          ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      🇮🇩 Arti: {dialogShowTranslation ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Dialog Bubbles */}
+                <div className="space-y-3 bg-slate-50/80 border border-slate-200 rounded-2xl p-4">
+                  {currentQuestion.lines.map((line, lineIdx) => {
+                    const isA = line.speaker === 'A';
+                    const parts = line.jp.split(/(___[123]___)/g);
+                    return (
+                      <div
+                        key={`${currentQuestion.uid}-line-${lineIdx}`}
+                        className="flex items-start gap-3"
+                      >
+                        <span
+                          className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
+                            isA
+                              ? 'bg-indigojp-700 text-white'
+                              : 'bg-sakura-600 text-white'
+                          }`}
+                        >
+                          {line.speaker}
+                        </span>
+                        <div className="flex-1 bg-white rounded-2xl border border-slate-200/80 px-4 py-3 shadow-2xs space-y-1">
+                          <div className="font-jp text-base sm:text-lg font-medium text-slate-900 leading-loose">
+                            {parts.map((part, pIdx) => {
+                              const match = part.match(/^___([123])___$/);
+                              if (!match) {
+                                return (
+                                  <FuriganaText
+                                    key={`part-${pIdx}`}
+                                    text={part}
+                                    forceShow={dialogShowFurigana}
+                                  />
+                                );
+                              }
+                              const slotIdx = Number(match[1]) - 1;
+                              const bankId = dialogSlots[slotIdx];
+                              const tok =
+                                bankId !== null
+                                  ? dialogBank.find((t) => t.id === bankId) ??
+                                    null
+                                  : null;
+                              const isActive =
+                                !locked && dialogActiveSlot === slotIdx;
+
+                              let slotStyle =
+                                'bg-white border-slate-300 text-slate-400';
+                              if (locked && tok) {
+                                const right =
+                                  tok.text === currentQuestion.answers[slotIdx];
+                                slotStyle = right
+                                  ? 'bg-emerald-100 border-emerald-500 text-emerald-800'
+                                  : 'bg-sakura-100 border-sakura-500 text-sakura-700';
+                              } else if (tok) {
+                                slotStyle = isActive
+                                  ? 'bg-indigojp-700 border-sakura-500 text-white ring-2 ring-sakura-300'
+                                  : 'bg-indigojp-700 border-indigojp-700 text-white';
+                              } else if (isActive) {
+                                slotStyle =
+                                  'bg-sakura-50 border-sakura-500 text-sakura-600 ring-2 ring-sakura-200';
+                              }
+
+                              return (
+                                <button
+                                  key={`slot-${slotIdx}`}
+                                  type="button"
+                                  disabled={locked}
+                                  onClick={() =>
+                                    handleSelectDialogBlank(slotIdx)
+                                  }
+                                  className={`inline-flex items-center justify-center min-w-[68px] mx-1 px-2.5 py-0.5 rounded-lg border-2 font-jp font-bold text-sm sm:text-base align-baseline transition-all cursor-pointer disabled:cursor-default ${slotStyle}`}
+                                >
+                                  {tok ? (
+                                    <FuriganaText
+                                      text={tok.text}
+                                      plainOnly
+                                      forceShow={dialogShowFurigana}
+                                    />
+                                  ) : (
+                                    `(${slotIdx + 1})`
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {dialogShowTranslation && (
+                            <div className="text-xs text-slate-500 pt-1 border-t border-slate-100">
+                              {line.id}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Word Bank */}
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-slate-500 text-center">
+                    {locked ? (
+                      'Pilihan kata percakapan:'
+                    ) : (
+                      <>
+                        Ketuk pilihan jawaban untuk mengisi kotak{' '}
+                        <strong>({dialogActiveSlot + 1})</strong>:
+                      </>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    {dialogBank.map((tok) => {
+                      const used = dialogSlots.includes(tok.id);
+                      return (
+                        <button
+                          key={`dbank-${tok.id}`}
+                          type="button"
+                          disabled={used || locked}
+                          onClick={() => handlePickDialogToken(tok.id)}
+                          className={`px-4 py-2.5 rounded-xl border-2 font-jp font-bold text-sm sm:text-base transition-all ${
+                            used
+                              ? 'border-slate-100 bg-slate-100 text-slate-300 cursor-not-allowed'
+                              : 'border-slate-200 bg-white hover:border-indigojp-300 hover:bg-indigojp-50 text-slate-800 shadow-2xs cursor-pointer'
+                          }`}
+                        >
+                          <FuriganaText
+                            text={tok.text}
+                            plainOnly
+                            forceShow={dialogShowFurigana}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {!locked && (
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={handleUndoDialogToken}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                    >
+                      ↩ Hapus Terakhir
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDialogSlots([null, null, null]);
+                        setDialogActiveSlot(0);
+                      }}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                    >
+                      🗑️ Reset
+                    </button>
+                    <button
+                      type="button"
+                      disabled={dialogSlots.some((x) => x === null)}
+                      onClick={handleSubmitDialog}
+                      className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors shadow-sm ${
+                        dialogSlots.every((x) => x !== null)
+                          ? 'bg-sakura-600 hover:bg-sakura-700 text-white cursor-pointer'
+                          : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                      }`}
+                    >
+                      ✓ Cek Jawaban
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Shared Feedback & Explanation Box */}
+            {locked && lastIsCorrect !== null && (
+              <div
+                className={`rounded-2xl border p-4 sm:p-5 space-y-3 ${
+                  lastIsCorrect
+                    ? 'bg-emerald-50/70 border-emerald-200'
+                    : 'bg-sakura-50/70 border-sakura-200'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    className={`text-sm sm:text-base font-bold ${
+                      lastIsCorrect ? 'text-emerald-700' : 'text-sakura-700'
+                    }`}
+                  >
+                    {lastIsCorrect
+                      ? '✓ Jawaban Benar!'
+                      : '✗ Kurang Tepat — Perhatikan Jawaban Benar:'}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speakJP(currentQuestion.fullJp)}
+                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    🔊 Dengar Kalimat
+                  </button>
+                </div>
+                <div className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                  <FuriganaText text={currentQuestion.fullJp} />
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-700">
+                  Arti: {currentQuestion.artiId}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-600 bg-white/80 rounded-xl p-3 border border-slate-200/70">
+                  <strong>Pembahasan:</strong>{' '}
+                  <FuriganaText text={currentQuestion.exp} />
+                </div>
+                <div className="pt-1 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={handleNextQuestion}
+                    className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                  >
+                    {idx + 1 >= queue.length
+                      ? 'Lihat Hasil Akhir →'
+                      : 'Soal Berikutnya →'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* QUIZ RESULT SUMMARY */}
+      {screen === 'result' && (
+        <div className="max-w-2xl mx-auto">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-6">
+            <div className="text-5xl">
+              {resultPct >= 90 ? '🏆' : resultPct >= 70 ? '🎉' : '💪'}
+            </div>
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold mb-2">
+                {activeTopicObj ? activeTopicObj.title : 'Semua Topik (Campuran)'}
+              </span>
+              <h3 className="text-2xl font-bold text-slate-900">
+                Latihan Selesai!
+              </h3>
+              <p className="text-sm text-slate-600 mt-1">
+                {resultPct >= 85
+                  ? 'Luar biasa! Pemahaman N5 kamu sangat mantap.'
+                  : 'Bagus! Cek evaluasi di bawah untuk memperkuat materi yang masih salah.'}
+              </p>
+            </div>
+
+            <div className="inline-flex flex-col items-center px-8 py-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                Skor Akhir
+              </span>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-4xl font-bold text-sakura-600">
+                  {score}
+                </span>
+                <span className="text-lg font-semibold text-slate-400">
+                  / {resultTotal}
+                </span>
+              </div>
+              <span className="mt-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-0.5 rounded-full border border-emerald-200">
+                {resultPct}% Benar
+              </span>
+            </div>
+
+            {/* Type Breakdown */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+              {(
+                Object.entries(typeStats) as [
+                  QuizQuestionType,
+                  { correct: number; total: number },
+                ][]
+              )
+                .filter(([, st]) => st.total > 0)
+                .map(([t, st]) => (
+                  <div
+                    key={t}
+                    className="rounded-xl bg-slate-50 border border-slate-200 p-3"
+                  >
+                    <div className="text-[11px] font-semibold text-slate-500">
+                      {QUIZ_TYPE_META[t].short}
+                    </div>
+                    <div className="text-base font-bold text-slate-900 mt-0.5">
+                      {st.correct} / {st.total}
+                    </div>
+                  </div>
+                ))}
+            </div>
+
+            {/* Missed Questions Review */}
+            {missed.length > 0 && (
+              <div className="text-left bg-sakura-50/50 border border-sakura-100 rounded-2xl p-4 sm:p-5 space-y-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-sakura-700">
+                  Evaluasi Soal yang Salah ({missed.length})
+                </div>
+                <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
+                  {missed.map(({ q, userAnswer }, mIdx) => (
+                    <div
+                      key={`${q.uid}-${mIdx}`}
+                      className="rounded-xl bg-white border border-sakura-100 p-3.5 space-y-1.5 text-xs sm:text-sm"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="px-2 py-0.5 rounded-md bg-indigojp-50 text-indigojp-700 text-[11px] font-bold">
+                          {QUIZ_TYPE_META[q.type].label}
+                        </span>
+                        <span className="text-[11px] text-sakura-600 font-semibold">
+                          Jawabanmu: {userAnswer}
+                        </span>
+                      </div>
+                      <div className="font-jp font-bold text-slate-900 text-sm sm:text-base">
+                        <FuriganaText text={q.fullJp} />
+                      </div>
+                      <div className="text-xs text-slate-600">{q.artiId}</div>
+                      <div className="text-xs text-slate-500">
+                        <FuriganaText text={q.exp} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (activeTopicId) startTopicQuiz(activeTopicId);
+                  else setScreen('lobby');
+                }}
+                className="px-5 py-3 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer"
+              >
+                ↺ Ulangi Latihan Ini
+              </button>
+              <button
+                type="button"
+                onClick={() => setScreen('lobby')}
+                className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-sm transition-colors cursor-pointer"
+              >
+                📋 Pilih Kelompok Lain
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

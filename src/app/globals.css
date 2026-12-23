@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-noto-sans-jp), sans-serif;
+  --font-jp: var(--font-noto-sans-jp), sans-serif;
+
+  /* Custom Indigo JP palette */
+  --color-indigojp-50: #eef2ff;
+  --color-indigojp-100: #e0e7ff;
+  --color-indigojp-200: #c7d2fe;
+  --color-indigojp-300: #a5b4fc;
+  --color-indigojp-400: #818cf8;
+  --color-indigojp-500: #6366f1;
+  --color-indigojp-600: #3730a3;
+  --color-indigojp-700: #312e81;
+  --color-indigojp-800: #1e1b4b;
+  --color-indigojp-900: #0f172a;
+
+  /* Custom Sakura palette */
+  --color-sakura-50: #fff1f2;
+  --color-sakura-100: #ffe4e6;
+  --color-sakura-200: #fecdd3;
+  --color-sakura-300: #fda4af;
+  --color-sakura-400: #fb7185;
+  --color-sakura-500: #f43f5e;
+  --color-sakura-600: #e11d48;
+  --color-sakura-700: #be123c;
+}
+
+body {
+  background-color: #fafaf9;
+  color: #1e293b;
+}
+
+/* Custom utilities for 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Hide scrollbar for horizontal nav on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Interactive Click-to-Toggle Furigana on Quiz Kanji */
+.kanji-furigana {
+  cursor: pointer;
+  ruby-position: over;
+  border-bottom: 1.5px dotted rgba(99, 102, 241, 0.5);
+  border-radius: 4px;
+  padding: 0 2px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.kanji-furigana:hover {
+  background-color: rgba(238, 242, 255, 0.9);
+  border-bottom-color: #e11d48;
+}
+
+.kanji-furigana rt {
+  font-size: 0.52em;
+  font-weight: 600;
+  color: #e11d48;
+  line-height: 1.1;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.kanji-furigana.show-furigana {
+  background-color: rgba(255, 241, 242, 0.9);
+  border-bottom-color: #e11d48;
+}
+
+.kanji-furigana.show-furigana rt {
+  opacity: 1;
+  visibility: visible;
+}
