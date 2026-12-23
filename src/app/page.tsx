@@ -89,6 +89,11 @@ export default function NihongoN5Page() {
   const [activeTab, setActiveTab] = useState<TabKey>('roadmap');
   const [soundMuted, setSoundMuted] = useState(false);
 
+  // Edge Neural TTS audio playback refs & client blob cache
+  const activeAudioRef = useRef<HTMLAudioElement | null>(null);
+  const ttsAbortRef = useRef<AbortController | null>(null);
+  const ttsBlobCacheRef = useRef<Map<string, string>>(new Map());
+
   // Persisted progress sets
   const [roadmapDone, setRoadmapDone] = useState<Set<string>>(() => new Set());
   const [kanjiMastered, setKanjiMastered] = useState<Set<string>>(
@@ -400,29 +405,127 @@ export default function NihongoN5Page() {
     pushProgressToSupabase,
   ]);
 
-  // Web Speech API (ja-JP)
-  const speakJP = useCallback(
-    (text: string) => {
-      if (soundMuted || !text) return;
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        return;
-      }
+  const stopCurrentAudio = useCallback(() => {
+    if (ttsAbortRef.current) {
+      ttsAbortRef.current.abort();
+      ttsAbortRef.current = null;
+    }
+    if (activeAudioRef.current) {
+      activeAudioRef.current.pause();
+      activeAudioRef.current.currentTime = 0;
+      activeAudioRef.current = null;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'ja-JP';
-        utter.rate = 0.92;
-        const voices = window.speechSynthesis.getVoices();
-        const jpVoice = voices.find(
-          (v) => v.lang && v.lang.toLowerCase().startsWith('ja')
-        );
-        if (jpVoice) utter.voice = jpVoice;
-        window.speechSynthesis.speak(utter);
       } catch {
-        // ignore speech synthesis errors
+        // ignore speech synthesis cancel errors
       }
+    }
+  }, []);
+
+  // Clean up audio & cached blob URLs on unmount
+  useEffect(() => {
+    const cache = ttsBlobCacheRef.current;
+    return () => {
+      stopCurrentAudio();
+      cache.forEach((url) => URL.revokeObjectURL(url));
+      cache.clear();
+    };
+  }, [stopCurrentAudio]);
+
+  // Fallback to browser Web Speech API (preferring natural/neural voices)
+  const speakWithWebSpeech = useCallback((text: string) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const jpVoices = voices.filter(
+        (v) => v.lang && v.lang.toLowerCase().startsWith('ja')
+      );
+      const preferredVoice =
+        jpVoices.find((v) => /natural|neural|nanami|keita/i.test(v.name)) ||
+        jpVoices[0];
+      if (preferredVoice) utter.voice = preferredVoice;
+      window.speechSynthesis.speak(utter);
+    } catch {
+      // ignore speech synthesis errors
+    }
+  }, []);
+
+  // Microsoft Edge Neural TTS via /api/tts (with client blob cache & Web Speech fallback)
+  const speakJP = useCallback(
+    (text: string) => {
+      const cleaned = text.trim();
+      if (soundMuted || !cleaned || typeof window === 'undefined') return;
+
+      stopCurrentAudio();
+
+      const playUrl = (url: string) => {
+        const audio = new Audio(url);
+        activeAudioRef.current = audio;
+        audio.onended = () => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+        };
+        audio.onerror = () => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+          speakWithWebSpeech(cleaned);
+        };
+        void audio.play().catch(() => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+          speakWithWebSpeech(cleaned);
+        });
+      };
+
+      const cachedUrl = ttsBlobCacheRef.current.get(cleaned);
+      if (cachedUrl) {
+        playUrl(cachedUrl);
+        return;
+      }
+
+      const controller = new AbortController();
+      ttsAbortRef.current = controller;
+
+      void fetch(`/api/tts?text=${encodeURIComponent(cleaned)}`, {
+        signal: controller.signal,
+      })
+        .then(async (res) => {
+          if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+          const blob = await res.blob();
+          if (controller.signal.aborted) return;
+
+          const objectUrl = URL.createObjectURL(blob);
+          const cache = ttsBlobCacheRef.current;
+          if (cache.size >= 200) {
+            const oldestKey = cache.keys().next().value;
+            if (oldestKey !== undefined) {
+              const oldestUrl = cache.get(oldestKey);
+              if (oldestUrl) URL.revokeObjectURL(oldestUrl);
+              cache.delete(oldestKey);
+            }
+          }
+          cache.set(cleaned, objectUrl);
+          playUrl(objectUrl);
+        })
+        .catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return;
+          }
+          speakWithWebSpeech(cleaned);
+        });
     },
-    [soundMuted]
+    [soundMuted, stopCurrentAudio, speakWithWebSpeech]
   );
 
   const toggleSoundMuted = () => {
@@ -433,12 +536,8 @@ export default function NihongoN5Page() {
       } catch {
         // ignore
       }
-      if (
-        next &&
-        typeof window !== 'undefined' &&
-        'speechSynthesis' in window
-      ) {
-        window.speechSynthesis.cancel();
+      if (next) {
+        stopCurrentAudio();
       }
       showToast(
         next
