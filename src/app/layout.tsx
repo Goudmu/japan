@@ -19,7 +19,7 @@ const notoSansJP = Noto_Sans_JP({
 export const metadata: Metadata = {
   title: 'Nihongo N5 — Roadmap & Pembelajaran Bahasa Jepang JLPT N5',
   description:
-    'Aplikasi panduan dan pembelajaran mandiri bahasa Jepang JLPT N5: Roadmap 12 minggu, Aksara Hiragana & Katakana, 104 Kanji, 472 Kosakata, 61 Tata Bahasa, dan 612 Latihan Soal interaktif.',
+    'Aplikasi panduan dan pembelajaran mandiri bahasa Jepang JLPT N5: Roadmap 12 minggu, Aksara Hiragana & Katakana, 104 Kanji, 472 Kosakata, 61 Tata Bahasa, dan 702 Latihan Soal interaktif (termasuk 90 Bacaan Cerita JLPT).',
 };
 
 export default function RootLayout({

@@ -1,4 +1,22 @@
-export type QuizQuestionType = 'furigana' | 'grammar' | 'arrange' | 'dialog';
+import {
+  QUIZ_READINGS_BY_TOPIC,
+  type QuizReadingParagraph,
+  type QuizReadingRaw,
+  type QuizReadingSubQuestion,
+} from './readings';
+
+export type {
+  QuizReadingParagraph,
+  QuizReadingRaw,
+  QuizReadingSubQuestion,
+};
+
+export type QuizQuestionType =
+  | 'furigana'
+  | 'grammar'
+  | 'arrange'
+  | 'dialog'
+  | 'reading';
 export type QuizTypeFilter = 'all' | QuizQuestionType;
 
 export type QuizChoiceTuple = [
@@ -28,7 +46,7 @@ export interface QuizDialogRaw {
   exp: string;
 }
 
-export interface QuizTopicGroup {
+export interface QuizTopicGroupBase {
   id: string;
   icon: string;
   title: string;
@@ -36,6 +54,10 @@ export interface QuizTopicGroup {
   grammar: QuizChoiceTuple[];
   arrange: QuizArrangeTuple[];
   dialog: QuizDialogRaw[];
+}
+
+export interface QuizTopicGroup extends QuizTopicGroupBase {
+  reading: QuizReadingRaw[];
 }
 
 export interface QuizChoiceQuestion {
@@ -77,19 +99,39 @@ export interface QuizDialogQuestion {
   exp: string;
 }
 
+export interface QuizReadingQuestion {
+  uid: string;
+  topicId: string;
+  topicTitle: string;
+  type: 'reading';
+  title: string;
+  titleJp: string;
+  paragraphs: QuizReadingParagraph[];
+  questions: [
+    QuizReadingSubQuestion,
+    QuizReadingSubQuestion,
+    QuizReadingSubQuestion,
+  ];
+  fullJp: string;
+  artiId: string;
+  exp: string;
+}
+
 export type QuizQuestion =
   | QuizChoiceQuestion
   | QuizArrangeQuestion
-  | QuizDialogQuestion;
+  | QuizDialogQuestion
+  | QuizReadingQuestion;
 
 export const QUIZ_TYPE_META: Record<QuizQuestionType, { label: string; short: string }> = {
   furigana: { label: '🔤 Tebak Furigana', short: 'Furigana' },
   grammar: { label: '🧩 Tata Bahasa', short: 'Tata Bahasa' },
   arrange: { label: '🧱 Susun Kalimat', short: 'Susun' },
   dialog: { label: '💬 Percakapan', short: 'Percakapan' },
+  reading: { label: '📖 Bacaan Cerita', short: 'Cerita' },
 };
 
-export const QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = [
+const RAW_QUIZ_TOPIC_GROUPS: QuizTopicGroupBase[] = [
   {
     id: 'noun-people',
     icon: '👤',
@@ -2545,6 +2587,13 @@ export const QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = [
   }
 ];
 
+export const QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = RAW_QUIZ_TOPIC_GROUPS.map(
+  (group) => ({
+    ...group,
+    reading: QUIZ_READINGS_BY_TOPIC[group.id] ?? [],
+  })
+);
+
 export function buildQuestionsForTopic(
   topicGroup: QuizTopicGroup,
   typeFilter: QuizTypeFilter = 'all'
@@ -2623,6 +2672,26 @@ export function buildQuestionsForTopic(
         fullJp: fullLines.join(' '),
         artiId: d.lines.map((l) => `${l.speaker}: ${l.id}`).join(' / '),
         exp: d.exp,
+      });
+    });
+  }
+
+  if (typeFilter === 'all' || typeFilter === 'reading') {
+    (topicGroup.reading || []).forEach((r, idx) => {
+      items.push({
+        uid: `${topicGroup.id}-r-${idx}`,
+        topicId: topicGroup.id,
+        topicTitle: topicGroup.title,
+        type: 'reading',
+        title: r.title,
+        titleJp: r.titleJp,
+        paragraphs: r.paragraphs,
+        questions: r.questions,
+        fullJp: r.paragraphs.map((p) => p.jp).join(' '),
+        artiId: r.paragraphs.map((p) => p.id).join(' '),
+        exp: r.questions
+          .map((sq, qIdx) => `(${qIdx + 1}) ${sq.exp}`)
+          .join(' '),
       });
     });
   }

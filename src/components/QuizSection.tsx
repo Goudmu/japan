@@ -34,6 +34,7 @@ function emptyTypeStats(): TypeStatsMap {
     grammar: { correct: 0, total: 0 },
     arrange: { correct: 0, total: 0 },
     dialog: { correct: 0, total: 0 },
+    reading: { correct: 0, total: 0 },
   };
 }
 
@@ -76,6 +77,13 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
   const [dialogShowFurigana, setDialogShowFurigana] = useState(false);
   const [dialogShowTranslation, setDialogShowTranslation] = useState(false);
 
+  // Reading (Cerita) state
+  const [readingAnswers, setReadingAnswers] = useState<
+    [number | null, number | null, number | null]
+  >([null, null, null]);
+  const [readingShowFurigana, setReadingShowFurigana] = useState(false);
+  const [readingShowTranslation, setReadingShowTranslation] = useState(false);
+
   const currentQuestion = queue[idx] ?? null;
 
   const prepareQuestionState = (q: QuizQuestion | undefined) => {
@@ -100,6 +108,8 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
       setDialogBank(shuffleArray(rawBank));
       setDialogSlots([null, null, null]);
       setDialogActiveSlot(0);
+    } else if (q.type === 'reading') {
+      setReadingAnswers([null, null, null]);
     }
   };
 
@@ -144,7 +154,9 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
     } else {
       setMissed((prev) => [...prev, { q, userAnswer }]);
     }
-    speakJP(q.fullJp);
+    if (q.type !== 'reading') {
+      speakJP(q.fullJp);
+    }
   };
 
   const handleChoiceAnswer = (choiceIdx: number) => {
@@ -260,6 +272,38 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
     );
   };
 
+  // Reading handlers
+  const handleSelectReadingOption = (subIdx: number, optIdx: number) => {
+    if (locked || !currentQuestion || currentQuestion.type !== 'reading') return;
+    setReadingAnswers((prev) => {
+      const next: [number | null, number | null, number | null] = [...prev];
+      next[subIdx] = optIdx;
+      return next;
+    });
+  };
+
+  const handleSubmitReading = () => {
+    if (locked || !currentQuestion || currentQuestion.type !== 'reading') return;
+    if (readingAnswers.some((x) => x === null)) return;
+    const correctCount = currentQuestion.questions.reduce(
+      (acc, sq, i) => acc + (readingAnswers[i] === sq.answerIdx ? 1 : 0),
+      0
+    );
+    const isCorrect = correctCount === currentQuestion.questions.length;
+    const summary = readingAnswers
+      .map((ansIdx, i) => {
+        const letter = ansIdx !== null ? String.fromCharCode(65 + ansIdx) : '-';
+        const right = ansIdx === currentQuestion.questions[i].answerIdx;
+        return `(${i + 1}) ${letter}${right ? '✓' : '✗'}`;
+      })
+      .join(', ');
+    recordOutcome(
+      currentQuestion,
+      isCorrect,
+      `Benar ${correctCount}/3 • ${summary}`
+    );
+  };
+
   const handleNextQuestion = () => {
     const nextIdx = idx + 1;
     if (nextIdx >= queue.length) {
@@ -292,7 +336,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold">
-                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik • 4 Tipe Soal
+                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik • 5 Tipe Soal
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -344,6 +388,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                     ['grammar', '🧩 2. Tata Bahasa (Isian)'],
                     ['arrange', '🧱 3. Susun Kalimat (ID → JP)'],
                     ['dialog', '💬 4. Percakapan (Dialog)'],
+                    ['reading', '📖 5. Bacaan Cerita (JLPT)'],
                   ] as const
                 ).map(([t, label]) => {
                   const active = typeFilter === t;
@@ -426,6 +471,9 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                       </span>
                       <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
                         💬 {g.dialog.length}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        📖 {g.reading.length}
                       </span>
                     </div>
                   </div>
@@ -917,6 +965,243 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
               </div>
             )}
 
+            {/* TYPE 5: READING COMPREHENSION STORY (BACAAN CERITA JLPT) */}
+            {currentQuestion.type === 'reading' && (
+              <div key={currentQuestion.uid} className="space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <span className="text-xs font-bold text-indigojp-600 uppercase tracking-wider">
+                      Bacaan Cerita (読解 • 3 Soal JLPT)
+                    </span>
+                    <h4 className="font-jp text-lg sm:text-xl font-bold text-slate-900 mt-0.5 leading-relaxed">
+                      <FuriganaText
+                        text={currentQuestion.titleJp}
+                        forceShow={readingShowFurigana}
+                      />
+                    </h4>
+                    {readingShowTranslation && (
+                      <p className="text-xs sm:text-sm font-medium text-sakura-700 mt-0.5">
+                        {currentQuestion.title}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setReadingShowFurigana((v) => !v)}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                        readingShowFurigana
+                          ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      ふ Furigana: {readingShowFurigana ? 'ON' : 'OFF'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReadingShowTranslation((v) => !v)}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                        readingShowTranslation
+                          ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      🇮🇩 Terjemahan: {readingShowTranslation ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Story Paragraphs */}
+                <div className="space-y-4 bg-slate-50/90 border border-slate-200 rounded-2xl p-4 sm:p-5">
+                  {currentQuestion.paragraphs.map((para, pIdx) => (
+                    <div
+                      key={`${currentQuestion.uid}-p-${pIdx}`}
+                      className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-2xs space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-indigojp-500">
+                          Paragraf {pIdx + 1}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => speakJP(para.jp)}
+                          className="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                          🔊 Dengar
+                        </button>
+                      </div>
+                      <p className="font-jp text-base sm:text-lg font-medium text-slate-900 leading-[2.2] indent-4">
+                        <FuriganaText
+                          text={para.jp}
+                          forceShow={readingShowFurigana}
+                        />
+                      </p>
+                      {readingShowTranslation && (
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+                          {para.id}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* 3 JLPT Multiple-Choice Sub-Questions */}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h5 className="text-xs sm:text-sm font-bold text-slate-700 uppercase tracking-wider">
+                      Pertanyaan Pemahaman Bacaan
+                    </h5>
+                    <span className="text-xs font-semibold text-slate-500">
+                      {readingAnswers.filter((x) => x !== null).length} / 3
+                      terjawab
+                    </span>
+                  </div>
+
+                  {currentQuestion.questions.map((sq, subIdx) => {
+                    const pickedIdx = readingAnswers[subIdx];
+                    const subRight = locked && pickedIdx === sq.answerIdx;
+                    return (
+                      <div
+                        key={`${currentQuestion.uid}-sq-${subIdx}`}
+                        className={`rounded-2xl border p-4 sm:p-5 space-y-3 transition-colors ${
+                          locked
+                            ? subRight
+                              ? 'bg-emerald-50/40 border-emerald-200'
+                              : 'bg-sakura-50/40 border-sakura-200'
+                            : 'bg-white border-slate-200'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="space-y-1">
+                            <span className="inline-block px-2 py-0.5 rounded-md bg-indigojp-50 text-indigojp-700 text-[11px] font-bold">
+                              Soal {subIdx + 1}
+                            </span>
+                            <p className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                              <FuriganaText
+                                text={sq.questionJp}
+                                forceShow={readingShowFurigana}
+                              />
+                            </p>
+                            {readingShowTranslation && (
+                              <p className="text-xs sm:text-sm text-slate-600">
+                                {sq.questionId}
+                              </p>
+                            )}
+                          </div>
+                          {locked && (
+                            <span
+                              className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                subRight
+                                  ? 'bg-emerald-100 text-emerald-700'
+                                  : 'bg-sakura-100 text-sakura-700'
+                              }`}
+                            >
+                              {subRight ? '✓ Benar' : '✗ Salah'}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {sq.options.map((opt, optIdx) => {
+                            let optStyle =
+                              'border-slate-200 bg-white hover:bg-indigojp-50/60 hover:border-indigojp-300 text-slate-800';
+                            if (locked) {
+                              if (optIdx === sq.answerIdx) {
+                                optStyle =
+                                  'border-emerald-500 bg-emerald-50 text-emerald-800';
+                              } else if (
+                                optIdx === pickedIdx &&
+                                optIdx !== sq.answerIdx
+                              ) {
+                                optStyle =
+                                  'border-sakura-500 bg-sakura-50 text-sakura-700';
+                              } else {
+                                optStyle =
+                                  'border-slate-200 bg-white/70 text-slate-500';
+                              }
+                            } else if (optIdx === pickedIdx) {
+                              optStyle =
+                                'border-indigojp-600 bg-indigojp-50 text-indigojp-900 shadow-2xs';
+                            }
+
+                            return (
+                              <button
+                                key={`${currentQuestion.uid}-sq-${subIdx}-opt-${optIdx}`}
+                                type="button"
+                                disabled={locked}
+                                onClick={() =>
+                                  handleSelectReadingOption(subIdx, optIdx)
+                                }
+                                className={`py-3 px-3.5 rounded-xl border-2 text-left flex items-start gap-2.5 transition-all cursor-pointer disabled:cursor-default ${optStyle}`}
+                              >
+                                <span
+                                  className={`w-6 h-6 mt-0.5 rounded-lg text-xs font-sans font-bold flex items-center justify-center shrink-0 ${
+                                    !locked && optIdx === pickedIdx
+                                      ? 'bg-indigojp-700 text-white'
+                                      : 'bg-slate-100 text-slate-600'
+                                  }`}
+                                >
+                                  {String.fromCharCode(65 + optIdx)}
+                                </span>
+                                <span className="flex-1 space-y-0.5">
+                                  <span className="block font-jp font-bold text-sm sm:text-base leading-relaxed">
+                                    <FuriganaText
+                                      text={opt}
+                                      forceShow={readingShowFurigana}
+                                    />
+                                  </span>
+                                  {readingShowTranslation &&
+                                    sq.optionsId[optIdx] && (
+                                      <span className="block text-xs font-sans font-normal text-slate-500">
+                                        {sq.optionsId[optIdx]}
+                                      </span>
+                                    )}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {locked && (
+                          <div className="text-xs sm:text-sm text-slate-700 bg-white/90 rounded-xl p-3 border border-slate-200/80">
+                            <strong>Pembahasan Soal {subIdx + 1}:</strong>{' '}
+                            <FuriganaText
+                              text={sq.exp}
+                              forceShow={readingShowFurigana}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {!locked && (
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setReadingAnswers([null, null, null])}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                    >
+                      🗑️ Reset Pilihan
+                    </button>
+                    <button
+                      type="button"
+                      disabled={readingAnswers.some((x) => x === null)}
+                      onClick={handleSubmitReading}
+                      className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors shadow-sm ${
+                        readingAnswers.every((x) => x !== null)
+                          ? 'bg-sakura-600 hover:bg-sakura-700 text-white cursor-pointer'
+                          : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                      }`}
+                    >
+                      ✓ Cek Semua Jawaban
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Shared Feedback & Explanation Box */}
             {locked && lastIsCorrect !== null && (
               <div
@@ -926,45 +1211,76 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                     : 'bg-sakura-50/70 border-sakura-200'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div
-                    className={`text-sm sm:text-base font-bold ${
-                      lastIsCorrect ? 'text-emerald-700' : 'text-sakura-700'
-                    }`}
-                  >
-                    {lastIsCorrect
-                      ? '✓ Jawaban Benar!'
-                      : '✗ Kurang Tepat — Perhatikan Jawaban Benar:'}
+                {currentQuestion.type === 'reading' ? (
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div
+                        className={`text-sm sm:text-base font-bold ${
+                          lastIsCorrect ? 'text-emerald-700' : 'text-sakura-700'
+                        }`}
+                      >
+                        {lastIsCorrect
+                          ? '✓ Sempurna! Semua 3 pertanyaan bacaan benar.'
+                          : `✗ Benar ${currentQuestion.questions.reduce((acc, sq, i) => acc + (readingAnswers[i] === sq.answerIdx ? 1 : 0), 0)} / 3 pertanyaan — Periksa pembahasan tiap soal di atas.`}
+                      </div>
+                      <p className="text-xs text-slate-600 mt-0.5">
+                        Aktifkan tombol Terjemahan atau Furigana di atas untuk
+                        meninjau kembali isi cerita.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleNextQuestion}
+                      className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                    >
+                      {idx + 1 >= queue.length
+                        ? 'Lihat Hasil Akhir →'
+                        : 'Soal Berikutnya →'}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => speakJP(currentQuestion.fullJp)}
-                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    🔊 Dengar Kalimat
-                  </button>
-                </div>
-                <div className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
-                  <FuriganaText text={currentQuestion.fullJp} />
-                </div>
-                <div className="text-xs sm:text-sm font-medium text-slate-700">
-                  Arti: {currentQuestion.artiId}
-                </div>
-                <div className="text-xs sm:text-sm text-slate-600 bg-white/80 rounded-xl p-3 border border-slate-200/70">
-                  <strong>Pembahasan:</strong>{' '}
-                  <FuriganaText text={currentQuestion.exp} />
-                </div>
-                <div className="pt-1 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={handleNextQuestion}
-                    className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer"
-                  >
-                    {idx + 1 >= queue.length
-                      ? 'Lihat Hasil Akhir →'
-                      : 'Soal Berikutnya →'}
-                  </button>
-                </div>
+                ) : (
+                  <>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div
+                        className={`text-sm sm:text-base font-bold ${
+                          lastIsCorrect ? 'text-emerald-700' : 'text-sakura-700'
+                        }`}
+                      >
+                        {lastIsCorrect
+                          ? '✓ Jawaban Benar!'
+                          : '✗ Kurang Tepat — Perhatikan Jawaban Benar:'}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => speakJP(currentQuestion.fullJp)}
+                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        🔊 Dengar Kalimat
+                      </button>
+                    </div>
+                    <div className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                      <FuriganaText text={currentQuestion.fullJp} />
+                    </div>
+                    <div className="text-xs sm:text-sm font-medium text-slate-700">
+                      Arti: {currentQuestion.artiId}
+                    </div>
+                    <div className="text-xs sm:text-sm text-slate-600 bg-white/80 rounded-xl p-3 border border-slate-200/70">
+                      <strong>Pembahasan:</strong>{' '}
+                      <FuriganaText text={currentQuestion.exp} />
+                    </div>
+                    <div className="pt-1 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={handleNextQuestion}
+                        className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                      >
+                        {idx + 1 >= queue.length
+                          ? 'Lihat Hasil Akhir →'
+                          : 'Soal Berikutnya →'}
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -1010,7 +1326,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
             </div>
 
             {/* Type Breakdown */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-left">
               {(
                 Object.entries(typeStats) as [
                   QuizQuestionType,
@@ -1054,9 +1370,13 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                         </span>
                       </div>
                       <div className="font-jp font-bold text-slate-900 text-sm sm:text-base">
-                        <FuriganaText text={q.fullJp} />
+                        <FuriganaText
+                          text={q.type === 'reading' ? q.titleJp : q.fullJp}
+                        />
                       </div>
-                      <div className="text-xs text-slate-600">{q.artiId}</div>
+                      <div className="text-xs text-slate-600">
+                        {q.type === 'reading' ? q.title : q.artiId}
+                      </div>
                       <div className="text-xs text-slate-500">
                         <FuriganaText text={q.exp} />
                       </div>

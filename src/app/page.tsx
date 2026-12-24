@@ -764,10 +764,10 @@ export default function NihongoN5Page() {
       icon: '✍️',
       label: 'Latihan Soal',
       shortLabel: 'Kuis',
-      description: '4 tipe soal interaktif lintas 9 topik JLPT N5',
+      description: '5 tipe soal interaktif lintas 9 topik JLPT N5',
       badge: TOTAL_QUIZ_COUNT,
       badgeTone: 'indigo',
-      progressLabel: 'Furigana, Isian, Susun, Dialog',
+      progressLabel: 'Furigana, Isian, Susun, Dialog, Cerita',
     },
   ];
 
