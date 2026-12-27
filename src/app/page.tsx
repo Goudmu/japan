@@ -9,6 +9,18 @@ import { ALL_BUNPOU_LIST } from '@/data/bunpou';
 import { getAllQuizItems } from '@/data/quiz';
 import { simpleHash } from '@/lib/utils';
 import {
+  AUDIO_MANIFEST_URL,
+  buildDialogAudioKey,
+  buildSingleAudioKey,
+  DEFAULT_TTS_VOICE_MODE,
+  getVoiceOption,
+  isTTSVoiceMode,
+  resolveVoiceForText,
+  type GeminiVoiceName,
+  type SpeakDialogPayload,
+  type TTSVoiceMode,
+} from '@/lib/tts-voices';
+import {
   createClient as createSupabaseClient,
   isSupabaseConfigured,
 } from '@/lib/supabase/client';
@@ -39,6 +51,7 @@ interface ProgressSnapshot {
 
 const LOCAL_STORAGE_KEY = 'nihongo_n5_progress_v2';
 const SOUND_MUTE_KEY = 'nihongo_n5_sound_muted';
+const VOICE_MODE_KEY = 'nihongo_n5_voice_mode_v1';
 const DEVICE_UID_KEY = 'nihongo_n5_device_uid_v1';
 
 const TOTAL_QUIZ_COUNT = getAllQuizItems('all').length;
@@ -88,11 +101,15 @@ function formatSyncTime(date: Date): string {
 export default function NihongoN5Page() {
   const [activeTab, setActiveTab] = useState<TabKey>('roadmap');
   const [soundMuted, setSoundMuted] = useState(false);
+  const [ttsVoiceMode, setTtsVoiceMode] = useState<TTSVoiceMode>(
+    DEFAULT_TTS_VOICE_MODE
+  );
 
-  // Edge Neural TTS audio playback refs & client blob cache
+  // Static audio manifest (/audio/manifest.json) + runtime blob cache
   const activeAudioRef = useRef<HTMLAudioElement | null>(null);
   const ttsAbortRef = useRef<AbortController | null>(null);
   const ttsBlobCacheRef = useRef<Map<string, string>>(new Map());
+  const staticAudioManifestRef = useRef<Record<string, string>>({});
 
   // Persisted progress sets
   const [roadmapDone, setRoadmapDone] = useState<Set<string>>(() => new Set());
@@ -284,6 +301,11 @@ export default function NihongoN5Page() {
         const muted = localStorage.getItem(SOUND_MUTE_KEY) === 'true';
         setSoundMuted(muted);
 
+        const savedVoice = localStorage.getItem(VOICE_MODE_KEY);
+        if (isTTSVoiceMode(savedVoice)) {
+          setTtsVoiceMode(savedVoice);
+        }
+
         let uid = localStorage.getItem(DEVICE_UID_KEY);
         if (!uid) {
           uid = `local-${simpleHash(`${Date.now()}-${Math.random()}`)}`;
@@ -424,10 +446,23 @@ export default function NihongoN5Page() {
     }
   }, []);
 
-  // Clean up audio & cached blob URLs on unmount
+  // Clean up audio & cached blob URLs on unmount, and preload static audio manifest once
   useEffect(() => {
+    let active = true;
+    void fetch(AUDIO_MANIFEST_URL)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: unknown) => {
+        if (active && data && typeof data === 'object') {
+          staticAudioManifestRef.current = data as Record<string, string>;
+        }
+      })
+      .catch(() => {
+        // manifest optional before pre-generation
+      });
+
     const cache = ttsBlobCacheRef.current;
     return () => {
+      active = false;
       stopCurrentAudio();
       cache.forEach((url) => URL.revokeObjectURL(url));
       cache.clear();
@@ -458,16 +493,59 @@ export default function NihongoN5Page() {
     }
   }, []);
 
-  // Microsoft Edge Neural TTS via /api/tts (with client blob cache & Web Speech fallback)
+  // Helper to cache and play a fetched audio blob URL
+  const cacheAndPlayBlob = useCallback(
+    (cacheKey: string, blob: Blob, fallbackText: string) => {
+      const objectUrl = URL.createObjectURL(blob);
+      const cache = ttsBlobCacheRef.current;
+      if (cache.size >= 200) {
+        const oldestKey = cache.keys().next().value;
+        if (oldestKey !== undefined) {
+          const oldestUrl = cache.get(oldestKey);
+          if (oldestUrl) URL.revokeObjectURL(oldestUrl);
+          cache.delete(oldestKey);
+        }
+      }
+      cache.set(cacheKey, objectUrl);
+
+      const audio = new Audio(objectUrl);
+      activeAudioRef.current = audio;
+      audio.onended = () => {
+        if (activeAudioRef.current === audio) {
+          activeAudioRef.current = null;
+        }
+      };
+      audio.onerror = () => {
+        if (activeAudioRef.current === audio) {
+          activeAudioRef.current = null;
+        }
+        speakWithWebSpeech(fallbackText);
+      };
+      void audio.play().catch(() => {
+        if (activeAudioRef.current === audio) {
+          activeAudioRef.current = null;
+        }
+        speakWithWebSpeech(fallbackText);
+      });
+    },
+    [speakWithWebSpeech]
+  );
+
+  // Play pre-generated static audio from public/audio first; fall back to /api/tts only if missing
   const speakJP = useCallback(
-    (text: string) => {
+    (text: string, voiceOverride?: GeminiVoiceName) => {
       const cleaned = text.trim();
       if (soundMuted || !cleaned || typeof window === 'undefined') return;
 
       stopCurrentAudio();
 
-      const playUrl = (url: string) => {
-        const audio = new Audio(url);
+      const voice = voiceOverride ?? resolveVoiceForText(ttsVoiceMode, cleaned);
+      const cacheKey = buildSingleAudioKey(voice, cleaned);
+
+      const staticUrl = staticAudioManifestRef.current[cacheKey];
+      const cachedUrl = staticUrl || ttsBlobCacheRef.current.get(cacheKey);
+      if (cachedUrl) {
+        const audio = new Audio(cachedUrl);
         activeAudioRef.current = audio;
         audio.onended = () => {
           if (activeAudioRef.current === audio) {
@@ -486,37 +564,21 @@ export default function NihongoN5Page() {
           }
           speakWithWebSpeech(cleaned);
         });
-      };
-
-      const cachedUrl = ttsBlobCacheRef.current.get(cleaned);
-      if (cachedUrl) {
-        playUrl(cachedUrl);
         return;
       }
 
       const controller = new AbortController();
       ttsAbortRef.current = controller;
 
-      void fetch(`/api/tts?text=${encodeURIComponent(cleaned)}`, {
-        signal: controller.signal,
-      })
+      void fetch(
+        `/api/tts?text=${encodeURIComponent(cleaned)}&voice=${encodeURIComponent(voice)}`,
+        { signal: controller.signal }
+      )
         .then(async (res) => {
           if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
           const blob = await res.blob();
           if (controller.signal.aborted) return;
-
-          const objectUrl = URL.createObjectURL(blob);
-          const cache = ttsBlobCacheRef.current;
-          if (cache.size >= 200) {
-            const oldestKey = cache.keys().next().value;
-            if (oldestKey !== undefined) {
-              const oldestUrl = cache.get(oldestKey);
-              if (oldestUrl) URL.revokeObjectURL(oldestUrl);
-              cache.delete(oldestKey);
-            }
-          }
-          cache.set(cleaned, objectUrl);
-          playUrl(objectUrl);
+          cacheAndPlayBlob(cacheKey, blob, cleaned);
         })
         .catch((err: unknown) => {
           if (err instanceof DOMException && err.name === 'AbortError') {
@@ -525,7 +587,109 @@ export default function NihongoN5Page() {
           speakWithWebSpeech(cleaned);
         });
     },
-    [soundMuted, stopCurrentAudio, speakWithWebSpeech]
+    [
+      soundMuted,
+      ttsVoiceMode,
+      stopCurrentAudio,
+      cacheAndPlayBlob,
+      speakWithWebSpeech,
+    ]
+  );
+
+  // Multi-speaker dialog TTS (distinct voices for Speaker A and Speaker B)
+  const speakDialog = useCallback(
+    (payload: SpeakDialogPayload) => {
+      if (
+        soundMuted ||
+        typeof window === 'undefined' ||
+        payload.lines.length === 0
+      ) {
+        return;
+      }
+
+      const cleanedLines = payload.lines
+        .map((line) => ({
+          speaker: line.speaker,
+          text: line.text.trim(),
+        }))
+        .filter((line) => line.text.length > 0);
+      if (cleanedLines.length === 0) return;
+
+      stopCurrentAudio();
+
+      const fallbackText = cleanedLines.map((l) => l.text).join(' ');
+      const cacheKey = buildDialogAudioKey(payload.speakers, cleanedLines);
+
+      const staticUrl = staticAudioManifestRef.current[cacheKey];
+      const cachedUrl = staticUrl || ttsBlobCacheRef.current.get(cacheKey);
+      if (cachedUrl) {
+        const audio = new Audio(cachedUrl);
+        activeAudioRef.current = audio;
+        audio.onended = () => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+        };
+        audio.onerror = () => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+          speakWithWebSpeech(fallbackText);
+        };
+        void audio.play().catch(() => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+          speakWithWebSpeech(fallbackText);
+        });
+        return;
+      }
+
+      const controller = new AbortController();
+      ttsAbortRef.current = controller;
+
+      void fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          speakers: payload.speakers,
+          lines: cleanedLines,
+        }),
+        signal: controller.signal,
+      })
+        .then(async (res) => {
+          if (!res.ok) throw new Error(`Dialog TTS HTTP ${res.status}`);
+          const blob = await res.blob();
+          if (controller.signal.aborted) return;
+          cacheAndPlayBlob(cacheKey, blob, fallbackText);
+        })
+        .catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return;
+          }
+          speakWithWebSpeech(fallbackText);
+        });
+    },
+    [soundMuted, stopCurrentAudio, cacheAndPlayBlob, speakWithWebSpeech]
+  );
+
+  const handleChangeTtsVoiceMode = useCallback(
+    (nextMode: TTSVoiceMode) => {
+      setTtsVoiceMode(nextMode);
+      stopCurrentAudio();
+      try {
+        localStorage.setItem(VOICE_MODE_KEY, nextMode);
+      } catch {
+        // ignore
+      }
+      if (nextMode === 'auto') {
+        showToast('🎭 Suara: Beragam (Cowok, Cewek, Muda & Senior)');
+      } else {
+        const opt = getVoiceOption(nextMode);
+        showToast(`${opt.emoji} Suara: ${opt.label}`);
+      }
+    },
+    [stopCurrentAudio, showToast]
   );
 
   const toggleSoundMuted = () => {
@@ -790,6 +954,8 @@ export default function NihongoN5Page() {
         }}
         soundMuted={soundMuted}
         onToggleSound={toggleSoundMuted}
+        ttsVoiceMode={ttsVoiceMode}
+        onChangeTtsVoiceMode={handleChangeTtsVoiceMode}
         account={account}
         cloudEnabled={cloudEnabled}
         syncState={syncState}
@@ -832,7 +998,9 @@ export default function NihongoN5Page() {
           />
         )}
 
-        {activeTab === 'kuis' && <QuizSection speakJP={speakJP} />}
+        {activeTab === 'kuis' && (
+          <QuizSection speakJP={speakJP} speakDialog={speakDialog} />
+        )}
       </AppShell>
 
       {/* ================= ACCOUNT & SYNC MODAL ================= */}

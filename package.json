@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tts:dry-run": "node scripts/run-ts.mjs scripts/generate-tts-audio.ts --dry-run",
+    "tts:generate": "node scripts/run-ts.mjs scripts/generate-tts-audio.ts",
+    "tts:elevenlabs": "node scripts/run-ts.mjs scripts/generate-tts-audio.ts --provider=elevenlabs",
+    "tts:gcloud": "node scripts/run-ts.mjs scripts/generate-tts-audio.ts --provider=gcloud",
+    "tts:voicevox": "node scripts/run-ts.mjs scripts/generate-tts-audio.ts --provider=voicevox"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

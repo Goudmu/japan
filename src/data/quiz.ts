@@ -9,6 +9,12 @@ import {
   type QuizVisualRaw,
   type QuizVisualSpec,
 } from './visuals';
+import {
+  QUIZ_LISTENING_BY_TOPIC,
+  type QuizListeningLine,
+  type QuizListeningRaw,
+} from './listening';
+import { QUIZ_LISTENING_V4_BY_TOPIC } from './listening-v4';
 
 export type {
   QuizReadingParagraph,
@@ -16,6 +22,8 @@ export type {
   QuizReadingSubQuestion,
   QuizVisualRaw,
   QuizVisualSpec,
+  QuizListeningLine,
+  QuizListeningRaw,
 };
 
 export type QuizQuestionType =
@@ -24,7 +32,9 @@ export type QuizQuestionType =
   | 'arrange'
   | 'dialog'
   | 'reading'
-  | 'image';
+  | 'image'
+  | 'listening'
+  | 'listening_v4';
 export type QuizTypeFilter = 'all' | QuizQuestionType;
 
 export type QuizChoiceTuple = [
@@ -67,6 +77,8 @@ export interface QuizTopicGroupBase {
 export interface QuizTopicGroup extends QuizTopicGroupBase {
   reading: QuizReadingRaw[];
   image: QuizVisualRaw[];
+  listening: QuizListeningRaw[];
+  listeningV4: QuizListeningRaw[];
 }
 
 export interface QuizChoiceQuestion {
@@ -143,12 +155,31 @@ export interface QuizImageQuestion {
   exp: string;
 }
 
+export interface QuizListeningQuestion {
+  uid: string;
+  topicId: string;
+  topicTitle: string;
+  type: 'listening' | 'listening_v4';
+  title: string;
+  situation: string;
+  lines: QuizListeningLine[];
+  questionJp: string;
+  questionId: string;
+  options: [string, string, string, string];
+  optionsId: [string, string, string, string];
+  answerIdx: number;
+  fullJp: string;
+  artiId: string;
+  exp: string;
+}
+
 export type QuizQuestion =
   | QuizChoiceQuestion
   | QuizArrangeQuestion
   | QuizDialogQuestion
   | QuizReadingQuestion
-  | QuizImageQuestion;
+  | QuizImageQuestion
+  | QuizListeningQuestion;
 
 export const QUIZ_TYPE_META: Record<QuizQuestionType, { label: string; short: string }> = {
   furigana: { label: '🔤 Tebak Furigana', short: 'Furigana' },
@@ -157,6 +188,11 @@ export const QUIZ_TYPE_META: Record<QuizQuestionType, { label: string; short: st
   dialog: { label: '💬 Percakapan', short: 'Percakapan' },
   reading: { label: '📖 Bacaan Cerita', short: 'Cerita' },
   image: { label: '🖼️ Soal Gambar', short: 'Gambar' },
+  listening: { label: '🎧 Listening (聴解)', short: 'Listening' },
+  listening_v4: {
+    label: '🎙️ Listening Baru (Coba Eleven_v4)',
+    short: 'Listening v4',
+  },
 };
 
 const RAW_QUIZ_TOPIC_GROUPS: QuizTopicGroupBase[] = [
@@ -2620,6 +2656,8 @@ export const QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = RAW_QUIZ_TOPIC_GROUPS.map(
     ...group,
     reading: QUIZ_READINGS_BY_TOPIC[group.id] ?? [],
     image: QUIZ_VISUALS_BY_TOPIC[group.id] ?? [],
+    listening: QUIZ_LISTENING_BY_TOPIC[group.id] ?? [],
+    listeningV4: QUIZ_LISTENING_V4_BY_TOPIC[group.id] ?? [],
   })
 );
 
@@ -2742,6 +2780,50 @@ export function buildQuestionsForTopic(
         fullJp: img.fullJp,
         artiId: img.artiId,
         exp: img.exp,
+      });
+    });
+  }
+
+  if (typeFilter === 'all' || typeFilter === 'listening') {
+    (topicGroup.listening || []).forEach((item, idx) => {
+      items.push({
+        uid: `${topicGroup.id}-l-${idx}`,
+        topicId: topicGroup.id,
+        topicTitle: topicGroup.title,
+        type: 'listening',
+        title: item.title,
+        situation: item.situation,
+        lines: item.lines,
+        questionJp: item.questionJp,
+        questionId: item.questionId,
+        options: item.options,
+        optionsId: item.optionsId,
+        answerIdx: item.answerIdx,
+        fullJp: `${item.questionJp} → ${item.options[item.answerIdx]}`,
+        artiId: `${item.questionId} → ${item.optionsId[item.answerIdx]}`,
+        exp: item.exp,
+      });
+    });
+  }
+
+  if (typeFilter === 'all' || typeFilter === 'listening_v4') {
+    (topicGroup.listeningV4 || []).forEach((item, idx) => {
+      items.push({
+        uid: `${topicGroup.id}-lv4-${idx}`,
+        topicId: topicGroup.id,
+        topicTitle: topicGroup.title,
+        type: 'listening_v4',
+        title: item.title,
+        situation: item.situation,
+        lines: item.lines,
+        questionJp: item.questionJp,
+        questionId: item.questionId,
+        options: item.options,
+        optionsId: item.optionsId,
+        answerIdx: item.answerIdx,
+        fullJp: `${item.questionJp} → ${item.options[item.answerIdx]}`,
+        artiId: `${item.questionId} → ${item.optionsId[item.answerIdx]}`,
+        exp: item.exp,
       });
     });
   }

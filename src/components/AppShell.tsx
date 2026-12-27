@@ -2,6 +2,7 @@
 
 import React from 'react';
 import type { AccountProfile, SyncState } from '@/components/AccountModal';
+import { TTS_VOICES, type TTSVoiceMode } from '@/lib/tts-voices';
 
 export type TabKey =
   | 'roadmap'
@@ -39,6 +40,8 @@ interface AppShellProps {
   };
   soundMuted: boolean;
   onToggleSound: () => void;
+  ttsVoiceMode: TTSVoiceMode;
+  onChangeTtsVoiceMode: (mode: TTSVoiceMode) => void;
   account: AccountProfile | null;
   cloudEnabled: boolean;
   syncState: SyncState;
@@ -57,6 +60,8 @@ export default function AppShell({
   stats,
   soundMuted,
   onToggleSound,
+  ttsVoiceMode,
+  onChangeTtsVoiceMode,
   account,
   cloudEnabled,
   syncState,
@@ -95,6 +100,29 @@ export default function AppShell({
     : 0;
   const overallPct = Math.round(
     (roadmapPercent + kanjiPct + vocabPct + bunpouPct) / 4
+  );
+
+  const femaleVoices = TTS_VOICES.filter((v) => v.gender === 'female');
+  const maleVoices = TTS_VOICES.filter((v) => v.gender === 'male');
+
+  const renderVoiceOptions = () => (
+    <>
+      <option value="auto">🎭 Beragam (Acak)</option>
+      <optgroup label="Suara Perempuan">
+        {femaleVoices.map((v) => (
+          <option key={v.id} value={v.id}>
+            {v.emoji} {v.label}
+          </option>
+        ))}
+      </optgroup>
+      <optgroup label="Suara Laki-laki">
+        {maleVoices.map((v) => (
+          <option key={v.id} value={v.id}>
+            {v.emoji} {v.label}
+          </option>
+        ))}
+      </optgroup>
+    </>
   );
 
   return (
@@ -330,6 +358,23 @@ export default function AppShell({
             </span>
           </button>
 
+          <label className="block space-y-1">
+            <span className="text-[11px] font-semibold text-slate-500 px-1">
+              Karakter Suara
+            </span>
+            <select
+              value={ttsVoiceMode}
+              disabled={soundMuted}
+              onChange={(e) =>
+                onChangeTtsVoiceMode(e.target.value as TTSVoiceMode)
+              }
+              aria-label="Pilih karakter suara pelafalan"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-indigojp-300 focus:outline-none focus:ring-2 focus:ring-indigojp-200 disabled:opacity-50 cursor-pointer"
+            >
+              {renderVoiceOptions()}
+            </select>
+          </label>
+
           <button
             type="button"
             onClick={onOpenAccountModal}
@@ -394,6 +439,17 @@ export default function AppShell({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <select
+              value={ttsVoiceMode}
+              disabled={soundMuted}
+              onChange={(e) =>
+                onChangeTtsVoiceMode(e.target.value as TTSVoiceMode)
+              }
+              aria-label="Pilih karakter suara pelafalan"
+              className="h-9 max-w-[116px] px-2 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigojp-200 disabled:opacity-50 cursor-pointer truncate"
+            >
+              {renderVoiceOptions()}
+            </select>
             <button
               type="button"
               onClick={onToggleSound}
@@ -439,6 +495,17 @@ export default function AppShell({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
+            <select
+              value={ttsVoiceMode}
+              disabled={soundMuted}
+              onChange={(e) =>
+                onChangeTtsVoiceMode(e.target.value as TTSVoiceMode)
+              }
+              aria-label="Pilih karakter suara pelafalan"
+              className="h-9 max-w-[168px] px-2.5 rounded-full border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 hover:border-indigojp-300 focus:outline-none focus:ring-2 focus:ring-indigojp-200 disabled:opacity-50 cursor-pointer"
+            >
+              {renderVoiceOptions()}
+            </select>
             <div className="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-full px-3.5 py-1.5">
               <span className="text-xs font-semibold text-slate-600">
                 Roadmap

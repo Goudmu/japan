@@ -6,10 +6,17 @@ import {
   QUIZ_TYPE_META,
   buildQuestionsForTopic,
   getAllQuizItems,
+  type QuizDialogQuestion,
+  type QuizListeningQuestion,
   type QuizQuestion,
   type QuizQuestionType,
   type QuizTypeFilter,
 } from '@/data/quiz';
+import {
+  pickDialogSpeakerPair,
+  type GeminiVoiceName,
+  type SpeakDialogPayload,
+} from '@/lib/tts-voices';
 import { hasKanji, shuffleArray } from '@/lib/utils';
 import FuriganaText from './FuriganaText';
 import QuizVisualDiagram from './QuizVisualDiagram';
@@ -37,14 +44,56 @@ function emptyTypeStats(): TypeStatsMap {
     dialog: { correct: 0, total: 0 },
     reading: { correct: 0, total: 0 },
     image: { correct: 0, total: 0 },
+    listening: { correct: 0, total: 0 },
+    listening_v4: { correct: 0, total: 0 },
   };
 }
 
 interface QuizSectionProps {
-  speakJP: (text: string) => void;
+  speakJP: (text: string, voiceOverride?: GeminiVoiceName) => void;
+  speakDialog: (payload: SpeakDialogPayload) => void;
 }
 
-export default function QuizSection({ speakJP }: QuizSectionProps) {
+function buildDialogSpeechPayload(q: QuizDialogQuestion): SpeakDialogPayload {
+  const speakers = pickDialogSpeakerPair(q.uid);
+  const lines = q.lines.map((line) => ({
+    speaker: line.speaker,
+    text: line.jp.replace(/___([123])___/g, (_, idxStr: string) => {
+      const slotIdx = Number(idxStr) - 1;
+      return q.answers[slotIdx] ?? '';
+    }),
+  }));
+  return {
+    id: q.uid,
+    speakers: {
+      A: speakers.A.id,
+      B: speakers.B.id,
+    },
+    lines,
+  };
+}
+
+function buildListeningSpeechPayload(
+  q: QuizListeningQuestion
+): SpeakDialogPayload {
+  const speakers = pickDialogSpeakerPair(q.uid);
+  return {
+    id: q.uid,
+    speakers: {
+      A: speakers.A.id,
+      B: speakers.B.id,
+    },
+    lines: q.lines.map((line) => ({
+      speaker: line.speaker,
+      text: line.jp,
+    })),
+  };
+}
+
+export default function QuizSection({
+  speakJP,
+  speakDialog,
+}: QuizSectionProps) {
   const [screen, setScreen] = useState<QuizScreen>('lobby');
   const [typeFilter, setTypeFilter] = useState<QuizTypeFilter>('all');
   const [lengthMode, setLengthMode] = useState<QuizLengthMode>('10');
@@ -90,6 +139,12 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
   const [imageShowFurigana, setImageShowFurigana] = useState(false);
   const [imageShowTranslation, setImageShowTranslation] = useState(false);
 
+  // Listening (聴解 JLPT) state
+  const [listeningShowTranscript, setListeningShowTranscript] = useState(false);
+  const [listeningShowFurigana, setListeningShowFurigana] = useState(false);
+  const [listeningShowTranslation, setListeningShowTranslation] =
+    useState(false);
+
   const currentQuestion = queue[idx] ?? null;
 
   const prepareQuestionState = (q: QuizQuestion | undefined) => {
@@ -116,6 +171,8 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
       setDialogActiveSlot(0);
     } else if (q.type === 'reading') {
       setReadingAnswers([null, null, null]);
+    } else if (q.type === 'listening' || q.type === 'listening_v4') {
+      setListeningShowTranscript(false);
     }
   };
 
@@ -160,7 +217,13 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
     } else {
       setMissed((prev) => [...prev, { q, userAnswer }]);
     }
-    if (q.type !== 'reading') {
+    if (q.type === 'dialog') {
+      speakDialog(buildDialogSpeechPayload(q));
+    } else if (
+      q.type !== 'reading' &&
+      q.type !== 'listening' &&
+      q.type !== 'listening_v4'
+    ) {
       speakJP(q.fullJp);
     }
   };
@@ -170,7 +233,9 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
     if (
       currentQuestion.type !== 'furigana' &&
       currentQuestion.type !== 'grammar' &&
-      currentQuestion.type !== 'image'
+      currentQuestion.type !== 'image' &&
+      currentQuestion.type !== 'listening' &&
+      currentQuestion.type !== 'listening_v4'
     ) {
       return;
     }
@@ -397,6 +462,8 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                     ['dialog', '💬 4. Percakapan (Dialog)'],
                     ['reading', '📖 5. Bacaan Cerita (JLPT)'],
                     ['image', '🖼️ 6. Soal Gambar (JLPT)'],
+                    ['listening', '🎧 7. Listening (聴解)'],
+                    ['listening_v4', '🎙️ 8. Listening Baru (Coba Eleven_v4)'],
                   ] as const
                 ).map(([t, label]) => {
                   const active = typeFilter === t;
@@ -485,6 +552,12 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                       </span>
                       <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
                         🖼️ {g.image.length}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        🎧 {g.listening.length}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        🎙️ {g.listeningV4.length}
                       </span>
                     </div>
                   </div>
@@ -809,11 +882,68 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                   </div>
                 </div>
 
+                {/* Speaker Voice Legend */}
+                {(() => {
+                  const dialogSpeakers = pickDialogSpeakerPair(
+                    currentQuestion.uid
+                  );
+                  return (
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200/80 text-xs">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700 font-semibold border border-indigojp-100">
+                          <span className="w-4 h-4 rounded-full bg-indigojp-700 text-white inline-flex items-center justify-center text-[10px] font-bold">
+                            A
+                          </span>
+                          <span>
+                            {dialogSpeakers.A.emoji}{' '}
+                            {dialogSpeakers.A.shortLabel}
+                          </span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sakura-50 text-sakura-700 font-semibold border border-sakura-100">
+                          <span className="w-4 h-4 rounded-full bg-sakura-600 text-white inline-flex items-center justify-center text-[10px] font-bold">
+                            B
+                          </span>
+                          <span>
+                            {dialogSpeakers.B.emoji}{' '}
+                            {dialogSpeakers.B.shortLabel}
+                          </span>
+                        </span>
+                      </div>
+                      {locked && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            speakDialog(
+                              buildDialogSpeechPayload(currentQuestion)
+                            )
+                          }
+                          className="px-2.5 py-1 rounded-lg bg-indigojp-50 hover:bg-indigojp-100 text-indigojp-700 border border-indigojp-200 text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                          🔊 Putar Dialog (2 Suara)
+                        </button>
+                      )}
+                    </div>
+                  );
+                })()}
+
                 {/* Dialog Bubbles */}
                 <div className="space-y-3 bg-slate-50/80 border border-slate-200 rounded-2xl p-4">
                   {currentQuestion.lines.map((line, lineIdx) => {
                     const isA = line.speaker === 'A';
                     const parts = line.jp.split(/(___[123]___)/g);
+                    const dialogSpeakers = pickDialogSpeakerPair(
+                      currentQuestion.uid
+                    );
+                    const lineVoice = isA
+                      ? dialogSpeakers.A.id
+                      : dialogSpeakers.B.id;
+                    const hasBlank = /___[123]___/.test(line.jp);
+                    const completedLineText = line.jp.replace(
+                      /___([123])___/g,
+                      (_, idxStr: string) =>
+                        currentQuestion.answers[Number(idxStr) - 1] ?? ''
+                    );
+                    const canPlayLine = locked || !hasBlank;
                     return (
                       <div
                         key={`${currentQuestion.uid}-line-${lineIdx}`}
@@ -829,7 +959,8 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                           {line.speaker}
                         </span>
                         <div className="flex-1 bg-white rounded-2xl border border-slate-200/80 px-4 py-3 shadow-2xs space-y-1">
-                          <div className="font-jp text-base sm:text-lg font-medium text-slate-900 leading-loose">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="font-jp text-base sm:text-lg font-medium text-slate-900 leading-loose flex-1">
                             {parts.map((part, pIdx) => {
                               const match = part.match(/^___([123])___$/);
                               if (!match) {
@@ -890,6 +1021,19 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                                 </button>
                               );
                             })}
+                            </div>
+                            {canPlayLine && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  speakJP(completedLineText, lineVoice)
+                                }
+                                title={`Dengar suara pembicara ${line.speaker}`}
+                                className="shrink-0 w-7 h-7 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-500 hover:text-indigojp-700 border border-slate-200 flex items-center justify-center text-xs transition-colors cursor-pointer mt-0.5"
+                              >
+                                🔊
+                              </button>
+                            )}
                           </div>
                           {dialogShowTranslation && (
                             <div className="text-xs text-slate-500 pt-1 border-t border-slate-100">
@@ -1325,6 +1469,235 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
               </div>
             )}
 
+            {/* TYPE 7 & 8: LISTENING (聴解 JLPT) & LISTENING V4 */}
+            {(currentQuestion.type === 'listening' ||
+              currentQuestion.type === 'listening_v4') && (() => {
+              const listeningSpeakers = pickDialogSpeakerPair(
+                currentQuestion.uid
+              );
+              const showScript = locked || listeningShowTranscript;
+              return (
+                <div key={currentQuestion.uid} className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-lg bg-indigojp-50 text-indigojp-700 border border-indigojp-200 text-xs font-bold">
+                        {currentQuestion.type === 'listening_v4'
+                          ? '🎙️ 聴解 (Eleven v4)'
+                          : '🎧 聴解'}{' '}
+                        · {currentQuestion.title}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setListeningShowFurigana((v) => !v)}
+                        className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                          listeningShowFurigana
+                            ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        あ Furigana: {listeningShowFurigana ? 'ON' : 'OFF'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setListeningShowTranslation((v) => !v)}
+                        className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                          listeningShowTranslation
+                            ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        🇮🇩 Arti: {listeningShowTranslation ? 'ON' : 'OFF'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* JLPT Audio Player Panel */}
+                  <div className="rounded-2xl bg-gradient-to-br from-indigojp-900 to-indigojp-800 text-white p-5 space-y-4 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-indigojp-200">
+                        Situasi Percakapan (JLPT N5)
+                      </span>
+                      <div className="flex items-center gap-1.5 text-[11px]">
+                        <span className="px-2 py-0.5 rounded-full bg-white/15 font-semibold">
+                          A: {listeningSpeakers.A.emoji}{' '}
+                          {listeningSpeakers.A.shortLabel}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-white/15 font-semibold">
+                          B: {listeningSpeakers.B.emoji}{' '}
+                          {listeningSpeakers.B.shortLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-indigojp-100 leading-relaxed">
+                      {currentQuestion.situation}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          speakDialog(
+                            buildListeningSpeechPayload(currentQuestion)
+                          )
+                        }
+                        className="px-4 py-2.5 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-sm font-bold shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
+                      >
+                        <span>🎧</span>
+                        <span>Putar Audio Percakapan (2 Suara)</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => speakJP(currentQuestion.questionJp)}
+                        className="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        🔊 Dengar Pertanyaan
+                      </button>
+                      {!locked && (
+                        <button
+                          type="button"
+                          onClick={() => setListeningShowTranscript((v) => !v)}
+                          className="ml-auto px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-indigojp-100 text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          {listeningShowTranscript
+                            ? '🙈 Sembunyikan Transkrip'
+                            : '📝 Intip Transkrip'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Collapsible Transcript (hidden before answering unless toggled) */}
+                  {showScript && (
+                    <div className="space-y-2.5 bg-slate-50/90 border border-slate-200 rounded-2xl p-4">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        Transkrip Percakapan
+                      </div>
+                      {currentQuestion.lines.map((line, lineIdx) => {
+                        const isA = line.speaker === 'A';
+                        const lineVoice = isA
+                          ? listeningSpeakers.A.id
+                          : listeningSpeakers.B.id;
+                        return (
+                          <div
+                            key={`${currentQuestion.uid}-l-${lineIdx}`}
+                            className="flex items-start gap-2.5"
+                          >
+                            <span
+                              className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
+                                isA
+                                  ? 'bg-indigojp-700 text-white'
+                                  : 'bg-sakura-600 text-white'
+                              }`}
+                            >
+                              {line.speaker}
+                            </span>
+                            <div className="flex-1 bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5 space-y-1">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="font-jp text-sm sm:text-base font-medium text-slate-900 leading-relaxed flex-1">
+                                  <FuriganaText
+                                    text={line.jp}
+                                    forceShow={listeningShowFurigana}
+                                  />
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => speakJP(line.jp, lineVoice)}
+                                  title={`Dengar baris pembicara ${line.speaker}`}
+                                  className="shrink-0 w-7 h-7 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-500 hover:text-indigojp-700 border border-slate-200 flex items-center justify-center text-xs transition-colors cursor-pointer"
+                                >
+                                  🔊
+                                </button>
+                              </div>
+                              {(locked || listeningShowTranslation) && (
+                                <div className="text-xs text-slate-500 pt-1 border-t border-slate-100">
+                                  {line.id}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Question Box */}
+                  <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                        <FuriganaText
+                          text={currentQuestion.questionJp}
+                          forceShow={listeningShowFurigana}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => speakJP(currentQuestion.questionJp)}
+                        className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        🔊 Soal
+                      </button>
+                    </div>
+                    {listeningShowTranslation && (
+                      <div className="text-xs sm:text-sm text-slate-500">
+                        {currentQuestion.questionId}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 4 Choices */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {currentQuestion.options.map((opt, cIdx) => {
+                      let btnStyle =
+                        'bg-white border-slate-200 hover:border-indigojp-400 hover:bg-indigojp-50/40 text-slate-900';
+                      if (locked) {
+                        if (cIdx === currentQuestion.answerIdx) {
+                          btnStyle =
+                            'bg-emerald-50 border-emerald-500 text-emerald-800 ring-1 ring-emerald-200';
+                        } else if (cIdx === selectedChoiceIdx) {
+                          btnStyle =
+                            'bg-sakura-50 border-sakura-500 text-sakura-700';
+                        } else {
+                          btnStyle =
+                            'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                        }
+                      }
+                      return (
+                        <button
+                          key={`${currentQuestion.uid}-opt-${cIdx}`}
+                          type="button"
+                          disabled={locked}
+                          onClick={() => handleChoiceAnswer(cIdx)}
+                          className={`p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer disabled:cursor-default ${btnStyle}`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                              {cIdx + 1}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="font-jp text-sm sm:text-base font-bold leading-snug">
+                                <FuriganaText
+                                  text={opt}
+                                  forceShow={listeningShowFurigana}
+                                />
+                              </div>
+                              {(listeningShowTranslation || locked) && (
+                                <div className="text-xs text-slate-500 mt-0.5">
+                                  {currentQuestion.optionsId[cIdx]}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* Shared Feedback & Explanation Box */}
             {locked && lastIsCorrect !== null && (
               <div
@@ -1375,10 +1748,29 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                       </div>
                       <button
                         type="button"
-                        onClick={() => speakJP(currentQuestion.fullJp)}
+                        onClick={() => {
+                          if (currentQuestion.type === 'dialog') {
+                            speakDialog(
+                              buildDialogSpeechPayload(currentQuestion)
+                            );
+                          } else if (
+                            currentQuestion.type === 'listening' ||
+                            currentQuestion.type === 'listening_v4'
+                          ) {
+                            speakDialog(
+                              buildListeningSpeechPayload(currentQuestion)
+                            );
+                          } else {
+                            speakJP(currentQuestion.fullJp);
+                          }
+                        }}
                         className="px-3 py-1.5 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        🔊 Dengar Kalimat
+                        {currentQuestion.type === 'dialog' ||
+                        currentQuestion.type === 'listening' ||
+                        currentQuestion.type === 'listening_v4'
+                          ? '🔊 Dengar Dialog (2 Suara)'
+                          : '🔊 Dengar Kalimat'}
                       </button>
                     </div>
                     <div className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
