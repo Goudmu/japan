@@ -4,11 +4,18 @@ import {
   type QuizReadingRaw,
   type QuizReadingSubQuestion,
 } from './readings';
+import {
+  QUIZ_VISUALS_BY_TOPIC,
+  type QuizVisualRaw,
+  type QuizVisualSpec,
+} from './visuals';
 
 export type {
   QuizReadingParagraph,
   QuizReadingRaw,
   QuizReadingSubQuestion,
+  QuizVisualRaw,
+  QuizVisualSpec,
 };
 
 export type QuizQuestionType =
@@ -16,7 +23,8 @@ export type QuizQuestionType =
   | 'grammar'
   | 'arrange'
   | 'dialog'
-  | 'reading';
+  | 'reading'
+  | 'image';
 export type QuizTypeFilter = 'all' | QuizQuestionType;
 
 export type QuizChoiceTuple = [
@@ -58,6 +66,7 @@ export interface QuizTopicGroupBase {
 
 export interface QuizTopicGroup extends QuizTopicGroupBase {
   reading: QuizReadingRaw[];
+  image: QuizVisualRaw[];
 }
 
 export interface QuizChoiceQuestion {
@@ -117,11 +126,29 @@ export interface QuizReadingQuestion {
   exp: string;
 }
 
+export interface QuizImageQuestion {
+  uid: string;
+  topicId: string;
+  topicTitle: string;
+  type: 'image';
+  visualTag: string;
+  visual: QuizVisualSpec;
+  questionJp: string;
+  questionId: string;
+  options: [string, string, string, string];
+  optionsId: [string, string, string, string];
+  answerIdx: number;
+  fullJp: string;
+  artiId: string;
+  exp: string;
+}
+
 export type QuizQuestion =
   | QuizChoiceQuestion
   | QuizArrangeQuestion
   | QuizDialogQuestion
-  | QuizReadingQuestion;
+  | QuizReadingQuestion
+  | QuizImageQuestion;
 
 export const QUIZ_TYPE_META: Record<QuizQuestionType, { label: string; short: string }> = {
   furigana: { label: '🔤 Tebak Furigana', short: 'Furigana' },
@@ -129,6 +156,7 @@ export const QUIZ_TYPE_META: Record<QuizQuestionType, { label: string; short: st
   arrange: { label: '🧱 Susun Kalimat', short: 'Susun' },
   dialog: { label: '💬 Percakapan', short: 'Percakapan' },
   reading: { label: '📖 Bacaan Cerita', short: 'Cerita' },
+  image: { label: '🖼️ Soal Gambar', short: 'Gambar' },
 };
 
 const RAW_QUIZ_TOPIC_GROUPS: QuizTopicGroupBase[] = [
@@ -2591,6 +2619,7 @@ export const QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = RAW_QUIZ_TOPIC_GROUPS.map(
   (group) => ({
     ...group,
     reading: QUIZ_READINGS_BY_TOPIC[group.id] ?? [],
+    image: QUIZ_VISUALS_BY_TOPIC[group.id] ?? [],
   })
 );
 
@@ -2692,6 +2721,27 @@ export function buildQuestionsForTopic(
         exp: r.questions
           .map((sq, qIdx) => `(${qIdx + 1}) ${sq.exp}`)
           .join(' '),
+      });
+    });
+  }
+
+  if (typeFilter === 'all' || typeFilter === 'image') {
+    (topicGroup.image || []).forEach((img, idx) => {
+      items.push({
+        uid: `${topicGroup.id}-img-${idx}`,
+        topicId: topicGroup.id,
+        topicTitle: topicGroup.title,
+        type: 'image',
+        visualTag: img.visualTag,
+        visual: img.visual,
+        questionJp: img.questionJp,
+        questionId: img.questionId,
+        options: img.options,
+        optionsId: img.optionsId,
+        answerIdx: img.answerIdx,
+        fullJp: img.fullJp,
+        artiId: img.artiId,
+        exp: img.exp,
       });
     });
   }

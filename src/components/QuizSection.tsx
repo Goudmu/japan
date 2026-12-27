@@ -12,6 +12,7 @@ import {
 } from '@/data/quiz';
 import { hasKanji, shuffleArray } from '@/lib/utils';
 import FuriganaText from './FuriganaText';
+import QuizVisualDiagram from './QuizVisualDiagram';
 
 type QuizScreen = 'lobby' | 'active' | 'result';
 type QuizLengthMode = '10' | 'all';
@@ -35,6 +36,7 @@ function emptyTypeStats(): TypeStatsMap {
     arrange: { correct: 0, total: 0 },
     dialog: { correct: 0, total: 0 },
     reading: { correct: 0, total: 0 },
+    image: { correct: 0, total: 0 },
   };
 }
 
@@ -83,6 +85,10 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
   >([null, null, null]);
   const [readingShowFurigana, setReadingShowFurigana] = useState(false);
   const [readingShowTranslation, setReadingShowTranslation] = useState(false);
+
+  // Image (Gambar JLPT) state
+  const [imageShowFurigana, setImageShowFurigana] = useState(false);
+  const [imageShowTranslation, setImageShowTranslation] = useState(false);
 
   const currentQuestion = queue[idx] ?? null;
 
@@ -163,7 +169,8 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
     if (locked || !currentQuestion) return;
     if (
       currentQuestion.type !== 'furigana' &&
-      currentQuestion.type !== 'grammar'
+      currentQuestion.type !== 'grammar' &&
+      currentQuestion.type !== 'image'
     ) {
       return;
     }
@@ -336,7 +343,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold">
-                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik • 5 Tipe Soal
+                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik • 6 Tipe Soal
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -389,6 +396,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                     ['arrange', '🧱 3. Susun Kalimat (ID → JP)'],
                     ['dialog', '💬 4. Percakapan (Dialog)'],
                     ['reading', '📖 5. Bacaan Cerita (JLPT)'],
+                    ['image', '🖼️ 6. Soal Gambar (JLPT)'],
                   ] as const
                 ).map(([t, label]) => {
                   const active = typeFilter === t;
@@ -474,6 +482,9 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
                       </span>
                       <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
                         📖 {g.reading.length}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                        🖼️ {g.image.length}
                       </span>
                     </div>
                   </div>
@@ -1202,6 +1213,118 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
               </div>
             )}
 
+            {/* TYPE 6: IMAGE / VISUAL QUESTION (SOAL GAMBAR JLPT) */}
+            {currentQuestion.type === 'image' && (
+              <div key={currentQuestion.uid} className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-1 rounded-lg bg-indigojp-50 text-indigojp-700 border border-indigojp-200 text-xs font-bold">
+                      🖼️ {currentQuestion.visualTag}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setImageShowFurigana((v) => !v)}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                        imageShowFurigana
+                          ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      ふ Furigana: {imageShowFurigana ? 'ON' : 'OFF'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setImageShowTranslation((v) => !v)}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                        imageShowTranslation
+                          ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      🇮🇩 Arti: {imageShowTranslation ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Diagram Card */}
+                <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200">
+                  <QuizVisualDiagram spec={currentQuestion.visual} />
+                </div>
+
+                {/* Question Prompt */}
+                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-jp text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+                      <FuriganaText
+                        text={currentQuestion.questionJp}
+                        forceShow={imageShowFurigana}
+                      />
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => speakJP(currentQuestion.questionJp)}
+                      className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      🔊 Soal
+                    </button>
+                  </div>
+                  {imageShowTranslation && (
+                    <p className="text-xs sm:text-sm text-slate-600">
+                      {currentQuestion.questionId}
+                    </p>
+                  )}
+                </div>
+
+                {/* 4 Options */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {currentQuestion.options.map((opt, optIdx) => {
+                    let style =
+                      'border-slate-200 bg-white hover:bg-indigojp-50 hover:border-indigojp-300 text-slate-800';
+                    if (locked) {
+                      if (optIdx === currentQuestion.answerIdx) {
+                        style =
+                          'border-emerald-500 bg-emerald-50 text-emerald-800';
+                      } else if (
+                        optIdx === selectedChoiceIdx &&
+                        !lastIsCorrect
+                      ) {
+                        style = 'border-sakura-500 bg-sakura-50 text-sakura-700';
+                      }
+                    }
+                    return (
+                      <button
+                        key={`${currentQuestion.uid}-img-opt-${optIdx}`}
+                        type="button"
+                        disabled={locked}
+                        onClick={() => handleChoiceAnswer(optIdx)}
+                        className={`py-3.5 px-4 rounded-xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer disabled:cursor-default ${style}`}
+                      >
+                        <span className="w-7 h-7 mt-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-sans font-bold flex items-center justify-center shrink-0">
+                          {String.fromCharCode(65 + optIdx)}
+                        </span>
+                        <span className="flex-1 space-y-0.5">
+                          <span className="block font-jp font-bold text-base sm:text-lg leading-relaxed">
+                            <FuriganaText
+                              text={opt}
+                              forceShow={imageShowFurigana}
+                            />
+                          </span>
+                          {imageShowTranslation &&
+                            currentQuestion.optionsId[optIdx] && (
+                              <span className="block text-xs font-sans font-normal text-slate-500">
+                                {currentQuestion.optionsId[optIdx]}
+                              </span>
+                            )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Shared Feedback & Explanation Box */}
             {locked && lastIsCorrect !== null && (
               <div
@@ -1326,7 +1449,7 @@ export default function QuizSection({ speakJP }: QuizSectionProps) {
             </div>
 
             {/* Type Breakdown */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-left">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-left">
               {(
                 Object.entries(typeStats) as [
                   QuizQuestionType,
