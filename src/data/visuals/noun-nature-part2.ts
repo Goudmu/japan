@@ -21,6 +21,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '一番暑い町は那覇です。',
     artiId: 'Kota yang paling panas adalah Naha.',
     exp: 'Pada peta cuaca, 那覇 (なは = Naha) memiliki suhu tertinggi yaitu 32℃, lebih panas dari 名古屋 (29℃), 東京 (27℃), dan 仙台 (22℃).',
+    level: 'easy',
   },
   {
     visualTag: 'Peta Cuaca Musim Dingin (冬の天気)',
@@ -42,6 +43,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '一番寒い町は旭川です。',
     artiId: 'Kota yang paling dingin adalah Asahikawa.',
     exp: '旭川 (あさひかわ = Asahikawa) bersuhu -6℃, paling rendah dibandingkan 札幌 (-2℃), 仙台 (4℃), dan 東京 (9℃).',
+    level: 'easy',
   },
   {
     visualTag: 'Peta Cuaca Berangin (風の天気予報)',
@@ -63,6 +65,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '今日、風が強い町は長崎です。',
     artiId: 'Hari ini kota yang anginnya kencang adalah Nagasaki.',
     exp: 'Pada peta cuaca, 長崎 (ながさき = Nagasaki) menampilkan ikon angin (windy), yang berarti 風が強い (かぜがつよい = angin kencang).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Cuaca Sore (午後の天気)',
@@ -84,6 +87,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '午後の京都の天気は曇りです。',
     artiId: 'Cuaca di Kyoto pada siang/sore hari adalah mendung.',
     exp: 'Kota 京都 (きょうと = Kyoto) menunjukkan ikon awan ☁️ yang berarti 曇り (くもり = mendung).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Cuaca Cerah (晴れの町)',
@@ -105,6 +109,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '明日、晴れていて暖かい町は福岡です。',
     artiId: 'Besok kota yang cerah dan hangat adalah Fukuoka.',
     exp: '福岡 (ふくおか = Fukuoka) adalah satu-satunya kota dengan cuaca cerah ☀️ (晴れ) dan suhu hangat 23℃.',
+    level: 'medium',
   },
   {
     visualTag: 'Ilustrasi Laut Sore (夕方の海)',
@@ -128,6 +133,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '海の上に船があります。',
     artiId: 'Di atas laut ada kapal.',
     exp: 'Di permukaan laut (海の上) terlihat ikon ⛵ 船 (ふね = kapal/perahu).',
+    level: 'easy',
   },
   {
     visualTag: 'Ilustrasi Hujan di Gunung (雨の山)',
@@ -160,6 +166,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: 'この絵の天気は雨が降っています。',
     artiId: 'Cuaca pada gambar ini sedang turun hujan.',
     exp: 'Langit berwarna mendung hujan dengan rintik hujan dan ikon payung ☔, menunjukkan 雨が降っています (あめがふっています = sedang turun hujan).',
+    level: 'easy',
   },
   {
     visualTag: 'Ilustrasi Sungai & Hewan (川と動物)',
@@ -183,6 +190,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '花のすぐ近くに犬がいます。',
     artiId: 'Tepat di dekat bunga ada anjing.',
     exp: 'Pada sisi kanan gambar, 🐶 犬 (いぬ = anjing) berada tepat di sebelah 🌸 花 (はな = bunga).',
+    level: 'easy',
   },
   {
     visualTag: 'Ilustrasi Kucing di Bawah Pohon (木の下の猫)',
@@ -216,6 +224,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '猫は木の下にいます。',
     artiId: 'Kucing berada di bawah pohon.',
     exp: 'Pada gambar, 🐈 猫 (ねこ = kucing) duduk tepat di bawah 🌳 木 (き = pohon) → 木の下にいます.',
+    level: 'easy',
   },
   {
     visualTag: 'Ilustrasi Gunung & Laut (山と海)',
@@ -239,6 +248,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '空を飛んでいるものは鳥です。',
     artiId: 'Yang sedang terbang di langit adalah burung.',
     exp: 'Di bagian atas langit terlihat 🐦 鳥 (とり = burung) yang sedang terbang.',
+    level: 'easy',
   },
   {
     visualTag: 'Ilustrasi Bunga & Lebah (花とはち)',
@@ -271,6 +281,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: 'はちは黄色い花の上にいます。',
     artiId: 'Lebah berada di atas bunga kuning.',
     exp: 'Ikon lebah 🐝 (はち) berada tepat di atas 🌻 黄色い花 (きいろいはな = bunga kuning).',
+    level: 'easy',
   },
   {
     visualTag: 'Tabel Cuaca Akhir Pekan (週末の天気)',
@@ -292,6 +303,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '日曜日の午後の天気は晴れです。',
     artiId: 'Cuaca hari Minggu siang/sore adalah cerah.',
     exp: 'Pada baris 日曜日 (にちようび = Minggu), kolom 午後 (ごご = siang/sore) menunjukkan ☀️ 晴れ (はれ = cerah).',
+    level: 'hard',
   },
   {
     visualTag: 'Tabel Suhu 4 Musim (季節と気温)',
@@ -311,6 +323,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '東京で一番寒い季節は冬です。',
     artiId: 'Musim yang paling dingin di Tokyo adalah musim dingin.',
     exp: 'Pada tabel suhu rata-rata, 冬 (ふゆ = musim dingin) memiliki suhu paling rendah yaitu 6℃.',
+    level: 'hard',
   },
   {
     visualTag: 'Tabel Hari Hujan (雨の日数)',
@@ -331,6 +344,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '雨の日が一番多い月は六月です。',
     artiId: 'Bulan yang paling banyak hari hujannya adalah bulan Juni.',
     exp: 'Pada tabel, 6月 (ろくがつ = Juni) memiliki 18日 (18 hari hujan), paling banyak dibanding bulan lainnya.',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Makan Hewan (動物園)',
@@ -353,6 +367,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: 'パンダのごはんの時間は午前十時です。',
     artiId: 'Waktu makan panda adalah jam 10:00 pagi.',
     exp: 'Pada jadwal, baris 🐼 パンダ menunjukkan waktu 午前 10:00 = 午前十時 (ごぜんじゅうじ).',
+    level: 'hard',
   },
   {
     visualTag: 'Papan Info Kebun Binatang (動物園案内)',
@@ -375,6 +390,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: 'みどり動物園の休みは月曜日です。',
     artiId: 'Hari tutup Kebun Binatang Midori adalah hari Senin.',
     exp: 'Pada papan informasi, baris 休み (やすみ = libur/tutup) tertulis 毎週 月曜日 (setiap hari Senin).',
+    level: 'medium',
   },
   {
     visualTag: 'Pengumuman Mendaki Gunung (ハイキング)',
@@ -407,6 +423,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: 'ハイキングに持って行くものは水とお弁当と帽子です。',
     artiId: 'Barang yang dibawa saat hiking adalah air, bekal, dan topi.',
     exp: 'Baris 持ち物 (もちもの = barang bawaan) mencantumkan 水 (air), お弁当 (bekal), dan 帽子 (topi).',
+    level: 'medium',
   },
   {
     visualTag: 'Aturan Taman Sakura (公園のルール)',
@@ -439,6 +456,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: 'さくら公園で花を取ってはいけません。',
     artiId: 'Di Taman Sakura tidak boleh memetik bunga.',
     exp: 'Pada baris 花 tertulis 花を取らないでください (jangan memetik bunga), sehingga memetik bunga adalah hal yang dilarang.',
+    level: 'medium',
   },
   {
     visualTag: 'Tiket Kebun Raya (植物園チケット)',
@@ -461,6 +479,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: 'はな植物園は午後四時半に閉まります。',
     artiId: 'Kebun Raya Hana tutup pada jam 4:30 sore.',
     exp: 'Baris 閉園 (へいえん = jam tutup) tertulis 午後 4:30 = 午後四時半 (ごごよじはん).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Taman Alam (自然公園の地図)',
@@ -485,6 +504,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '池は入口の北にあります。',
     artiId: 'Kolam berada di sebelah utara pintu masuk.',
     exp: 'Berdasarkan kompas, 池 (いけ = kolam) terletak di sisi atas 入口 (いりぐち = pintu masuk), yaitu arah 北 (きた = utara).',
+    level: 'hard',
   },
   {
     visualTag: 'Peta Kebun Binatang (動物園の地図)',
@@ -524,6 +544,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '角を左へ曲がります。',
     artiId: 'Di persimpangan belok ke kiri.',
     exp: 'Dari 入口 (bawah) berjalan lurus ke atas, lalu pada persimpangan garis merah berbelok ke kiri (左へ曲がります) menuju パンダ.',
+    level: 'hard',
   },
   {
     visualTag: 'Peta Area Sungai (川とキャンプ場)',
@@ -548,6 +569,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '花の広場はキャンプ場の東にあります。',
     artiId: 'Alun-alun bunga berada di sebelah timur tempat berkemah.',
     exp: '花の広場 terletak di sebelah kanan キャンプ場, yang sesuai kompas adalah arah 東 (ひがし = timur).',
+    level: 'hard',
   },
   {
     visualTag: 'Kalender Musim Semi (4月のカレンダー)',
@@ -569,6 +591,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '桜まつりは四月十四日の日曜日です。',
     artiId: 'Festival Sakura jatuh pada hari Minggu tanggal 14 April.',
     exp: 'Pada kalender bulan April (1 April = Senin), tanggal 14 berada di kolom 日 = 日曜日 (にちようび = Minggu).',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender Musim Panas (7月のカレンダー)',
@@ -591,6 +614,7 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '花火は七月二十二日の土曜日です。',
     artiId: 'Kembang api jatuh pada hari Sabtu tanggal 22 Juli.',
     exp: 'Pada kalender Juli (1 Juli = Sabtu), tanggal 22 berada tepat di kolom 土 = 土曜日 (どようび = Sabtu).',
+    level: 'hard',
   },
   {
     visualTag: 'Kalender Musim Gugur (11月のカレンダー)',
@@ -613,5 +637,6 @@ export const VISUALS_NOUN_NATURE_PART2: QuizVisualRaw[] = [
     fullJp: '紅葉狩りは十一月十二日です。',
     artiId: 'Acara melihat daun musim gugur jatuh pada tanggal 12 November.',
     exp: 'Pada kalender bulan November, label 紅葉狩り (もみじがり) ditandai pada tanggal 12 = 十二日 (じゅうににち).',
+    level: 'hard',
   },
 ];

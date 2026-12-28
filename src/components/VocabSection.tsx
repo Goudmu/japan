@@ -636,13 +636,13 @@ export default function VocabSection({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 xl:gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2.5 md:gap-3 xl:gap-3.5">
                     {group.items.map((v) => {
                       const mastered = vocabMastered.has(v.id);
                       return (
                         <div
                           key={v.id}
-                          className={`rounded-xl border p-3.5 flex items-center justify-between gap-3 transition-all ${
+                          className={`rounded-xl border p-3.5 xl:p-4 flex items-center justify-between gap-3 transition-all ${
                             mastered
                               ? 'bg-emerald-50/40 border-emerald-200'
                               : 'bg-slate-50/50 border-slate-200/80 hover:border-indigojp-200'
@@ -650,16 +650,16 @@ export default function VocabSection({
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-baseline gap-1.5">
-                              <span className="font-jp font-bold text-base text-slate-900">
+                              <span className="font-jp font-bold text-base md:text-lg xl:text-lg 2xl:text-xl text-slate-900">
                                 {v.w}
                               </span>
                               {v.r && (
-                                <span className="font-jp text-xs font-medium text-indigojp-700">
+                                <span className="font-jp text-xs md:text-sm font-medium text-indigojp-700">
                                   ({v.r})
                                 </span>
                               )}
                             </div>
-                            <div className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            <div className="text-xs sm:text-sm md:text-[15px] xl:text-base text-slate-600 mt-0.5">
                               {v.m}
                             </div>
                           </div>
@@ -697,18 +697,18 @@ export default function VocabSection({
 
       {/* VIEW 2: 3D VOCABULARY FLASHCARD */}
       {viewMode === 'flashcard' && (
-        <div className="max-w-xl mx-auto space-y-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
+        <div className="w-full md:max-w-2xl lg:max-w-3xl xl:max-w-4xl 2xl:max-w-5xl mx-auto space-y-5 xl:space-y-6">
+          <div className="flex items-center justify-between text-xs sm:text-sm xl:text-base font-semibold text-slate-500 px-1">
             <span>
               Kartu {safeCardIdx + 1} dari {filteredList.length}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700">
+            <span className="px-3 py-1 rounded-full bg-indigojp-50 text-indigojp-700">
               {currentCard.mainShort} • {currentCard.subTitle}
             </span>
           </div>
 
           <div
-            className="perspective-1000 w-full h-80 sm:h-88 cursor-pointer select-none"
+            className="perspective-1000 w-full h-80 sm:h-96 md:h-[400px] xl:h-[440px] 2xl:h-[480px] cursor-pointer select-none"
             onClick={() => setCardFlipped((f) => !f)}
           >
             <div
@@ -717,11 +717,11 @@ export default function VocabSection({
               }`}
             >
               {/* Front Face */}
-              <div className="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-md p-6 flex flex-col items-center justify-center text-center">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              <div className="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-md p-6 md:p-8 xl:p-10 flex flex-col items-center justify-center text-center">
+                <span className="text-xs md:text-sm xl:text-base font-semibold uppercase tracking-wider text-slate-400 mb-3">
                   {currentCard.subTitle}
                 </span>
-                <h3 className="font-jp text-4xl sm:text-5xl font-bold text-slate-900 mb-6 px-2">
+                <h3 className="font-jp text-4xl sm:text-5xl md:text-6xl xl:text-7xl 2xl:text-8xl font-bold text-slate-900 mb-6 px-2">
                   {currentCard.w}
                 </h3>
                 <button
@@ -730,39 +730,39 @@ export default function VocabSection({
                     e.stopPropagation();
                     speakVocab(currentCard);
                   }}
-                  className="px-4 py-2 rounded-full bg-indigojp-50 hover:bg-indigojp-100 text-indigojp-700 text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-indigojp-50 hover:bg-indigojp-100 text-indigojp-700 text-sm md:text-base xl:text-lg font-semibold transition-colors flex items-center gap-2 cursor-pointer"
                 >
                   🔊 Dengar Pelafalan
                 </button>
-                <span className="absolute bottom-4 text-xs text-slate-400">
+                <span className="absolute bottom-5 text-xs md:text-sm text-slate-400">
                   Ketuk kartu untuk melihat cara baca &amp; arti ↻
                 </span>
               </div>
 
               {/* Back Face */}
-              <div className="absolute inset-0 backface-hidden rotate-y-180 bg-indigojp-900 text-white rounded-3xl border-2 border-indigojp-800 shadow-md p-6 flex flex-col items-center justify-center text-center">
-                <div className="font-jp text-2xl sm:text-3xl font-bold text-sakura-300 mb-1">
+              <div className="absolute inset-0 backface-hidden rotate-y-180 bg-indigojp-900 text-white rounded-3xl border-2 border-indigojp-800 shadow-md p-6 md:p-8 xl:p-10 flex flex-col items-center justify-center text-center">
+                <div className="font-jp text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold text-sakura-300 mb-2">
                   {currentCard.w}
                 </div>
-                <div className="font-jp text-base sm:text-lg font-medium text-indigojp-200 mb-4">
+                <div className="font-jp text-lg sm:text-xl md:text-2xl xl:text-3xl font-medium text-indigojp-200 mb-5">
                   {currentCard.r || '—'}
                 </div>
-                <div className="w-full bg-white/10 rounded-2xl p-4">
-                  <span className="block text-[11px] uppercase tracking-wider text-indigojp-200 font-semibold mb-1">
+                <div className="w-full max-w-xl bg-white/10 rounded-2xl p-4 md:p-6">
+                  <span className="block text-xs md:text-sm uppercase tracking-wider text-indigojp-200 font-semibold mb-1.5">
                     Arti Bahasa Indonesia
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white">
+                  <h3 className="text-2xl sm:text-3xl md:text-3xl xl:text-4xl font-bold text-white">
                     {currentCard.m}
                   </h3>
                 </div>
-                <span className="absolute bottom-4 text-xs text-indigojp-300">
+                <span className="absolute bottom-5 text-xs md:text-sm text-indigojp-300">
                   Ketuk untuk kembali ke depan ↻
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3">
             <button
               type="button"
               onClick={() => {
@@ -771,7 +771,7 @@ export default function VocabSection({
                 );
                 setCardFlipped(false);
               }}
-              className="py-3 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-colors shadow-2xs cursor-pointer"
+              className="py-3 md:py-3.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm md:text-base transition-colors shadow-2xs cursor-pointer"
             >
               ← Sebelumnya
             </button>
@@ -786,14 +786,14 @@ export default function VocabSection({
                 setCardIdx(nextIdx);
                 setCardFlipped(false);
               }}
-              className="py-3 px-3 rounded-xl bg-white border border-slate-200 hover:bg-indigojp-50 text-indigojp-700 font-semibold text-xs sm:text-sm transition-colors shadow-2xs cursor-pointer"
+              className="py-3 md:py-3.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-indigojp-50 text-indigojp-700 font-semibold text-xs sm:text-sm md:text-base transition-colors shadow-2xs cursor-pointer"
             >
               🔀 Acak Kartu
             </button>
             <button
               type="button"
               onClick={() => onToggleMastered(currentCard.id)}
-              className={`py-3 px-3 rounded-xl border font-semibold text-xs sm:text-sm transition-colors shadow-2xs cursor-pointer ${
+              className={`py-3 md:py-3.5 px-3 rounded-xl border font-semibold text-xs sm:text-sm md:text-base transition-colors shadow-2xs cursor-pointer ${
                 isCurrentCardMastered
                   ? 'bg-emerald-600 text-white border-emerald-600'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
@@ -807,7 +807,7 @@ export default function VocabSection({
                 setCardIdx((i) => (i + 1) % filteredList.length);
                 setCardFlipped(false);
               }}
-              className="py-3 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-colors shadow-2xs cursor-pointer"
+              className="py-3 md:py-3.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm md:text-base transition-colors shadow-2xs cursor-pointer"
             >
               Berikutnya →
             </button>
@@ -817,11 +817,11 @@ export default function VocabSection({
 
       {/* VIEW 3: QUICK VOCABULARY QUIZ */}
       {viewMode === 'quiz' && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-xl mx-auto text-center">
+        <div className="bg-white rounded-2xl md:rounded-3xl border border-slate-200 p-5 sm:p-6 md:p-8 lg:p-9 xl:p-10 2xl:p-12 shadow-sm w-full md:max-w-3xl lg:max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto text-center">
           {!quizFinished && quizStep ? (
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-3">
-                <div className="flex flex-wrap items-center gap-2">
+            <div className="space-y-5 md:space-y-6 xl:space-y-7">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm md:text-[15px] xl:text-base">
+                <div className="flex flex-wrap items-center gap-2 md:gap-2.5">
                   <div className="inline-flex bg-slate-100 p-1 rounded-xl">
                     <button
                       type="button"
@@ -829,7 +829,7 @@ export default function VocabSection({
                         setQuizType('jp-to-id');
                         startQuizSession(filteredList);
                       }}
-                      className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
+                      className={`px-3 md:px-4 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                         quizType === 'jp-to-id'
                           ? 'bg-white text-sakura-600 shadow-2xs'
                           : 'text-slate-600 hover:text-slate-900'
@@ -843,7 +843,7 @@ export default function VocabSection({
                         setQuizType('id-to-jp');
                         startQuizSession(filteredList);
                       }}
-                      className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
+                      className={`px-3 md:px-4 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                         quizType === 'id-to-jp'
                           ? 'bg-white text-sakura-600 shadow-2xs'
                           : 'text-slate-600 hover:text-slate-900'
@@ -856,7 +856,7 @@ export default function VocabSection({
                     type="button"
                     onClick={() => setShowFurigana((v) => !v)}
                     title="Tampilkan atau sembunyikan furigana kanji"
-                    className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm xl:text-base font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                       showFurigana
                         ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200 hover:bg-indigojp-100'
                         : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
@@ -867,11 +867,11 @@ export default function VocabSection({
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                <div className="flex items-center gap-2 md:gap-2.5">
+                  <span className="font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
                     Soal {Math.min(quizIdx + 1, quizTotal)} / {quizTotal}
                   </span>
-                  <span className="font-bold text-slate-700 bg-indigojp-50/70 px-3 py-1.5 rounded-xl border border-indigojp-100">
+                  <span className="font-bold text-slate-700 bg-indigojp-50/70 px-3.5 py-1.5 rounded-xl border border-indigojp-100">
                     Skor: <span className="text-indigojp-700">{quizScore}</span>{' '}
                     / {quizTotal}
                   </span>
@@ -879,7 +879,7 @@ export default function VocabSection({
               </div>
 
               {/* Subcategory Progress Bar */}
-              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-5">
+              <div className="w-full h-2 md:h-2.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-sakura-600 rounded-full transition-all duration-300"
                   style={{
@@ -890,42 +890,44 @@ export default function VocabSection({
                 />
               </div>
 
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-semibold mb-2">
-                {quizStep.target.mainShort} • {quizStep.target.subTitle}
-              </span>
-              <p className="text-sm text-slate-500 mb-3">
-                {quizType === 'jp-to-id'
-                  ? 'Apa arti dari kosakata berikut?'
-                  : 'Manakah bahasa Jepang dari arti berikut?'}
-              </p>
+              <div className="space-y-2">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700 text-xs sm:text-sm md:text-base font-semibold">
+                  {quizStep.target.mainShort} • {quizStep.target.subTitle}
+                </span>
+                <p className="text-sm sm:text-base md:text-lg xl:text-xl text-slate-500 font-medium">
+                  {quizType === 'jp-to-id'
+                    ? 'Apa arti dari kosakata berikut?'
+                    : 'Manakah bahasa Jepang dari arti berikut?'}
+                </p>
+              </div>
 
-              <div className="inline-flex flex-col items-center justify-center min-w-[200px] max-w-full px-6 py-6 rounded-3xl bg-slate-50 border-2 border-slate-200 mb-6">
+              <div className="w-full max-w-md md:max-w-xl xl:max-w-2xl 2xl:max-w-3xl mx-auto flex flex-col items-center justify-center px-6 py-7 md:py-9 xl:py-11 2xl:py-12 rounded-3xl bg-slate-50 border-2 border-slate-200">
                 {quizType === 'jp-to-id' ? (
                   <>
-                    <span className="font-jp text-3xl sm:text-4xl font-bold text-slate-900">
+                    <span className="font-jp text-4xl sm:text-5xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-slate-900 leading-tight">
                       {quizStep.target.w}
                     </span>
                     {showFurigana && quizStep.target.r && (
-                      <span className="font-jp text-sm text-indigojp-700 font-medium mt-1">
+                      <span className="font-jp text-base sm:text-lg md:text-xl xl:text-2xl text-indigojp-700 font-medium mt-2">
                         {quizStep.target.r}
                       </span>
                     )}
                     <button
                       type="button"
                       onClick={() => speakVocab(quizStep.target)}
-                      className="mt-2.5 text-xs text-indigojp-600 hover:text-sakura-600 font-semibold cursor-pointer"
+                      className="mt-4 px-4 py-1.5 rounded-full bg-white hover:bg-indigojp-50 border border-slate-200 text-xs sm:text-sm md:text-base text-indigojp-600 hover:text-sakura-600 font-semibold transition-colors cursor-pointer"
                     >
-                      🔊 Dengar
+                      🔊 Dengar Pelafalan
                     </button>
                   </>
                 ) : (
-                  <span className="text-xl sm:text-2xl font-bold text-slate-900">
+                  <span className="text-2xl sm:text-3xl md:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-slate-900 leading-snug">
                     {quizStep.target.m}
                   </span>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 xl:gap-5">
                 {quizStep.options.map((opt) => {
                   const isSelected = quizStep.selectedId === opt.id;
                   const stateClasses =
@@ -942,7 +944,7 @@ export default function VocabSection({
                         type="button"
                         disabled={quizStep.selectedId !== null}
                         onClick={() => handleAnswerVocabQuiz(opt.id)}
-                        className={`py-3.5 px-4 rounded-xl border-2 font-semibold text-sm transition-all cursor-pointer ${stateClasses}`}
+                        className={`py-4 md:py-5 xl:py-6 2xl:py-7 px-5 md:px-6 rounded-2xl border-2 font-semibold text-base sm:text-lg md:text-lg xl:text-xl 2xl:text-2xl transition-all cursor-pointer ${stateClasses}`}
                       >
                         {opt.m}
                       </button>
@@ -955,11 +957,11 @@ export default function VocabSection({
                       type="button"
                       disabled={quizStep.selectedId !== null}
                       onClick={() => handleAnswerVocabQuiz(opt.id)}
-                      className={`py-3 px-4 rounded-xl border-2 font-jp font-bold text-base sm:text-lg transition-all flex flex-col items-center justify-center cursor-pointer ${stateClasses}`}
+                      className={`py-4 md:py-5 xl:py-6 2xl:py-7 px-5 md:px-6 rounded-2xl border-2 font-jp font-bold text-lg sm:text-xl md:text-2xl xl:text-2xl 2xl:text-3xl transition-all flex flex-col items-center justify-center cursor-pointer ${stateClasses}`}
                     >
                       <span>{opt.w}</span>
                       {opt.r && showFurigana && (
-                        <span className="text-xs font-medium text-indigojp-600 mt-0.5">
+                        <span className="text-xs sm:text-sm md:text-base xl:text-lg font-medium text-indigojp-600 mt-1">
                           {opt.r}
                         </span>
                       )}
@@ -969,7 +971,7 @@ export default function VocabSection({
               </div>
 
               <div
-                className={`min-h-6 text-sm font-semibold ${
+                className={`min-h-7 text-sm sm:text-base md:text-lg xl:text-xl font-semibold ${
                   quizStep.isCorrect === true
                     ? 'text-emerald-600'
                     : quizStep.isCorrect === false
@@ -989,58 +991,58 @@ export default function VocabSection({
             </div>
           ) : (
             /* Completed Subcategory Score Summary */
-            <div className="py-2 space-y-5">
-              <div className="text-5xl">
+            <div className="py-3 space-y-6">
+              <div className="text-5xl md:text-6xl">
                 {quizPct >= 90 ? '🏆' : quizPct >= 70 ? '🎉' : '💪'}
               </div>
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold mb-2">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700 text-xs sm:text-sm md:text-base font-bold mb-2">
                   {activeCategoryLabel}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                <h3 className="text-2xl md:text-3xl xl:text-4xl font-bold text-slate-900">
                   Semua Kosakata Selesai!
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-sm md:text-base xl:text-lg text-slate-600 mt-1.5">
                   {quizPct === 100
                     ? 'Sempurna! Kamu menguasai seluruh kosakata pada kategori ini!'
                     : 'Seluruh kosakata pada kategori ini telah selesai tanpa pengulangan.'}
                 </p>
               </div>
 
-              <div className="inline-flex flex-col items-center px-8 py-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              <div className="inline-flex flex-col items-center px-10 py-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400 mb-1">
                   Skor Akhir
                 </span>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-bold text-sakura-600">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl md:text-5xl font-bold text-sakura-600">
                     {quizScore}
                   </span>
-                  <span className="text-lg font-semibold text-slate-400">
+                  <span className="text-lg md:text-2xl font-semibold text-slate-400">
                     / {quizTotal}
                   </span>
                 </div>
-                <span className="mt-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                <span className="mt-1.5 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-0.5 rounded-full border border-emerald-200">
                   {quizPct}% Benar
                 </span>
               </div>
 
               {quizMissed.length > 0 && (
-                <div className="text-left bg-sakura-50/50 border border-sakura-100 rounded-2xl p-4 space-y-2.5">
-                  <div className="text-xs font-bold text-sakura-700 uppercase tracking-wider">
+                <div className="text-left bg-sakura-50/50 border border-sakura-100 rounded-2xl p-4 md:p-6 space-y-3">
+                  <div className="text-xs sm:text-sm font-bold text-sakura-700 uppercase tracking-wider">
                     Perlu Diulang ({quizMissed.length} Kata)
                   </div>
-                  <div className="max-h-44 overflow-y-auto divide-y divide-sakura-100/80 pr-1">
+                  <div className="max-h-56 overflow-y-auto divide-y divide-sakura-100/80 pr-1">
                     {quizMissed.map((v) => (
                       <div
                         key={v.id}
-                        className="py-2 flex items-center justify-between gap-3 text-xs sm:text-sm"
+                        className="py-2.5 flex items-center justify-between gap-3 text-sm md:text-base xl:text-lg"
                       >
                         <div>
                           <span className="font-jp font-bold text-slate-900">
                             {v.w}
                           </span>
                           {v.r && (
-                            <span className="font-jp text-indigojp-700 ml-1">
+                            <span className="font-jp text-indigojp-700 ml-1.5">
                               ({v.r})
                             </span>
                           )}
@@ -1056,7 +1058,7 @@ export default function VocabSection({
                 <button
                   type="button"
                   onClick={() => startQuizSession(filteredList)}
-                  className="px-6 py-3 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white font-semibold text-sm transition-colors shadow-sm inline-flex items-center gap-2 cursor-pointer"
+                  className="px-7 py-3.5 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white font-semibold text-sm md:text-base xl:text-lg transition-colors shadow-sm inline-flex items-center gap-2 cursor-pointer"
                 >
                   ↺ Ulangi Kuis dari Awal
                 </button>
@@ -1068,7 +1070,7 @@ export default function VocabSection({
 
       {/* VIEW 4: VOCABULARY WRITING PRACTICE */}
       {viewMode === 'write' && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm max-w-2xl mx-auto space-y-5">
+        <div className="bg-white rounded-2xl md:rounded-3xl border border-slate-200 p-5 sm:p-6 md:p-8 xl:p-10 shadow-sm w-full md:max-w-3xl lg:max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto space-y-5 md:space-y-6">
           {/* Category & Order Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div className="flex-1">
@@ -1241,7 +1243,7 @@ export default function VocabSection({
           <div className="space-y-3">
             <div
               ref={containerRef}
-              className="relative w-full max-w-[560px] aspect-[16/9] mx-auto rounded-2xl border-2 border-slate-300 bg-white shadow-inner overflow-hidden touch-none select-none"
+              className="relative w-full max-w-[560px] md:max-w-[640px] xl:max-w-[760px] 2xl:max-w-[860px] aspect-[16/9] mx-auto rounded-2xl border-2 border-slate-300 bg-white shadow-inner overflow-hidden touch-none select-none"
             >
               <canvas
                 ref={canvasRef}

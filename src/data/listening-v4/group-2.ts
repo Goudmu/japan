@@ -16,6 +16,7 @@ export const LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Melonpan dan jus', 'Sandwich telur dan jus jeruk', 'Sandwich keju dan kopi', 'Melonpan dan susu'],
     answerIdx: 1,
     exp: 'Pembicara B memilih sandwich telur dan jus jeruk (卵サンドにする！あと、オレンジジュースも買うね).',
+    level: 'hard',
   },
   {
     title: 'Rasa Ramen di Restoran',
@@ -32,6 +33,7 @@ export const LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Shoyu ramen porsi biasa', 'Miso ramen porsi biasa', 'Miso ramen porsi besar', 'Shio ramen porsi biasa'],
     answerIdx: 1,
     exp: 'Pelanggan memesan miso ramen dengan porsi biasa (味噌ラーメン…大盛りじゃなくて普通でいいです).',
+    level: 'medium',
   },
   {
     title: 'Minuman Tanpa Gula',
@@ -48,6 +50,7 @@ export const LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Gula saja', 'Susu saja', 'Gula dan susu', 'Tidak pakai apa-apa'],
     answerIdx: 1,
     exp: 'Tamu menolak gula dan hanya meminta sedikit susu (砂糖はいりませんが、ミルクだけ少し).',
+    level: 'medium',
   },
   {
     title: 'Membawa Makanan ke Pesta',
@@ -64,6 +67,7 @@ export const LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Onigiri', 'Minuman dan camilan', 'Anggur dan apel', 'Sandwich'],
     answerIdx: 1,
     exp: 'Pembicara A membawa onigiri, Tanaka-san membawa buah, dan pembicara B membawa minuman serta camilan (飲み物とお菓子).',
+    level: 'easy',
   },
   {
     title: 'Mencoba Masakan Pedas',
@@ -80,6 +84,7 @@ export const LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Karena harganya mahal', 'Karena sudah kenyang', 'Karena kurang suka makanan pedas', 'Karena tidak suka sayur'],
     answerIdx: 2,
     exp: 'Ia mengatakan kurang kuat terhadap makanan pedas (辛い料理がちょっと苦手なんです).',
+    level: 'medium',
   },
 ];
 
@@ -99,6 +104,7 @@ export const LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Payung biru', 'Topi putih', 'Buku catatan hitam', 'Pulpen merah'],
     answerIdx: 1,
     exp: 'Payung sudah ia bawa; barang yang tertinggal adalah topi putih (私の忘れ物は帽子です).',
+    level: 'easy',
   },
   {
     title: 'Membeli Sepatu Olahraga',
@@ -115,6 +121,7 @@ export const LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['24 cm', '25 cm', '26 cm', '27 cm'],
     answerIdx: 2,
     exp: 'Ukuran 25 cm terlalu kecil, jadi pegawai mengambilkan ukuran 26 cm (二十六センチをお持ちします).',
+    level: 'medium',
   },
   {
     title: 'Meletakkan Paket Kiriman',
@@ -131,6 +138,7 @@ export const LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['1 kotak', '2 kotak', '3 kotak', '4 kotak'],
     answerIdx: 1,
     exp: 'Kurir mengatakan ada dua kotak besar (大きい箱が二つあります).',
+    level: 'easy',
   },
   {
     title: 'Memilih Kamus Elektronik',
@@ -147,6 +155,7 @@ export const LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Murah dan berat', 'Ringan dan 10.000 yen', 'Berat dan 10.000 yen', 'Ringan dan 8.000 yen'],
     answerIdx: 1,
     exp: 'Kamus perak lebih ringan, mudah dibawa, dan harganya 10.000 yen (軽くて…値段は一万円です).',
+    level: 'hard',
   },
   {
     title: 'Membeli Kemeja untuk Kerja',
@@ -163,6 +172,7 @@ export const LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['3.000 yen', '4.000 yen', '5.000 yen', '6.000 yen'],
     answerIdx: 2,
     exp: 'Satu lembar 3.000 yen, namun jika beli putih dan biru masing-masing satu (2 lembar) menjadi 5.000 yen (五千円になります).',
+    level: 'easy',
   },
 ];
 
@@ -182,6 +192,7 @@ export const LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Jam 3', 'Jam 4', 'Jam 5', 'Jam 6'],
     answerIdx: 2,
     exp: 'Ia berencana pergi ke dokter gigi sore ini pukul 5 (今日の夕方五時に行く予定です).',
+    level: 'medium',
   },
   {
     title: 'Larangan Dokter Saat Flu',
@@ -198,6 +209,7 @@ export const LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Minum obat', 'Minum air', 'Mandi berendam', 'Tidur lebih awal'],
     answerIdx: 2,
     exp: 'Dokter melarang pasien mandi berendam hari ini karena demam 38 derajat (今日はお風呂に入らないでください).',
+    level: 'hard',
   },
   {
     title: 'Olahraga Pagi untuk Kesehatan',
@@ -214,6 +226,7 @@ export const LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Berlari di taman', 'Berjalan kaki di taman', 'Berenang di kolam', 'Senam di rumah'],
     answerIdx: 1,
     exp: 'Dulu berlari, tapi karena lutut sakit sekarang setiap pagi hanya berjalan kaki di taman 30 menit (今は歩くだけです).',
+    level: 'easy',
   },
   {
     title: 'Mencuci Tangan Sebelum Makan',
@@ -230,6 +243,7 @@ export const LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Mengerjakan PR', 'Cuci tangan dan berkumur', 'Mencuci baju', 'Membersihkan kamar'],
     answerIdx: 1,
     exp: 'Ibu mengingatkannya untuk mencuci tangan dengan sabun dan berkumur (手を洗う…うがいも忘れないで).',
+    level: 'medium',
   },
   {
     title: 'Kurang Tidur Karena Belajar',
@@ -246,5 +260,6 @@ export const LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['2 jam', '4 jam', '6 jam', '8 jam'],
     answerIdx: 1,
     exp: 'Ia hanya tidur 4 jam semalam (四時間しか寝ていません).',
+    level: 'hard',
   },
 ];

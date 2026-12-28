@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Tokyo', 'Osaka', 'Kyoto', 'Nagoya'],
     answerIdx: 1,
     exp: 'Kakak perempuannya di Tokyo, sedangkan kakak laki-lakinya bekerja di Osaka (兄は今大阪で働いています).',
+    level: 'medium',
   },
   {
     title: 'Menjemput Tamu di Bandara',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Tanaka-san', 'Sato-san', 'Pembicara A', 'Direktur'],
     answerIdx: 1,
     exp: 'Tanaka-san sakit, dan Sato-san sudah berangkat menjemput (さとうさんがもう出発しました).',
+    level: 'hard',
   },
   {
     title: 'Kakek yang Suka Berkebun',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Membaca koran', 'Menanam sayuran di halaman', 'Memancing ikan', 'Berlari di taman'],
     answerIdx: 1,
     exp: 'Setiap pagi kakek menanam sayuran di halaman (庭で野菜を育てています).',
+    level: 'easy',
   },
   {
     title: 'Mengenal Teman Sekelas',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Thailand', 'Korea', 'Vietnam', 'Tiongkok'],
     answerIdx: 2,
     exp: 'An-san adalah mahasiswa asing dari Vietnam (ベトナムから来た留学生).',
+    level: 'easy',
   },
   {
     title: 'Dokter Hewan di Dekat Rumah',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['1 tahun', '2 tahun', '3 tahun', '5 tahun'],
     answerIdx: 2,
     exp: 'Pemiliknya mengatakan Shiro sudah berumur 3 tahun (もう三歳です).',
+    level: 'medium',
   },
   {
     title: 'Adik yang Pandai Bermain Piano',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Bermain sepak bola', 'Bermain piano', 'Bermain game', 'Menggambar'],
     answerIdx: 1,
     exp: 'Adiknya sangat suka musik dan setiap hari bermain piano di rumah (毎日家でピアノを弾いています).',
+    level: 'hard',
   },
   {
     title: 'Bertanya Kepada Satpam Gedung',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Lantai 2', 'Lantai 3', 'Lantai 4', 'Lantai 5'],
     answerIdx: 3,
     exp: 'Petugas mengarahkan ke resepsionis lantai 5 (五階の受付へ行ってください).',
+    level: 'easy',
   },
   {
     title: 'Ibu yang Bekerja di Toko Bunga',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['2 hari', '3 hari', '5 hari', 'Setiap hari'],
     answerIdx: 1,
     exp: 'Ibu bekerja hari Selasa, Kamis, dan Sabtu — jadi 3 hari seminggu (火曜日と木曜日と土曜日だけ).',
+    level: 'medium',
   },
   {
     title: 'Mencari Teman di Pesta',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Sudah pulang ke rumah', 'Berbicara dengan guru di dekat jendela', 'Sedang minum jus', 'Sedang mengambil foto'],
     answerIdx: 1,
     exp: 'Ken-san sedang berbicara dengan guru di dekat jendela (窓の近くで先生と話しています).',
+    level: 'hard',
   },
   {
     title: 'Jumlah Murid di Kelas Bahasa Jepang',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['5 orang', '7 orang', '10 orang', '12 orang'],
     answerIdx: 1,
     exp: 'Total 12 siswa: 5 laki-laki dan 7 perempuan (女が七人です).',
+    level: 'medium',
   },
   {
     title: 'Kakak Perempuan yang Baru Menikah',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Minggu lalu', 'Bulan lalu', 'Tahun lalu', 'Dua tahun lalu'],
     answerIdx: 1,
     exp: 'Kakak perempuannya menikah bulan lalu (先月結婚しました).',
+    level: 'easy',
   },
   {
     title: 'Teman yang Pandai Bahasa Mandarin',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Yamada-san', 'Lin-san', 'Sato-san', 'Kepala seksi'],
     answerIdx: 1,
     exp: 'Yamada-san hanya bisa bahasa Inggris, sedangkan Lin-san di lantai 2 bisa bahasa Mandarin (リンさんに聞きましょう).',
+    level: 'hard',
   },
   {
     title: 'Bayi Baru Lahir di Keluarga Teman',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['3 minggu', '3 bulan', 'Setengah tahun', '1 tahun'],
     answerIdx: 1,
     exp: 'Bayi perempuan bernama Sakura itu baru berusia 3 bulan (まだ三か月です).',
+    level: 'medium',
   },
   {
     title: 'Polisi yang Membantu Menemukan Dompet',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Polisi', 'Petugas stasiun', 'Siswa SMA laki-laki', 'Mahasiswi'],
     answerIdx: 2,
     exp: 'Seorang siswa SMA laki-laki menemukannya di taman dan menyerahkannya ke pos polisi (高校生の男の子).',
+    level: 'easy',
   },
   {
     title: 'Nenek yang Tinggal Sendiri',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Ayah', 'Ibu', 'Nenek', 'Kakek'],
     answerIdx: 2,
     exp: 'Ia akan pergi ke rumah neneknya sambil membawa kue (祖母の家へ行きます).',
+    level: 'easy',
   },
   {
     title: 'Pegawai Baru di Bagian Penjualan',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['1 orang', '2 orang', '5 orang', '10 orang'],
     answerIdx: 1,
     exp: 'Di seluruh perusahaan ada 10 orang, namun di divisi mereka masuk 2 orang (私たちの部署には二人来ました).',
+    level: 'medium',
   },
   {
     title: 'Teman Sekamar di Asrama',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Tinggal sendiri', 'Mahasiswa Jepang', 'Keluarga', 'Guru'],
     answerIdx: 1,
     exp: 'Ia tinggal sekamar dengan seorang mahasiswa Jepang (日本人の学生と一緒に住んでいます).',
+    level: 'medium',
   },
   {
     title: 'Dokter yang Pindah ke Rumah Sakit Lain',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Masih di RS depan stasiun', 'Membuka klinik di kota sebelah', 'Mengajar di universitas', 'Pergi ke luar negeri'],
     answerIdx: 1,
     exp: 'Dokter Kato membuka klinik kecil sendiri di kota sebelah (隣の町で自分の小さいクリニックを開いた).',
+    level: 'medium',
   },
   {
     title: 'Anak yang Suka Menggambar',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Bunga dan pohon', 'Hewan', 'Kereta dan mobil', 'Wajah keluarga'],
     answerIdx: 2,
     exp: 'Guru mengatakan Kenta-kun sering menggambar kereta dan mobil (電車や車の絵をよく描いています).',
+    level: 'easy',
   },
   {
     title: 'Teman yang Datang Terlambat',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Karena kesiangan', 'Karena kerjaan molor', 'Karena kereta terlambat', 'Karena tersesat'],
     answerIdx: 2,
     exp: 'Mika-san mengirim pesan bahwa keretanya mengalami keterlambatan (電車が遅れているそうです).',
+    level: 'hard',
   },
 ];

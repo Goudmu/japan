@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Ikut kelas kursus', 'Berlatih sambil menonton video', 'Belajar dari teman', 'Hanya membaca buku'],
     answerIdx: 1,
     exp: 'Ia berlatih gitar sambil menonton video (動画を見ながら練習しています).',
+    level: 'hard',
   },
   {
     title: 'Menonton Film Jepang Tanpa Subtitle',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Memasang subtitle Jepang', 'Mematikan subtitle', 'Mematikan suara', 'Mempercepat kecepatan'],
     answerIdx: 1,
     exp: 'Pada tontonan kedua ia mematikan subtitle (二回目は字幕を消して見ます).',
+    level: 'medium',
   },
   {
     title: 'Mendaftar Klub Fotografi',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Senin', 'Rabu', 'Jumat', 'Sabtu'],
     answerIdx: 1,
     exp: 'Klub fotografi berkumpul setiap hari Rabu sepulang kuliah (毎週水曜日の放課後).',
+    level: 'medium',
   },
   {
     title: 'Ujian JLPT Bulan Juli',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Di kantor pos', 'Di sekolah', 'Melalui internet', 'Melalui telepon'],
     answerIdx: 2,
     exp: 'Ia mendaftar ujian kemarin melalui internet (昨日インターネットで申し込みました).',
+    level: 'hard',
   },
   {
     title: 'Memesan Tiket Konser',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Jumat', 'Sabtu', 'Minggu', 'Senin'],
     answerIdx: 2,
     exp: 'Tiket hari Sabtu habis, jadi mereka dapat tiket hari Minggu (日曜日の分が取れました).',
+    level: 'easy',
   },
   {
     title: 'Membantu Tetangga Mengangkat Barang',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Lantai 1', 'Lantai 2', 'Lantai 3', 'Lantai 4'],
     answerIdx: 2,
     exp: 'Barang diangkat ke lantai 3 kamar 301 (三階の三百一号室).',
+    level: 'medium',
   },
   {
     title: 'Berbicara Pelan dalam Bahasa Jepang',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['500 yen', '1.000 yen', '1.500 yen', '2.000 yen'],
     answerIdx: 2,
     exp: 'Pegawai mengulangi dengan pelan bahwa totalnya 1.500 yen (お会計は千五百円です).',
+    level: 'hard',
   },
   {
     title: 'Membersihkan Kamar di Akhir Pekan',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Pergi belanja', 'Bersih-bersih dan mencuci baju', 'Belajar di perpustakaan', 'Menonton film'],
     answerIdx: 1,
     exp: 'Sabtu pagi ia membersihkan kamar dan mencuci baju (掃除と洗濯をします).',
+    level: 'easy',
   },
   {
     title: 'Membuat Kartu Perpustakaan',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['100 yen', '500 yen', '1.000 yen', 'Gratis'],
     answerIdx: 3,
     exp: 'Pembuatan kartu perpustakaan gratis (カードは無料です).',
+    level: 'easy',
   },
   {
     title: 'Latihan Pidato Bahasa Jepang',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['1 menit', '3 menit', '5 menit', '10 menit'],
     answerIdx: 1,
     exp: 'Ia akan berpidato selama 3 menit (三分間話します).',
+    level: 'medium',
   },
   {
     title: 'Menonton Pertandingan Bisbol di TV',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Karena ada kerjaan', 'Karena TV rusak', 'Karena ketiduran di tengah jalan', 'Karena nonton film'],
     answerIdx: 2,
     exp: 'Ia ketiduran sebelum pertandingan selesai (途中で寝てしまって).',
+    level: 'easy',
   },
   {
     title: 'Mematikan AC Sebelum Keluar',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Mematikan AC', 'Menutup jendela', 'Mengunci pintu', 'Mematikan komputer'],
     answerIdx: 2,
     exp: 'Hal terakhir yang dilakukan adalah mengunci pintu (最後にドアの鍵をかけましょう).',
+    level: 'medium',
   },
   {
     title: 'Mengirim Email ucapan Terima Kasih',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Hari ini juga', 'Besok pagi', 'Senin minggu depan', 'Tidak kirim'],
     answerIdx: 0,
     exp: 'Mereka sepakat mengirim email ucapan terima kasih hari ini juga (今日中にお礼のメールを送りましょう).',
+    level: 'hard',
   },
   {
     title: 'Mengikuti Kelas Kaligrafi Jepang',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Upacara minum teh', 'Kaligrafi Jepang (Shodo)', 'Judo', 'Origami'],
     answerIdx: 1,
     exp: 'Ia pertama kali mencoba kaligrafi Jepang kemarin (初めて書道を体験しました).',
+    level: 'hard',
   },
   {
     title: 'Memilih Hadiah Kelulusan',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['300 yen', '500 yen', '1.000 yen', '5.000 yen'],
     answerIdx: 1,
     exp: '10 orang patungan masing-masing 500 yen sehingga terkumpul 5.000 yen (一人五百円).',
+    level: 'hard',
   },
   {
     title: 'Membaca Komik untuk Belajar Kosakata',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Setiap hari 1 buku', 'Setiap minggu 1 buku', 'Setiap bulan 1 buku', 'Jarang membaca'],
     answerIdx: 1,
     exp: 'Ia membaca sekitar satu buku komik setiap minggu (毎週一冊ぐらい読みます).',
+    level: 'easy',
   },
   {
     title: 'Menjaga Suara di Perpustakaan',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Kafe lantai 1', 'Lobi lantai 2', 'Ruangan di lantai 3', 'Keluar gedung'],
     answerIdx: 2,
     exp: 'Mereka pindah ke ruangan di lantai 3 yang memperbolehkan berbicara (三階に話してもいい部屋がある).',
+    level: 'easy',
   },
   {
     title: 'Mencuci Baju di Koin Laundry',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['100 yen', '200 yen', '300 yen', '500 yen'],
     answerIdx: 2,
     exp: 'Mesin cuci 300 yen per kali selama 30 menit (三百円です).',
+    level: 'easy',
   },
   {
     title: 'Mengundang Teman Makan Malam',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Kue', 'Buah', 'Jus dan teh', 'Tidak bawa apa-apa'],
     answerIdx: 2,
     exp: 'Tamu akan membawakan jus dan teh (ジュースとお茶を持って行きます).',
+    level: 'medium',
   },
   {
     title: 'Mematikan Ponsel di Bioskop',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Pergi beli popcorn', 'Mematikan daya smartphone', 'Pergi ke toilet', 'Pindah kursi'],
     answerIdx: 1,
     exp: 'Ia segera mematikan daya smartphone-nya sebelum film dimulai (電源を切りますね).',
+    level: 'hard',
   },
 ];

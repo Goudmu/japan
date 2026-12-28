@@ -77,6 +77,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「このしゅうかんを始めてから、足がじょうぶになって、あまりつかれなくなりました。」 (Kaki menjadi kuat dan jarang merasa lelah).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -155,6 +156,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「夕方になって、ねつは三十六度八分まで下がりました。」 (Menjelang petang, demam turun hingga 36,8 derajat).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -233,6 +235,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dokter berpesan 「歯ブラシは強く押しすぎないで、やさしく磨いてください」 (Jangan menekan sikat gigi terlalu keras, gosoklah dengan lembut).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -311,6 +314,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di kalimat terakhir paragraf ketiga tertulis 「三日目にせきが止まって、すっかり元気になりました。」 (Pada hari ketiga batuknya berhenti dan ia benar-benar sembuh).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -389,6 +393,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「体重も四キロぐらい減って、腰の痛みもなくなりました。」 (Berat badan turun sekitar 4 kg dan sakit pinggangnya menghilang).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -467,6 +472,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「一時間勉強したら、かならず五分間立つことにしました。」 (Setelah belajar satu jam, ia selalu berdiri selama lima menit untuk beristirahat).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -545,6 +551,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「つめの下も忘れずに洗ってから、きれいなハンカチでふきます。」 (Setelah mencuci hingga bawah kuku, dikeringkan dengan saputangan bersih).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -623,6 +630,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「部屋がかわかないように、ぬれたタオルをいすにかけました。」 (Agar kamar tidak kering, ia menggantungkan handuk basah di kursi).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -701,6 +709,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「ぜんぶの検査が三十分で終わりました。」 (Seluruh pemeriksaan selesai dalam tiga puluh menit).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -779,6 +788,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「冬は顔の肌がかさかさしやすいので、すぐクリームをぬります。」 (Karena pada musim dingin kulit wajah mudah kering).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -857,6 +867,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「ハルカさんの腕と足はじょうぶになり、夜もぐっすり眠れるようになりました。」 (Lengan dan kaki menjadi kuat serta bisa tidur nyenyak di malam hari).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -935,6 +946,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「朝起きたとき、目がすっきりしていて気持ちがいいです。」 (Saat bangun pagi mata terasa segar dan nyaman).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -1013,6 +1025,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf pertama dan kedua disebutkan 「右のひざを強く打って〜」「右のひざから少し血が出ていました。」 (Lutut kanan yang terbentur dan berdarah).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -1091,6 +1104,7 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di kalimat terakhir paragraf ketiga tertulis 「サクラさんは軽い気持ちで駅のカフェに寄ってから家へ帰りました。」 (Ia mampir ke kafe di stasiun sebelum pulang).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -1169,5 +1183,6 @@ export const READINGS_NOUN_BODY_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「学校の授業に集中しやすくなりました。それに、毎朝おばあちゃんと話す時間が増えてうれしいです。」.',
       },
     ],
+    level: 'medium',
   },
 ];

@@ -3,8 +3,29 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { registerHooks } from 'node:module';
 
+const SRC_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  'src'
+);
+
 registerHooks({
   resolve(specifier, context, nextResolve) {
+    // Support the tsconfig path alias `@/*` -> `src/*`
+    if (specifier.startsWith('@/')) {
+      const base = path.join(SRC_DIR, specifier.slice(2));
+      const candidates = [
+        `${base}.ts`,
+        `${base}.tsx`,
+        path.join(base, 'index.ts'),
+        path.join(base, 'index.tsx'),
+      ];
+      for (const candidate of candidates) {
+        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+          return nextResolve(pathToFileURL(candidate).href, context);
+        }
+      }
+    }
     if (
       (specifier.startsWith('./') || specifier.startsWith('../')) &&
       context.parentURL

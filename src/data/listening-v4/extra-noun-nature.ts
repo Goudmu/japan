@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['10°C', '15°C', '22°C', '28°C'],
     answerIdx: 2,
     exp: 'Kemarin 15 derajat, sedangkan hari ini 22 derajat (今日は二十二度だそうです).',
+    level: 'hard',
   },
   {
     title: 'Melihat Daun Gugur di Kyoto',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Awal Oktober', 'Akhir Oktober', 'Awal November', 'Akhir November'],
     answerIdx: 3,
     exp: 'Sekitar akhir November adalah waktu terindah untuk melihat momiji di Kyoto (十一月の終わりごろ).',
+    level: 'hard',
   },
   {
     title: 'Hujan Deras dan Petir',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Langsung jalan pulang', 'Memanggil taksi', 'Menunggu sebentar di kafe stasiun', 'Membeli payung baru'],
     answerIdx: 2,
     exp: 'Karena hujan akan mereda dalam 30 menit, mereka menunggu sebentar di kafe stasiun (駅のカフェで少し待ってから).',
+    level: 'medium',
   },
   {
     title: 'Menanam Bunga di Balkon',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Setiap pagi sekali', 'Setiap malam sekali', 'Dua hari sekali', 'Seminggu sekali'],
     answerIdx: 0,
     exp: 'Saat ini ia menyiram setiap pagi sekali (毎朝一回あげています).',
+    level: 'easy',
   },
   {
     title: 'Matahari Terbenam di Pantai',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['5 menit', '10 menit', '20 menit', '30 menit'],
     answerIdx: 1,
     exp: 'Matahari terbenam sekitar jam 6, tinggal 10 menit lagi (あと十分ですね).',
+    level: 'medium',
   },
   {
     title: 'Musim Hujan di Bulan Juni',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['1 minggu', '2 minggu', '1 bulan', '3 bulan'],
     answerIdx: 2,
     exp: 'Musim hujan (Tsuyu) biasanya berlangsung sekitar 1 bulan (だいたい一か月続きます).',
+    level: 'medium',
   },
   {
     title: 'Air Sungai yang Jernih',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Di bawah jembatan', 'Di dekat batu', 'Di dalam kolam', 'Di dalam laut'],
     answerIdx: 1,
     exp: 'Banyak ikan kecil berenang di dekat batu di sana (岩の近くに小さい魚がたくさん).',
+    level: 'easy',
   },
   {
     title: 'Bulan Purnama yang Terang',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Berawan', 'Turun hujan', 'Tidak berawan dan bulan terang', 'Turun salju'],
     answerIdx: 2,
     exp: 'Tidak ada awan sama sekali dan bulan purnama sangat terang (雲も一つもありません…月がとても丸くて明るい).',
+    level: 'easy',
   },
   {
     title: 'Memelihara Kucing di Rumah',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Karena tidak suka anjing', 'Karena tidak ada waktu mengajak jalan-jalan', 'Karena diberi kucing', 'Karena kamarnya luas'],
     answerIdx: 1,
     exp: 'Ia juga suka anjing, tetapi tidak punya waktu mengajak jalan-jalan (散歩に連れて行く時間がないので).',
+    level: 'easy',
   },
   {
     title: 'Mendaki Gunung Takao',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['30 menit', '1 jam', '1,5 jam', '3 jam'],
     answerIdx: 2,
     exp: 'Berjalan santai sekitar 1,5 jam untuk mencapai puncak (一時間半ぐらいで頂上に着きます).',
+    level: 'medium',
   },
   {
     title: 'Udara Kering di Musim Dingin',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Tidur dengan jendela terbuka', 'Menggantung handuk basah', 'Mematikan AC', 'Minum teh panas'],
     answerIdx: 1,
     exp: 'Disarankan menggantung handuk basah di kamar saat tidur (濡れたタオルをかけておく).',
+    level: 'easy',
   },
   {
     title: 'Pelangi Setelah Hujan',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Timur', 'Barat', 'Selatan', 'Utara'],
     answerIdx: 0,
     exp: 'Pelangi besar muncul di langit sebelah timur (東の空に大きい虹が出ている).',
+    level: 'easy',
   },
   {
     title: 'Suara Burung di Pagi Hari',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Suara mobil', 'Suara kereta', 'Suara kicau burung', 'Jam weker'],
     answerIdx: 2,
     exp: 'Karena dekat hutan, ia bangun setiap pagi mendengar suara burung (鳥の声で目が覚めます).',
+    level: 'medium',
   },
   {
     title: 'Topan Mendekati Kota',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Malam ini', 'Besok pagi', 'Besok malam', 'Lusa pagi'],
     answerIdx: 2,
     exp: 'Topan kuat diperkirakan datang besok malam (明日の夜、強い台風が来る).',
+    level: 'hard',
   },
   {
     title: 'Kolam Ikan Koi di Taman',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Ya, boleh dengan 100 yen', 'Ya, boleh bebas', 'Tidak, dilarang memberi makan', 'Hanya boleh sore hari'],
     answerIdx: 2,
     exp: 'Di papan tertulis larangan memberi makan ikan (えさをあげないでください).',
+    level: 'medium',
   },
   {
     title: 'Melihat Kembang Api Musim Panas',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Jam 6:00', 'Jam 7:00', 'Jam 7:30', 'Jam 8:00'],
     answerIdx: 2,
     exp: 'Mereka datang jam 6 untuk ambil tempat, sedangkan kembang api mulai jam 7:30 malam (夜七時半から始まります).',
+    level: 'medium',
   },
   {
     title: 'Air Terjun di Dalam Hutan',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['5 menit', '10 menit', '20 menit', '30 menit'],
     answerIdx: 1,
     exp: 'Tinggal berjalan kaki sekitar 10 menit lagi (あと十分ぐらい歩きます).',
+    level: 'hard',
   },
   {
     title: 'Musim Dingin di Hokkaido',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Lebih panas dari Tokyo', 'Lebih sejuk dan nyaman dari Tokyo', 'Hujan setiap hari', 'Anginnya sangat kencang'],
     answerIdx: 1,
     exp: 'Musim panas di Hokkaido jauh lebih sejuk dan nyaman dibandingkan Tokyo (東京よりずっと涼しくて過ごしやすい).',
+    level: 'hard',
   },
   {
     title: 'Kabut Tebal di Pagi Hari',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Sekitar jam 8', 'Sekitar jam 9', 'Sekitar jam 10', 'Sekitar jam 12'],
     answerIdx: 2,
     exp: 'Sekitar jam 10 kabut akan menghilang saat matahari naik (十時ごろには霧が晴れて).',
+    level: 'easy',
   },
   {
     title: 'Menjaga Kebersihan Pantai',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Kertas koran', 'Botol plastik', 'Sepatu bekas', 'Payung'],
     answerIdx: 1,
     exp: 'Yang paling banyak ditemukan adalah botol plastik (特にペットボトルが多かった).',
+    level: 'easy',
   },
 ];

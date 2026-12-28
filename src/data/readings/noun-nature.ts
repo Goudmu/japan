@@ -67,6 +67,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「そこでふたりでおべんとうを食べて、たくさん写真をとりました。」 (Di sana mereka berdua makan bekal dan mengambil banyak foto).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -125,6 +126,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「わたしたちは五時ごろに公園を出て、歩いて家へ帰りました。」 (Kami keluar dari taman sekitar pukul lima sore dan berjalan kaki pulang ke rumah).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -203,6 +205,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「わたしたちはいつもより短い十五分くらいでさんぽを終えました。」 (Kami menyelesaikan jalan-jalan dalam waktu sekitar lima belas menit, lebih singkat dari biasanya).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -261,6 +264,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「夕方四時ごろ、少し風が強くふいてきたので帰ることにしました。」 (Sekitar pukul empat sore, karena angin mulai bertiup agak kencang, mereka memutuskan untuk pulang).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -329,6 +333,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「おとうとはぞうの小さいぬいぐるみを買ってもらって大よろこびでした。」 (Adik sangat senang karena dibelikan boneka gajah kecil).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -397,6 +402,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「鳥が三ば川の上をとんでいきました。」 (Tiga ekor burung terbang melintasi atas sungai).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -475,6 +481,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「昼ごろになると雪はやんで、空からあたたかい太陽が出ました。」 (Menjelang siang salju berhenti, dan matahari yang hangat muncul dari langit).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -553,6 +560,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「そのとき、流れ星が一つスッと光って消えました。わたしははじめて流れ星を見たので、とてもおどろきました。」 (Ia sangat terkejut karena melihat bintang jatuh untuk pertama kalinya).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -611,6 +619,7 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「夜、つった魚をおばあちゃんが焼いてくれて、家族みんなでおいしく食べました。」 (Malam hari nenek memanggang ikan yang dipancing dan seluruh keluarga memakannya dengan lezat).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -679,5 +688,6 @@ export const READINGS_NOUN_NATURE: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「でも、今日は猫がいなかったので、鳥たちは長いあいだ木の上にいました。」 (Namun, hari ini karena kucing hitam tetangga tidak ada, burung-burung itu berada di atas pohon untuk waktu yang lama).',
       },
     ],
+    level: 'hard',
   },
 ];

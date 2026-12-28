@@ -77,6 +77,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「今週の金曜日は魚とたまごのていしょくで、五百円です」 (Jumat minggu ini adalah paket set ikan dan telur seharga 500 yen).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -155,6 +156,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「おいしいラーメンを食べて、つかれがぜんぶなくなりました」 (setelah makan ramen yang lezat, rasa lelah saya hilang seluruhnya).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -233,6 +235,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「みどりさんは「甘い味とすこしからい味がとても合うね」と言いました」.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -311,6 +314,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「トマトを買うのをわすれていました。いそいでやさいうりばにもどって、赤いトマトを四つ買いました」.',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -389,6 +393,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di kalimat terakhir paragraf 3 tertulis 「わたしはつかれた日は甘い「みどり」のカレーを食べたくなります」.',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -467,6 +472,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「夜はねむれなくなるので、六時からはコーヒーを飲みません」.',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -545,6 +551,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis ia menjawab 「はい、ここで食べます」 lalu duduk di kursi dekat jendela (まどのちかくのせきにすわりました).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -623,6 +630,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「今は大人になって、やさいも大好きになりました」「今はにんじんもピーマンもぜんぜん残しません」.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -701,6 +709,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan ia membeli dua roti krim (220 yen × 2 = 440 yen) dan satu roti kari (250 yen), sehingga totalnya adalah 440 + 250 = 690 yen (六百九十円).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -779,6 +788,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「ゆうたさんと三こずつ食べて、つめたいお茶を飲みました」 (dari 6 buah yang dibeli, mereka makan masing-masing 3 buah).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -857,6 +867,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「会社のきゅうけいしつで、あたたかいおべんとうとおにぎりを食べました」.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -935,6 +946,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「わたしはまっちゃのアイスクリームも買いました。妹はバニラのアイスクリームを選びました」.',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -1013,6 +1025,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「一かいめはすこしやぶれてしまいましたが、二かいめは上手にできました」.',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -1091,6 +1104,7 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 2 disebutkan 「父と母は魚とやさいの日本料理のセットにしました」.',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -1169,5 +1183,6 @@ export const READINGS_NOUN_FOOD_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「なべのあとで、のこったスープにごはんやうどんを入れて食べるのもおいしいです」.',
       },
     ],
+    level: 'easy',
   },
 ];

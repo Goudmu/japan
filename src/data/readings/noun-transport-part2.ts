@@ -74,6 +74,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga disebutkan 「八時二十五分ごろに大学の門に着きます。」 (Sekitar pukul 8:25 tiba di gerbang universitas). Lima puluh lima menit adalah total lama perjalanan.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Membandingkan Naik Kereta dan Naik Bus ke Pusat Kota',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada kalimat terakhir paragraf ketiga disebutkan 「いそぐ日は電車に乗って、ゆっくり買い物をする日はバスに乗ります。」 (Pada hari yang terburu-buru saya naik kereta, dan pada hari berbelanja santai saya naik bus).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Petunjuk Arah ke Kantor Pos dan Bank dari Depan Stasiun',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada kalimat terakhir paragraf ketiga tertulis 「郵便局から銀行まで歩いて二分しかかかりません。」 (Dari kantor pos ke bank hanya memakan waktu dua menit berjalan kaki).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Tersesat Saat Mencari Rumah Teman dan Bertanya pada Polisi',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga petugas polisi menjelaskan 「青いコンビニの角を右に曲がってください。」「右から三番目の白い家が鈴木さんの家です。」 (Belok kanan di sudut minimarket biru, rumah putih ketiga dari kanan adalah rumah Suzuki).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Naik Kereta Bawah Tanah pada Jam Sibuk Pagi Hari',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf kedua tertulis 「地下鉄のドアが開くと、まず中の人が降ります。」 (Ketika pintu kereta bawah tanah terbuka, orang-orang di dalam turun terlebih dahulu).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Menjemput Keluarga ke Bandara dengan Kereta Ekspres',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada kalimat terakhir paragraf ketiga tertulis 「帰りは大きい荷物が三つありましたから、空港のバスでいっしょに家へ帰りました。」 (Karena saat pulang ada tiga koper besar, kami pulang bersama naik bus bandara).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pergi ke Sekolah Naik Sepeda Saat Cuaca Cerah',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga disebutkan 「自転車にかぎをかけて、教室へ入りました。」 (Saya mengunci sepeda lalu masuk ke ruang kelas).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Pengumuman Keterlambatan Kereta Karena Hujan Lebat',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Meskipun pengumuman memperkirakan terlambat 20 menit, pada paragraf ketiga tertulis 「二十五分ぐらい待ったあとで、ようやく電車がホームに入りました。」 (Setelah menunggu sekitar 25 menit, akhirnya kereta masuk ke peron).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pulang Kampung Naik Shinkansen saat Libur Panjang',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「改札の外で父と姉が手をふって待っていました。」 (Di luar gerbang tiket, ayah dan kakak perempuan menunggu sambil melambaikan tangan), sedangkan ibu menunggu di rumah.',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Membeli dan Mengisi Saldo Kartu IC di Mesin Tiket',
@@ -740,6 +749,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「改札を通るときは、青いところにカードをタッチします。」 (Saat melewati gerbang tiket, tempelkan kartu di bagian berwarna biru).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Menjelaskan Arah dari Pintu Timur Stasiun ke Restoran Ramen',
@@ -814,6 +824,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「黄色いかんばんのラーメン屋が見えます。」 (Terlihat restoran ramen berpapan nama kuning). Warna merah adalah warna lampion di depan toko.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Naik Kapal Menyeberangi Laut ke Pulau Kecil saat Hari Libur',
@@ -888,6 +899,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada kalimat terakhir paragraf ketiga tertulis 「夕方四時の船に乗って、楽しい一日をおわりました。」 (Kami naik kapal pukul empat sore dan mengakhiri hari yang menyenangkan).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Ketinggalan Bus Terakhir dan Pulang Naik Taksi Bersama Teman',
@@ -962,6 +974,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada kalimat terakhir paragraf ketiga tertulis 「タクシー代は全部で千六百円でしたから、二人で八百円ずつ払いました。」 (Total ongkos taksi 1.600 yen, jadi mereka berdua membayar masing-masing 800 yen).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Aturan Menyeberang Jalan dan Bersepeda dengan Aman',
@@ -1036,6 +1049,7 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「イヤホンで音楽を聞いたりしてはいけません。後ろから来る車の音が聞こえなくなるからです。」 (Karena suara mobil yang datang dari belakang menjadi tidak terdengar).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Mencari Gedung di Sisi Barat Taman Menggunakan Peta Ponsel',
@@ -1110,5 +1124,6 @@ export const READINGS_NOUN_TRANSPORT_PART2: QuizReadingRaw[] = [
         exp: 'Pada kalimat terakhir paragraf ketiga tertulis 「携帯電話の地図のおかげで、迷わないで十分で着くことができました。」 (Berkat peta ponsel, bisa tiba dalam sepuluh menit tanpa tersesat). Lima menit adalah jarak dari stasiun ke pintu masuk taman.',
       },
     ],
+    level: 'hard',
   },
 ];

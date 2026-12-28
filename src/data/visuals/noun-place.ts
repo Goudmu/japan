@@ -24,6 +24,7 @@ export const VISUALS_NOUN_PLACE: QuizVisualRaw[] = [
     fullJp: '銀行の隣に郵便局があります。',
     artiId: 'Di sebelah bank ada kantor pos.',
     exp: 'Di sisi kanan/sebelah 銀行 (bank) melintasi jalan terdapat 郵便局 (ゆうびんきょく = kantor pos), sedangkan 駅 berada di seberang depannya.',
+    level: 'hard',
   },
   {
     visualTag: 'Tata Letak Kota (町の図)',
@@ -57,6 +58,7 @@ export const VISUALS_NOUN_PLACE: QuizVisualRaw[] = [
     fullJp: '病院は図書館とスーパーの間にあります。',
     artiId: 'Rumah sakit ada di antara perpustakaan dan supermarket.',
     exp: 'Pada tata letak kota, 病院 (rumah sakit) terletak tepat di tengah antara 図書館 (perpustakaan) dan スーパー (supermarket) → ～と～の間 (あいだ).',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Department Store (デパート)',
@@ -79,6 +81,7 @@ export const VISUALS_NOUN_PLACE: QuizVisualRaw[] = [
     fullJp: '靴を買いたいですから、二階へ行きます。',
     artiId: 'Karena ingin membeli sepatu, saya pergi ke lantai dua.',
     exp: 'Pada panduan lantai, 靴 (くつ = sepatu) bersama 服 (pakaian) berada di 2F = 二階 (にかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Sekolah (学校の図)',
@@ -112,6 +115,7 @@ export const VISUALS_NOUN_PLACE: QuizVisualRaw[] = [
     fullJp: 'トイレは教室Bの右にあります。',
     artiId: 'Toilet ada di sebelah kanan Kelas B.',
     exp: 'Pada denah lantai 1 sekolah, トイレ berada tepat di sebelah kanan 教室B (教室Bの右).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Lokasi (地図・番号)',
@@ -137,5 +141,6 @@ export const VISUALS_NOUN_PLACE: QuizVisualRaw[] = [
     fullJp: '公園の右にありますから、家は②です。',
     artiId: 'Karena ada di sebelah kanan taman, rumahnya adalah ②.',
     exp: 'Bangunan tepat di sebelah kanan 公園 (taman) adalah nomor ②.',
+    level: 'hard',
   },
 ];

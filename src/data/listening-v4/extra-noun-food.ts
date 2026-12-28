@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Roti dan kopi', 'Nasi, sup miso, dll.', 'Udon saja', 'Buah dan yogurt'],
     answerIdx: 1,
     exp: 'Dulu roti dan kopi, namun akhir-akhir ini makan nasi, sup miso, ikan bakar, dan telur dadar (最近はご飯を食べています).',
+    level: 'easy',
   },
   {
     title: 'Memesan Bento untuk Dibawa Pulang',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['1 botol', '2 botol', '3 botol', 'Tidak beli'],
     answerIdx: 1,
     exp: 'Pelanggan membeli dua botol teh dingin (冷たいお茶を二本お願いします).',
+    level: 'easy',
   },
   {
     title: 'Mencoba Es Krim Rasa Matcha',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Stroberi', 'Cokelat', 'Matcha', 'Vanila'],
     answerIdx: 2,
     exp: 'Tanaka-san akhirnya memilih es krim rasa matcha (やっぱり抹茶にします).',
+    level: 'medium',
   },
   {
     title: 'Membuat Kue Bersama',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Telur', 'Gula', 'Mentega', 'Stroberi'],
     answerIdx: 2,
     exp: 'Tepung, gula, telur, dan stroberi sudah ada; yang kurang hanya mentega (バターが足りません).',
+    level: 'hard',
   },
   {
     title: 'Porsi Nasi di Restoran',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Besar', 'Sedang', 'Kecil', 'Tanpa nasi'],
     answerIdx: 2,
     exp: 'Karena tidak terlalu lapar, ia memilih nasi porsi kecil (小にしてください).',
+    level: 'medium',
   },
   {
     title: 'Buah yang Paling Murah Hari Ini',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Apel', 'Pisang', 'Anggur', 'Jeruk'],
     answerIdx: 1,
     exp: 'Pisang paling murah (150 yen), sehingga mereka membeli dua sisir pisang (バナナを二房買いましょう).',
+    level: 'easy',
   },
   {
     title: 'Makan Malam di Restoran Italia',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Pizza saja', 'Pasta saja', 'Pizza dan pasta', 'Salad dan sup'],
     answerIdx: 2,
     exp: 'Mereka memesan pizza dan pasta keduanya untuk dimakan bersama (両方頼んで).',
+    level: 'easy',
   },
   {
     title: 'Alergi Makanan di Acara Kantor',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Daging', 'Ikan', 'Udang dan kepiting', 'Telur'],
     answerIdx: 2,
     exp: 'Ia tidak bisa makan udang dan kepiting (えびとかにが食べられないんです).',
+    level: 'easy',
   },
   {
     title: 'Membeli Kue untuk Tamu',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['1 potong', '2 potong', '3 potong', '5 potong'],
     answerIdx: 1,
     exp: 'Shortcake 3 potong, sedangkan cheesecake 2 potong (チーズケーキを二つ).',
+    level: 'medium',
   },
   {
     title: 'Minuman Hangat Saat Dingin',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Sup jagung', 'Cokelat panas', 'Teh', 'Kopi'],
     answerIdx: 1,
     exp: 'Cokelat panas (ココア) ternyata habis terjual (ココアは売り切れみたい).',
+    level: 'easy',
   },
   {
     title: 'Membuat Onigiri Isi Salmon',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Umeboshi', 'Salmon', 'Tuna', 'Rumput laut konbu'],
     answerIdx: 1,
     exp: 'Umeboshi terlalu asam, yang paling disukainya adalah salmon (鮭が一番好きです).',
+    level: 'easy',
   },
   {
     title: 'Membayar di Restoran',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['1.200 yen', '2.000 yen', '2.400 yen', '3.200 yen'],
     answerIdx: 2,
     exp: 'Total pembayaran untuk berdua adalah 2.400 yen (二人で二千四百円です).',
+    level: 'hard',
   },
   {
     title: 'Belanja Bumbu Masak',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Kecap asin', 'Garam', 'Gula', 'Minyak'],
     answerIdx: 1,
     exp: 'Kecap asin dan gula masih banyak; hari ini cukup beli garam saja (今日は塩だけ買えば大丈夫).',
+    level: 'hard',
   },
   {
     title: 'Makan Udon Panas atau Dingin',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Karena murah', 'Karena cepat jadi', 'Karena hari ini agak dingin', 'Karena yang dingin habis'],
     answerIdx: 2,
     exp: 'Karena hari ini agak dingin/sejuk (今日は少し肌寒いですから).',
+    level: 'medium',
   },
   {
     title: 'Menyimpan Roti di Kulkas',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Malam ini', 'Besok pagi', 'Besok siang', 'Lusa'],
     answerIdx: 1,
     exp: 'Setengah sisanya akan dimakan besok pagi (半分は明日の朝食べます).',
+    level: 'hard',
   },
   {
     title: 'Membeli Air Mineral di Minimarket',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['1 botol minuman olahraga', '2 botol air besar', '2 botol air kecil', '1 botol teh hijau'],
     answerIdx: 2,
     exp: 'Ia membeli dua botol kecil air mineral 500 ml (小さい五百ミリリットルのを二本).',
+    level: 'medium',
   },
   {
     title: 'Mencoba Takoyaki di Osaka',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['3 buah', '6 buah', '8 buah', '10 buah'],
     answerIdx: 1,
     exp: 'Karena nanti ingin makan okonomiyaki juga, mereka membeli satu porsi isi 6 buah (六個入りを一つ).',
+    level: 'hard',
   },
   {
     title: 'Buah Semangka di Musim Panas',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Sudah dipotong', 'Masih utuh didinginkan di kulkas', 'Belum dibeli', 'Sudah habis dimakan'],
     answerIdx: 1,
     exp: 'Semangka masih utuh didinginkan di kulkas dan baru akan dipotong (まだ丸ごと冷やしてあります).',
+    level: 'hard',
   },
   {
     title: 'Teh Hijau vs Teh Hitam',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Kopi', 'Kue tradisional Jepang', 'Apel', 'Roti'],
     answerIdx: 1,
     exp: 'Tamu membawa kue tradisional Jepang (和菓子) yang dibeli di stasiun.',
+    level: 'medium',
   },
   {
     title: 'Restoran Tutup Hari Rabu',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Selasa', 'Rabu', 'Kamis', 'Jumat'],
     answerIdx: 2,
     exp: 'Hari Rabu tutup, jadi mereka sepakat pergi hari Kamis (木曜日にしましょう).',
+    level: 'hard',
   },
 ];

@@ -486,28 +486,30 @@ export default function QuizSection({
             </div>
           </div>
 
-          {/* Topic Cards Grid: 1-col on HP, 2-col on Tablet, 3-col on Laptop */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {/* Topic Cards Grid: 1-col on HP, 2-col on Tablet, 3-col on Laptop, 4-col on Large Screen */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 xl:gap-5">
             {/* Mixed All Topics Card */}
-            <div className="bg-gradient-to-br from-indigojp-800 to-indigojp-900 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4 border border-indigojp-700">
-              <div className="space-y-2">
+            <div className="bg-gradient-to-br from-indigojp-800 to-indigojp-900 text-white rounded-2xl p-5 xl:p-6 shadow-sm flex flex-col justify-between gap-4 border border-indigojp-700">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl">
+                  <span className="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-white/15 flex items-center justify-center text-xl xl:text-2xl">
                     🎯
                   </span>
-                  <span className="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+                  <span className="px-2.5 py-1 rounded-full bg-white/15 text-xs font-bold">
                     {allFilteredCount} Soal Tersedia
                   </span>
                 </div>
-                <h3 className="text-base font-bold">Semua Topik (Campuran)</h3>
-                <p className="text-xs text-indigojp-200">
+                <h3 className="text-base md:text-lg xl:text-xl font-bold">
+                  Semua Topik (Campuran)
+                </h3>
+                <p className="text-xs sm:text-sm xl:text-[15px] text-indigojp-200">
                   Latihan acak lintas 9 kelompok kosakata &amp; tata bahasa N5.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => startTopicQuiz('all')}
-                className="w-full py-2.5 px-4 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors shadow-sm cursor-pointer"
               >
                 Mulai ({allSessionCount} Soal) →
               </button>
@@ -520,21 +522,21 @@ export default function QuizSection({
               return (
                 <div
                   key={g.id}
-                  className="bg-white rounded-2xl border border-slate-200 hover:border-indigojp-300 p-5 shadow-sm flex flex-col justify-between gap-4 transition-all"
+                  className="bg-white rounded-2xl border border-slate-200 hover:border-indigojp-300 p-5 xl:p-6 shadow-sm flex flex-col justify-between gap-4 transition-all"
                 >
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="w-10 h-10 rounded-xl bg-indigojp-50 flex items-center justify-center text-xl">
+                      <span className="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-indigojp-50 flex items-center justify-center text-xl xl:text-2xl">
                         {g.icon}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
                         {avail} Soal
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-slate-900">
+                    <h3 className="text-base md:text-lg xl:text-xl font-bold text-slate-900">
                       {g.title}
                     </h3>
-                    <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-500">
+                    <div className="flex flex-wrap gap-1.5 text-xs text-slate-500">
                       <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
                         🔤 {g.furigana.length}
                       </span>
@@ -564,7 +566,7 @@ export default function QuizSection({
                   <button
                     type="button"
                     onClick={() => startTopicQuiz(g.id)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-indigojp-50 hover:bg-indigojp-700 text-indigojp-700 hover:text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-indigojp-50 hover:bg-indigojp-700 text-indigojp-700 hover:text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer"
                   >
                     Mulai ({sessionCount} Soal) →
                   </button>
@@ -577,35 +579,35 @@ export default function QuizSection({
 
       {/* ACTIVE QUIZ RUNNER */}
       {screen === 'active' && currentQuestion && (
-        <div className="max-w-2xl xl:max-w-3xl mx-auto space-y-5">
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div className="w-full md:max-w-3xl lg:max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto space-y-5 xl:space-y-6">
+          <div className="bg-white rounded-2xl md:rounded-3xl border border-slate-200 p-5 sm:p-6 md:p-8 xl:p-10 2xl:p-11 shadow-sm space-y-5 md:space-y-6 xl:space-y-7">
             {/* Top Status Row */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
               <button
                 type="button"
                 onClick={() => setScreen('lobby')}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer"
               >
                 ← Pilih Topik
               </button>
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700 font-bold">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm xl:text-base">
+                <span className="px-3 py-1 rounded-full bg-indigojp-50 text-indigojp-700 font-bold">
                   {currentQuestion.topicTitle}
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-sakura-50 text-sakura-700 font-bold">
+                <span className="px-3 py-1 rounded-full bg-sakura-50 text-sakura-700 font-bold">
                   {QUIZ_TYPE_META[currentQuestion.type].label}
                 </span>
-                <span className="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-bold">
+                <span className="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 font-bold">
                   Soal {idx + 1} / {queue.length}
                 </span>
-                <span className="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+                <span className="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
                   Skor: {score}
                 </span>
               </div>
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-indigojp-600 to-sakura-600 rounded-full transition-all duration-300"
                 style={{
@@ -617,7 +619,7 @@ export default function QuizSection({
             </div>
 
             {/* Interactive Furigana Tip */}
-            <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-500 bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2">
+            <div className="flex items-center justify-between gap-2 text-xs sm:text-sm xl:text-[15px] text-slate-500 bg-slate-50 border border-slate-100 rounded-xl px-4 py-2.5">
               <span>
                 💡 Ketuk kosakata berkanji (bergaris titik) untuk
                 memunculkan/menyembunyikan furigana kecil.
@@ -627,19 +629,19 @@ export default function QuizSection({
             {/* TYPE 1 & 2: FURIGANA / GRAMMAR */}
             {(currentQuestion.type === 'furigana' ||
               currentQuestion.type === 'grammar') && (
-              <div key={currentQuestion.uid} className="space-y-4">
-                <p className="text-xs sm:text-sm font-semibold text-slate-500">
+              <div key={currentQuestion.uid} className="space-y-5 md:space-y-6">
+                <p className="text-sm sm:text-base md:text-lg xl:text-xl font-semibold text-slate-500">
                   {currentQuestion.type === 'furigana'
                     ? 'Pilih cara baca (furigana) yang tepat untuk kata bergaris bawah:'
                     : 'Pilih partikel / bentuk tata bahasa yang tepat untuk melengkapi kalimat:'}
                 </p>
-                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 font-jp text-xl sm:text-2xl font-bold text-slate-900 leading-loose text-center">
+                <div className="p-6 md:p-8 xl:p-10 2xl:p-12 rounded-2xl bg-slate-50 border border-slate-200 font-jp text-2xl sm:text-3xl md:text-3xl xl:text-4xl 2xl:text-[42px] font-bold text-slate-900 leading-loose text-center">
                   <FuriganaText
                     text={currentQuestion.promptHtml}
                     skipUnderlined={currentQuestion.type === 'furigana'}
                   />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 xl:gap-5">
                   {currentQuestion.options.map((opt, optIdx) => {
                     let style =
                       'border-slate-200 bg-white hover:bg-indigojp-50 hover:border-indigojp-300 text-slate-800';
@@ -660,9 +662,9 @@ export default function QuizSection({
                         type="button"
                         disabled={locked}
                         onClick={() => handleChoiceAnswer(optIdx)}
-                        className={`py-3.5 px-4 rounded-xl border-2 font-jp font-bold text-base sm:text-lg transition-all text-left flex items-center gap-3 cursor-pointer disabled:cursor-default ${style}`}
+                        className={`py-4 md:py-5 xl:py-6 px-5 md:px-6 rounded-2xl border-2 font-jp font-bold text-lg sm:text-xl md:text-xl xl:text-2xl 2xl:text-[26px] transition-all text-left flex items-center gap-3.5 cursor-pointer disabled:cursor-default ${style}`}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-sans font-bold flex items-center justify-center shrink-0">
+                        <span className="w-8 h-8 md:w-9 md:h-9 xl:w-10 xl:h-10 rounded-xl bg-slate-100 text-slate-600 text-sm md:text-base font-sans font-bold flex items-center justify-center shrink-0">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
                         <span>{opt}</span>
@@ -675,15 +677,15 @@ export default function QuizSection({
 
             {/* TYPE 3: ARRANGE SENTENCE (ID -> JP) */}
             {currentQuestion.type === 'arrange' && (
-              <div key={currentQuestion.uid} className="space-y-4">
+              <div key={currentQuestion.uid} className="space-y-5 md:space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs sm:text-sm font-semibold text-slate-500">
+                  <p className="text-sm sm:text-base md:text-lg xl:text-xl font-semibold text-slate-500">
                     Susun potongan kata Jepang untuk kalimat berikut:
                   </p>
                   <button
                     type="button"
                     onClick={() => setArrangeFuriganaMode((m) => !m)}
-                    className={`px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer ${
                       arrangeFuriganaMode
                         ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
                         : 'bg-white text-slate-600 border-slate-200 hover:bg-indigojp-50'
@@ -694,19 +696,19 @@ export default function QuizSection({
                   </button>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl bg-indigojp-50/60 border border-indigojp-100 text-center">
-                  <span className="block text-[11px] font-bold uppercase tracking-wider text-indigojp-500 mb-1">
+                <div className="p-5 sm:p-6 md:p-7 xl:p-8 rounded-2xl bg-indigojp-50/60 border border-indigojp-100 text-center">
+                  <span className="block text-xs md:text-sm font-bold uppercase tracking-wider text-indigojp-500 mb-1.5">
                     Bahasa Indonesia
                   </span>
-                  <p className="text-base sm:text-lg font-bold text-slate-900">
+                  <p className="text-lg sm:text-xl md:text-2xl xl:text-3xl font-bold text-slate-900">
                     “{currentQuestion.artiId}”
                   </p>
                 </div>
 
                 {/* Answer Construction Slot */}
-                <div className="min-h-[76px] p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-2">
+                <div className="min-h-[88px] md:min-h-[104px] p-4 md:p-5 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-2.5 md:gap-3">
                   {arrangePicked.length === 0 ? (
-                    <span className="text-xs sm:text-sm text-slate-400">
+                    <span className="text-sm md:text-base xl:text-lg text-slate-400">
                       Ketuk potongan kata di bawah secara berurutan...
                     </span>
                   ) : (
@@ -716,7 +718,7 @@ export default function QuizSection({
                       return (
                         <div
                           key={`picked-${tok.id}-${slotPos}`}
-                          className="inline-flex items-center gap-1 rounded-xl bg-indigojp-700 text-white px-3 py-2 font-jp font-bold text-sm sm:text-base shadow-2xs"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-indigojp-700 text-white px-4 py-2.5 md:px-5 md:py-3 font-jp font-bold text-base sm:text-lg md:text-xl xl:text-2xl shadow-2xs"
                         >
                           <button
                             type="button"
@@ -742,7 +744,7 @@ export default function QuizSection({
                                 toggleArrangeChipFurigana(tok.id);
                               }}
                               title="Tampilkan furigana"
-                              className="ml-1 px-1.5 py-0.5 rounded bg-white/20 hover:bg-white/30 text-[10px] font-jp cursor-pointer"
+                              className="ml-1 px-2 py-0.5 rounded bg-white/20 hover:bg-white/30 text-xs font-jp cursor-pointer"
                             >
                               ふ
                             </button>
@@ -754,7 +756,7 @@ export default function QuizSection({
                 </div>
 
                 {/* Shuffled Word Bank */}
-                <div className="flex flex-wrap gap-2 justify-center py-1">
+                <div className="flex flex-wrap gap-2.5 md:gap-3 justify-center py-2">
                   {arrangePool.map((tok, poolIdx) => {
                     const used = arrangePicked.includes(poolIdx);
                     const showF = arrangeRevealedIds.has(tok.id);
@@ -772,7 +774,7 @@ export default function QuizSection({
                           type="button"
                           disabled={used || locked}
                           onClick={() => handlePickArrangeToken(poolIdx)}
-                          className="px-3.5 py-2.5 font-jp font-bold text-sm sm:text-base cursor-pointer disabled:cursor-default"
+                          className="px-4 py-3 md:px-5 md:py-3.5 font-jp font-bold text-base sm:text-lg md:text-xl xl:text-2xl cursor-pointer disabled:cursor-default"
                         >
                           {showF ? (
                             <FuriganaText
@@ -792,7 +794,7 @@ export default function QuizSection({
                               toggleArrangeChipFurigana(tok.id);
                             }}
                             title="Tampilkan/sembunyikan furigana"
-                            className={`mr-1.5 px-1.5 py-1 rounded-lg text-[10px] font-jp font-bold border transition-colors cursor-pointer ${
+                            className={`mr-2 px-2 py-1 rounded-lg text-xs font-jp font-bold border transition-colors cursor-pointer ${
                               showF
                                 ? 'bg-sakura-100 text-sakura-700 border-sakura-200'
                                 : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-sakura-50 hover:text-sakura-600'
@@ -808,20 +810,20 @@ export default function QuizSection({
 
                 {/* Arrange Action Controls */}
                 {!locked && (
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <button
                       type="button"
                       onClick={() =>
                         setArrangePicked((prev) => prev.slice(0, -1))
                       }
-                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                      className="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm md:text-base cursor-pointer"
                     >
                       ↩ Undo
                     </button>
                     <button
                       type="button"
                       onClick={() => setArrangePicked([])}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                      className="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm md:text-base cursor-pointer"
                     >
                       🗑️ Reset
                     </button>
@@ -831,7 +833,7 @@ export default function QuizSection({
                         arrangePicked.length < currentQuestion.tokens.length
                       }
                       onClick={handleSubmitArrange}
-                      className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors shadow-sm ${
+                      className={`px-6 py-3 rounded-xl font-semibold text-sm md:text-base transition-colors shadow-sm ${
                         arrangePicked.length === currentQuestion.tokens.length
                           ? 'bg-sakura-600 hover:bg-sakura-700 text-white cursor-pointer'
                           : 'bg-slate-200 text-slate-400 cursor-not-allowed'
@@ -846,13 +848,13 @@ export default function QuizSection({
 
             {/* TYPE 4: DIALOG FILL-IN-THE-BLANK (PERCAKAPAN) */}
             {currentQuestion.type === 'dialog' && (
-              <div key={currentQuestion.uid} className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div key={currentQuestion.uid} className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div>
-                    <span className="text-xs font-bold text-indigojp-600 uppercase tracking-wider">
+                    <span className="text-xs sm:text-sm font-bold text-indigojp-600 uppercase tracking-wider">
                       Percakapan
                     </span>
-                    <h4 className="text-base font-bold text-slate-900">
+                    <h4 className="text-lg md:text-xl xl:text-2xl font-bold text-slate-900">
                       {currentQuestion.title}
                     </h4>
                   </div>
@@ -860,7 +862,7 @@ export default function QuizSection({
                     <button
                       type="button"
                       onClick={() => setDialogShowFurigana((v) => !v)}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         dialogShowFurigana
                           ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
                           : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -871,7 +873,7 @@ export default function QuizSection({
                     <button
                       type="button"
                       onClick={() => setDialogShowTranslation((v) => !v)}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         dialogShowTranslation
                           ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
                           : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -927,7 +929,7 @@ export default function QuizSection({
                 })()}
 
                 {/* Dialog Bubbles */}
-                <div className="space-y-3 bg-slate-50/80 border border-slate-200 rounded-2xl p-4">
+                <div className="space-y-3.5 bg-slate-50/80 border border-slate-200 rounded-2xl p-4 md:p-5 xl:p-6">
                   {currentQuestion.lines.map((line, lineIdx) => {
                     const isA = line.speaker === 'A';
                     const parts = line.jp.split(/(___[123]___)/g);
@@ -947,10 +949,10 @@ export default function QuizSection({
                     return (
                       <div
                         key={`${currentQuestion.uid}-line-${lineIdx}`}
-                        className="flex items-start gap-3"
+                        className="flex items-start gap-3 md:gap-3.5"
                       >
                         <span
-                          className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
+                          className={`w-9 h-9 md:w-10 md:h-10 rounded-full shrink-0 flex items-center justify-center text-sm font-bold ${
                             isA
                               ? 'bg-indigojp-700 text-white'
                               : 'bg-sakura-600 text-white'
@@ -958,9 +960,9 @@ export default function QuizSection({
                         >
                           {line.speaker}
                         </span>
-                        <div className="flex-1 bg-white rounded-2xl border border-slate-200/80 px-4 py-3 shadow-2xs space-y-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="font-jp text-base sm:text-lg font-medium text-slate-900 leading-loose flex-1">
+                        <div className="flex-1 bg-white rounded-2xl border border-slate-200/80 px-4 py-3.5 md:px-5 md:py-4 shadow-2xs space-y-1.5">
+                          <div className="flex items-start justify-between gap-2.5">
+                            <div className="font-jp text-base sm:text-lg md:text-xl xl:text-[22px] 2xl:text-2xl font-medium text-slate-900 leading-loose flex-1">
                             {parts.map((part, pIdx) => {
                               const match = part.match(/^___([123])___$/);
                               if (!match) {
@@ -1007,7 +1009,7 @@ export default function QuizSection({
                                   onClick={() =>
                                     handleSelectDialogBlank(slotIdx)
                                   }
-                                  className={`inline-flex items-center justify-center min-w-[68px] mx-1 px-2.5 py-0.5 rounded-lg border-2 font-jp font-bold text-sm sm:text-base align-baseline transition-all cursor-pointer disabled:cursor-default ${slotStyle}`}
+                                  className={`inline-flex items-center justify-center min-w-[76px] md:min-w-[88px] mx-1 px-3 py-0.5 rounded-lg border-2 font-jp font-bold text-base sm:text-lg md:text-xl align-baseline transition-all cursor-pointer disabled:cursor-default ${slotStyle}`}
                                 >
                                   {tok ? (
                                     <FuriganaText
@@ -1029,14 +1031,14 @@ export default function QuizSection({
                                   speakJP(completedLineText, lineVoice)
                                 }
                                 title={`Dengar suara pembicara ${line.speaker}`}
-                                className="shrink-0 w-7 h-7 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-500 hover:text-indigojp-700 border border-slate-200 flex items-center justify-center text-xs transition-colors cursor-pointer mt-0.5"
+                                className="shrink-0 w-8 h-8 md:w-9 md:h-9 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-500 hover:text-indigojp-700 border border-slate-200 flex items-center justify-center text-sm transition-colors cursor-pointer mt-0.5"
                               >
                                 🔊
                               </button>
                             )}
                           </div>
                           {dialogShowTranslation && (
-                            <div className="text-xs text-slate-500 pt-1 border-t border-slate-100">
+                            <div className="text-xs sm:text-sm md:text-base text-slate-500 pt-1.5 border-t border-slate-100">
                               {line.id}
                             </div>
                           )}
@@ -1047,8 +1049,8 @@ export default function QuizSection({
                 </div>
 
                 {/* Word Bank */}
-                <div className="space-y-2">
-                  <div className="text-xs font-semibold text-slate-500 text-center">
+                <div className="space-y-2.5">
+                  <div className="text-xs sm:text-sm md:text-base font-semibold text-slate-500 text-center">
                     {locked ? (
                       'Pilihan kata percakapan:'
                     ) : (
@@ -1058,7 +1060,7 @@ export default function QuizSection({
                       </>
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-2 justify-center">
+                  <div className="flex flex-wrap gap-2.5 md:gap-3 justify-center">
                     {dialogBank.map((tok) => {
                       const used = dialogSlots.includes(tok.id);
                       return (
@@ -1067,7 +1069,7 @@ export default function QuizSection({
                           type="button"
                           disabled={used || locked}
                           onClick={() => handlePickDialogToken(tok.id)}
-                          className={`px-4 py-2.5 rounded-xl border-2 font-jp font-bold text-sm sm:text-base transition-all ${
+                          className={`px-4 py-3 md:px-5 md:py-3.5 rounded-xl border-2 font-jp font-bold text-base sm:text-lg md:text-xl transition-all ${
                             used
                               ? 'border-slate-100 bg-slate-100 text-slate-300 cursor-not-allowed'
                               : 'border-slate-200 bg-white hover:border-indigojp-300 hover:bg-indigojp-50 text-slate-800 shadow-2xs cursor-pointer'
@@ -1085,11 +1087,11 @@ export default function QuizSection({
                 </div>
 
                 {!locked && (
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                     <button
                       type="button"
                       onClick={handleUndoDialogToken}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                      className="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm md:text-base cursor-pointer"
                     >
                       ↩ Hapus Terakhir
                     </button>
@@ -1099,7 +1101,7 @@ export default function QuizSection({
                         setDialogSlots([null, null, null]);
                         setDialogActiveSlot(0);
                       }}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                      className="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm md:text-base cursor-pointer"
                     >
                       🗑️ Reset
                     </button>
@@ -1107,7 +1109,7 @@ export default function QuizSection({
                       type="button"
                       disabled={dialogSlots.some((x) => x === null)}
                       onClick={handleSubmitDialog}
-                      className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors shadow-sm ${
+                      className={`px-6 py-3 rounded-xl font-semibold text-sm md:text-base transition-colors shadow-sm ${
                         dialogSlots.every((x) => x !== null)
                           ? 'bg-sakura-600 hover:bg-sakura-700 text-white cursor-pointer'
                           : 'bg-slate-200 text-slate-400 cursor-not-allowed'
@@ -1122,20 +1124,20 @@ export default function QuizSection({
 
             {/* TYPE 5: READING COMPREHENSION STORY (BACAAN CERITA JLPT) */}
             {currentQuestion.type === 'reading' && (
-              <div key={currentQuestion.uid} className="space-y-5">
+              <div key={currentQuestion.uid} className="space-y-5 xl:space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <span className="text-xs font-bold text-indigojp-600 uppercase tracking-wider">
+                    <span className="text-xs sm:text-sm font-bold text-indigojp-600 uppercase tracking-wider">
                       Bacaan Cerita (読解 • 3 Soal JLPT)
                     </span>
-                    <h4 className="font-jp text-lg sm:text-xl font-bold text-slate-900 mt-0.5 leading-relaxed">
+                    <h4 className="font-jp text-xl sm:text-2xl xl:text-3xl font-bold text-slate-900 mt-0.5 leading-relaxed">
                       <FuriganaText
                         text={currentQuestion.titleJp}
                         forceShow={readingShowFurigana}
                       />
                     </h4>
                     {readingShowTranslation && (
-                      <p className="text-xs sm:text-sm font-medium text-sakura-700 mt-0.5">
+                      <p className="text-sm md:text-base font-medium text-sakura-700 mt-1">
                         {currentQuestion.title}
                       </p>
                     )}
@@ -1144,7 +1146,7 @@ export default function QuizSection({
                     <button
                       type="button"
                       onClick={() => setReadingShowFurigana((v) => !v)}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         readingShowFurigana
                           ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
                           : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1155,7 +1157,7 @@ export default function QuizSection({
                     <button
                       type="button"
                       onClick={() => setReadingShowTranslation((v) => !v)}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         readingShowTranslation
                           ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
                           : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1166,203 +1168,206 @@ export default function QuizSection({
                   </div>
                 </div>
 
-                {/* Story Paragraphs */}
-                <div className="space-y-4 bg-slate-50/90 border border-slate-200 rounded-2xl p-4 sm:p-5">
-                  {currentQuestion.paragraphs.map((para, pIdx) => (
-                    <div
-                      key={`${currentQuestion.uid}-p-${pIdx}`}
-                      className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-2xs space-y-2.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-indigojp-500">
-                          Paragraf {pIdx + 1}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => speakJP(para.jp)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-[11px] font-semibold transition-colors cursor-pointer"
-                        >
-                          🔊 Dengar
-                        </button>
-                      </div>
-                      <p className="font-jp text-base sm:text-lg font-medium text-slate-900 leading-[2.2] indent-4">
-                        <FuriganaText
-                          text={para.jp}
-                          forceShow={readingShowFurigana}
-                        />
-                      </p>
-                      {readingShowTranslation && (
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
-                          {para.id}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                {/* 3 JLPT Multiple-Choice Sub-Questions */}
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <h5 className="text-xs sm:text-sm font-bold text-slate-700 uppercase tracking-wider">
-                      Pertanyaan Pemahaman Bacaan
-                    </h5>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {readingAnswers.filter((x) => x !== null).length} / 3
-                      terjawab
-                    </span>
-                  </div>
-
-                  {currentQuestion.questions.map((sq, subIdx) => {
-                    const pickedIdx = readingAnswers[subIdx];
-                    const subRight = locked && pickedIdx === sq.answerIdx;
-                    return (
+                {/* Split 2-column on Laptop & Large Screen: Story left, Questions right */}
+                <div className="space-y-5 xl:space-y-0 xl:grid xl:grid-cols-12 xl:gap-7 xl:items-start">
+                  {/* Story Paragraphs */}
+                  <div className="xl:col-span-6 xl:sticky xl:top-24 space-y-4 bg-slate-50/90 border border-slate-200 rounded-2xl p-4 sm:p-5 md:p-6">
+                    {currentQuestion.paragraphs.map((para, pIdx) => (
                       <div
-                        key={`${currentQuestion.uid}-sq-${subIdx}`}
-                        className={`rounded-2xl border p-4 sm:p-5 space-y-3 transition-colors ${
-                          locked
-                            ? subRight
-                              ? 'bg-emerald-50/40 border-emerald-200'
-                              : 'bg-sakura-50/40 border-sakura-200'
-                            : 'bg-white border-slate-200'
-                        }`}
+                        key={`${currentQuestion.uid}-p-${pIdx}`}
+                        className="bg-white rounded-xl border border-slate-200/80 p-4 md:p-5 shadow-2xs space-y-2.5"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="space-y-1">
-                            <span className="inline-block px-2 py-0.5 rounded-md bg-indigojp-50 text-indigojp-700 text-[11px] font-bold">
-                              Soal {subIdx + 1}
-                            </span>
-                            <p className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
-                              <FuriganaText
-                                text={sq.questionJp}
-                                forceShow={readingShowFurigana}
-                              />
-                            </p>
-                            {readingShowTranslation && (
-                              <p className="text-xs sm:text-sm text-slate-600">
-                                {sq.questionId}
-                              </p>
-                            )}
-                          </div>
-                          {locked && (
-                            <span
-                              className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                                subRight
-                                  ? 'bg-emerald-100 text-emerald-700'
-                                  : 'bg-sakura-100 text-sakura-700'
-                              }`}
-                            >
-                              {subRight ? '✓ Benar' : '✗ Salah'}
-                            </span>
-                          )}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold uppercase tracking-wider text-indigojp-500">
+                            Paragraf {pIdx + 1}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => speakJP(para.jp)}
+                            className="px-3 py-1 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            🔊 Dengar
+                          </button>
                         </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          {sq.options.map((opt, optIdx) => {
-                            let optStyle =
-                              'border-slate-200 bg-white hover:bg-indigojp-50/60 hover:border-indigojp-300 text-slate-800';
-                            if (locked) {
-                              if (optIdx === sq.answerIdx) {
-                                optStyle =
-                                  'border-emerald-500 bg-emerald-50 text-emerald-800';
-                              } else if (
-                                optIdx === pickedIdx &&
-                                optIdx !== sq.answerIdx
-                              ) {
-                                optStyle =
-                                  'border-sakura-500 bg-sakura-50 text-sakura-700';
-                              } else {
-                                optStyle =
-                                  'border-slate-200 bg-white/70 text-slate-500';
-                              }
-                            } else if (optIdx === pickedIdx) {
-                              optStyle =
-                                'border-indigojp-600 bg-indigojp-50 text-indigojp-900 shadow-2xs';
-                            }
-
-                            return (
-                              <button
-                                key={`${currentQuestion.uid}-sq-${subIdx}-opt-${optIdx}`}
-                                type="button"
-                                disabled={locked}
-                                onClick={() =>
-                                  handleSelectReadingOption(subIdx, optIdx)
-                                }
-                                className={`py-3 px-3.5 rounded-xl border-2 text-left flex items-start gap-2.5 transition-all cursor-pointer disabled:cursor-default ${optStyle}`}
-                              >
-                                <span
-                                  className={`w-6 h-6 mt-0.5 rounded-lg text-xs font-sans font-bold flex items-center justify-center shrink-0 ${
-                                    !locked && optIdx === pickedIdx
-                                      ? 'bg-indigojp-700 text-white'
-                                      : 'bg-slate-100 text-slate-600'
-                                  }`}
-                                >
-                                  {String.fromCharCode(65 + optIdx)}
-                                </span>
-                                <span className="flex-1 space-y-0.5">
-                                  <span className="block font-jp font-bold text-sm sm:text-base leading-relaxed">
-                                    <FuriganaText
-                                      text={opt}
-                                      forceShow={readingShowFurigana}
-                                    />
-                                  </span>
-                                  {readingShowTranslation &&
-                                    sq.optionsId[optIdx] && (
-                                      <span className="block text-xs font-sans font-normal text-slate-500">
-                                        {sq.optionsId[optIdx]}
-                                      </span>
-                                    )}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        {locked && (
-                          <div className="text-xs sm:text-sm text-slate-700 bg-white/90 rounded-xl p-3 border border-slate-200/80">
-                            <strong>Pembahasan Soal {subIdx + 1}:</strong>{' '}
-                            <FuriganaText
-                              text={sq.exp}
-                              forceShow={readingShowFurigana}
-                            />
-                          </div>
+                        <p className="font-jp text-base sm:text-lg md:text-xl xl:text-xl 2xl:text-[22px] font-medium text-slate-900 leading-[2.3] indent-4">
+                          <FuriganaText
+                            text={para.jp}
+                            forceShow={readingShowFurigana}
+                          />
+                        </p>
+                        {readingShowTranslation && (
+                          <p className="text-sm md:text-base text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+                            {para.id}
+                          </p>
                         )}
                       </div>
-                    );
-                  })}
-                </div>
-
-                {!locked && (
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setReadingAnswers([null, null, null])}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer"
-                    >
-                      🗑️ Reset Pilihan
-                    </button>
-                    <button
-                      type="button"
-                      disabled={readingAnswers.some((x) => x === null)}
-                      onClick={handleSubmitReading}
-                      className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors shadow-sm ${
-                        readingAnswers.every((x) => x !== null)
-                          ? 'bg-sakura-600 hover:bg-sakura-700 text-white cursor-pointer'
-                          : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                      }`}
-                    >
-                      ✓ Cek Semua Jawaban
-                    </button>
+                    ))}
                   </div>
-                )}
+
+                  {/* 3 JLPT Multiple-Choice Sub-Questions */}
+                  <div className="xl:col-span-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h5 className="text-xs sm:text-sm md:text-base font-bold text-slate-700 uppercase tracking-wider">
+                        Pertanyaan Pemahaman Bacaan
+                      </h5>
+                      <span className="text-xs sm:text-sm font-semibold text-slate-500">
+                        {readingAnswers.filter((x) => x !== null).length} / 3
+                        terjawab
+                      </span>
+                    </div>
+
+                    {currentQuestion.questions.map((sq, subIdx) => {
+                      const pickedIdx = readingAnswers[subIdx];
+                      const subRight = locked && pickedIdx === sq.answerIdx;
+                      return (
+                        <div
+                          key={`${currentQuestion.uid}-sq-${subIdx}`}
+                          className={`rounded-2xl border p-4 sm:p-5 space-y-3.5 transition-colors ${
+                            locked
+                              ? subRight
+                                ? 'bg-emerald-50/40 border-emerald-200'
+                                : 'bg-sakura-50/40 border-sakura-200'
+                              : 'bg-white border-slate-200'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="space-y-1">
+                              <span className="inline-block px-2.5 py-0.5 rounded-md bg-indigojp-50 text-indigojp-700 text-xs font-bold">
+                                Soal {subIdx + 1}
+                              </span>
+                              <p className="font-jp text-base sm:text-lg md:text-xl font-bold text-slate-900 leading-relaxed">
+                                <FuriganaText
+                                  text={sq.questionJp}
+                                  forceShow={readingShowFurigana}
+                                />
+                              </p>
+                              {readingShowTranslation && (
+                                <p className="text-sm md:text-base text-slate-600">
+                                  {sq.questionId}
+                                </p>
+                              )}
+                            </div>
+                            {locked && (
+                              <span
+                                className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-bold ${
+                                  subRight
+                                    ? 'bg-emerald-100 text-emerald-700'
+                                    : 'bg-sakura-100 text-sakura-700'
+                                }`}
+                              >
+                                {subRight ? '✓ Benar' : '✗ Salah'}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-2.5">
+                            {sq.options.map((opt, optIdx) => {
+                              let optStyle =
+                                'border-slate-200 bg-white hover:bg-indigojp-50/60 hover:border-indigojp-300 text-slate-800';
+                              if (locked) {
+                                if (optIdx === sq.answerIdx) {
+                                  optStyle =
+                                    'border-emerald-500 bg-emerald-50 text-emerald-800';
+                                } else if (
+                                  optIdx === pickedIdx &&
+                                  optIdx !== sq.answerIdx
+                                ) {
+                                  optStyle =
+                                    'border-sakura-500 bg-sakura-50 text-sakura-700';
+                                } else {
+                                  optStyle =
+                                    'border-slate-200 bg-white/70 text-slate-500';
+                                }
+                              } else if (optIdx === pickedIdx) {
+                                optStyle =
+                                  'border-indigojp-600 bg-indigojp-50 text-indigojp-900 shadow-2xs';
+                              }
+
+                              return (
+                                <button
+                                  key={`${currentQuestion.uid}-sq-${subIdx}-opt-${optIdx}`}
+                                  type="button"
+                                  disabled={locked}
+                                  onClick={() =>
+                                    handleSelectReadingOption(subIdx, optIdx)
+                                  }
+                                  className={`py-3.5 px-4 rounded-xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer disabled:cursor-default ${optStyle}`}
+                                >
+                                  <span
+                                    className={`w-7 h-7 mt-0.5 rounded-lg text-xs sm:text-sm font-sans font-bold flex items-center justify-center shrink-0 ${
+                                      !locked && optIdx === pickedIdx
+                                        ? 'bg-indigojp-700 text-white'
+                                        : 'bg-slate-100 text-slate-600'
+                                    }`}
+                                  >
+                                    {String.fromCharCode(65 + optIdx)}
+                                  </span>
+                                  <span className="flex-1 space-y-0.5">
+                                    <span className="block font-jp font-bold text-base sm:text-lg leading-relaxed">
+                                      <FuriganaText
+                                        text={opt}
+                                        forceShow={readingShowFurigana}
+                                      />
+                                    </span>
+                                    {readingShowTranslation &&
+                                      sq.optionsId[optIdx] && (
+                                        <span className="block text-xs sm:text-sm font-sans font-normal text-slate-500">
+                                          {sq.optionsId[optIdx]}
+                                        </span>
+                                      )}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {locked && (
+                            <div className="text-sm md:text-base text-slate-700 bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
+                              <strong>Pembahasan Soal {subIdx + 1}:</strong>{' '}
+                              <FuriganaText
+                                text={sq.exp}
+                                forceShow={readingShowFurigana}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+
+                    {!locked && (
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setReadingAnswers([null, null, null])}
+                          className="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm md:text-base cursor-pointer"
+                        >
+                          🗑️ Reset Pilihan
+                        </button>
+                        <button
+                          type="button"
+                          disabled={readingAnswers.some((x) => x === null)}
+                          onClick={handleSubmitReading}
+                          className={`px-6 py-3 rounded-xl font-semibold text-sm md:text-base transition-colors shadow-sm ${
+                            readingAnswers.every((x) => x !== null)
+                              ? 'bg-sakura-600 hover:bg-sakura-700 text-white cursor-pointer'
+                              : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                          }`}
+                        >
+                          ✓ Cek Semua Jawaban
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             )}
 
             {/* TYPE 6: IMAGE / VISUAL QUESTION (SOAL GAMBAR JLPT) */}
             {currentQuestion.type === 'image' && (
-              <div key={currentQuestion.uid} className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div key={currentQuestion.uid} className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-indigojp-50 text-indigojp-700 border border-indigojp-200 text-xs font-bold">
+                    <span className="px-3 py-1 rounded-lg bg-indigojp-50 text-indigojp-700 border border-indigojp-200 text-xs sm:text-sm font-bold">
                       🖼️ {currentQuestion.visualTag}
                     </span>
                   </div>
@@ -1370,7 +1375,7 @@ export default function QuizSection({
                     <button
                       type="button"
                       onClick={() => setImageShowFurigana((v) => !v)}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         imageShowFurigana
                           ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
                           : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1381,7 +1386,7 @@ export default function QuizSection({
                     <button
                       type="button"
                       onClick={() => setImageShowTranslation((v) => !v)}
-                      className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         imageShowTranslation
                           ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
                           : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1392,79 +1397,85 @@ export default function QuizSection({
                   </div>
                 </div>
 
-                {/* Diagram Card */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200">
-                  <QuizVisualDiagram spec={currentQuestion.visual} />
-                </div>
-
-                {/* Question Prompt */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-jp text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
-                      <FuriganaText
-                        text={currentQuestion.questionJp}
-                        forceShow={imageShowFurigana}
-                      />
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => speakJP(currentQuestion.questionJp)}
-                      className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      🔊 Soal
-                    </button>
+                {/* Split 2-column on Laptop & Large Screen: Diagram left, Question + Options right */}
+                <div className="space-y-5 xl:space-y-0 xl:grid xl:grid-cols-12 xl:gap-7 xl:items-start">
+                  {/* Diagram Card */}
+                  <div className="xl:col-span-6 p-4 sm:p-5 md:p-6 rounded-2xl bg-slate-50/90 border border-slate-200">
+                    <QuizVisualDiagram spec={currentQuestion.visual} />
                   </div>
-                  {imageShowTranslation && (
-                    <p className="text-xs sm:text-sm text-slate-600">
-                      {currentQuestion.questionId}
-                    </p>
-                  )}
-                </div>
 
-                {/* 4 Options */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {currentQuestion.options.map((opt, optIdx) => {
-                    let style =
-                      'border-slate-200 bg-white hover:bg-indigojp-50 hover:border-indigojp-300 text-slate-800';
-                    if (locked) {
-                      if (optIdx === currentQuestion.answerIdx) {
-                        style =
-                          'border-emerald-500 bg-emerald-50 text-emerald-800';
-                      } else if (
-                        optIdx === selectedChoiceIdx &&
-                        !lastIsCorrect
-                      ) {
-                        style = 'border-sakura-500 bg-sakura-50 text-sakura-700';
-                      }
-                    }
-                    return (
-                      <button
-                        key={`${currentQuestion.uid}-img-opt-${optIdx}`}
-                        type="button"
-                        disabled={locked}
-                        onClick={() => handleChoiceAnswer(optIdx)}
-                        className={`py-3.5 px-4 rounded-xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer disabled:cursor-default ${style}`}
-                      >
-                        <span className="w-7 h-7 mt-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-sans font-bold flex items-center justify-center shrink-0">
-                          {String.fromCharCode(65 + optIdx)}
-                        </span>
-                        <span className="flex-1 space-y-0.5">
-                          <span className="block font-jp font-bold text-base sm:text-lg leading-relaxed">
-                            <FuriganaText
-                              text={opt}
-                              forceShow={imageShowFurigana}
-                            />
-                          </span>
-                          {imageShowTranslation &&
-                            currentQuestion.optionsId[optIdx] && (
-                              <span className="block text-xs font-sans font-normal text-slate-500">
-                                {currentQuestion.optionsId[optIdx]}
+                  <div className="xl:col-span-6 space-y-4">
+                    {/* Question Prompt */}
+                    <div className="p-4 sm:p-5 md:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
+                      <div className="flex items-start justify-between gap-2.5">
+                        <p className="font-jp text-lg sm:text-xl md:text-2xl xl:text-2xl 2xl:text-[26px] font-bold text-slate-900 leading-relaxed">
+                          <FuriganaText
+                            text={currentQuestion.questionJp}
+                            forceShow={imageShowFurigana}
+                          />
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => speakJP(currentQuestion.questionJp)}
+                          className="shrink-0 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                        >
+                          🔊 Soal
+                        </button>
+                      </div>
+                      {imageShowTranslation && (
+                        <p className="text-sm md:text-base text-slate-600">
+                          {currentQuestion.questionId}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 4 Options */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-3 md:gap-3.5">
+                      {currentQuestion.options.map((opt, optIdx) => {
+                        let style =
+                          'border-slate-200 bg-white hover:bg-indigojp-50 hover:border-indigojp-300 text-slate-800';
+                        if (locked) {
+                          if (optIdx === currentQuestion.answerIdx) {
+                            style =
+                              'border-emerald-500 bg-emerald-50 text-emerald-800';
+                          } else if (
+                            optIdx === selectedChoiceIdx &&
+                            !lastIsCorrect
+                          ) {
+                            style =
+                              'border-sakura-500 bg-sakura-50 text-sakura-700';
+                          }
+                        }
+                        return (
+                          <button
+                            key={`${currentQuestion.uid}-img-opt-${optIdx}`}
+                            type="button"
+                            disabled={locked}
+                            onClick={() => handleChoiceAnswer(optIdx)}
+                            className={`py-4 md:py-4.5 px-4 md:px-5 rounded-2xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer disabled:cursor-default ${style}`}
+                          >
+                            <span className="w-8 h-8 mt-0.5 rounded-lg bg-slate-100 text-slate-600 text-sm font-sans font-bold flex items-center justify-center shrink-0">
+                              {String.fromCharCode(65 + optIdx)}
+                            </span>
+                            <span className="flex-1 space-y-0.5">
+                              <span className="block font-jp font-bold text-base sm:text-lg md:text-xl leading-relaxed">
+                                <FuriganaText
+                                  text={opt}
+                                  forceShow={imageShowFurigana}
+                                />
                               </span>
-                            )}
-                        </span>
-                      </button>
-                    );
-                  })}
+                              {imageShowTranslation &&
+                                currentQuestion.optionsId[optIdx] && (
+                                  <span className="block text-xs sm:text-sm font-sans font-normal text-slate-500">
+                                    {currentQuestion.optionsId[optIdx]}
+                                  </span>
+                                )}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -1514,28 +1525,28 @@ export default function QuizSection({
                   </div>
 
                   {/* JLPT Audio Player Panel */}
-                  <div className="rounded-2xl bg-gradient-to-br from-indigojp-900 to-indigojp-800 text-white p-5 space-y-4 shadow-sm">
+                  <div className="rounded-2xl bg-gradient-to-br from-indigojp-900 to-indigojp-800 text-white p-5 md:p-6 xl:p-7 space-y-4 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-indigojp-200">
+                      <span className="text-xs font-bold uppercase tracking-wider text-indigojp-200">
                         Situasi Percakapan (JLPT N5)
                       </span>
-                      <div className="flex items-center gap-1.5 text-[11px]">
-                        <span className="px-2 py-0.5 rounded-full bg-white/15 font-semibold">
+                      <div className="flex items-center gap-1.5 text-xs">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/15 font-semibold">
                           A: {listeningSpeakers.A.emoji}{' '}
                           {listeningSpeakers.A.shortLabel}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-white/15 font-semibold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/15 font-semibold">
                           B: {listeningSpeakers.B.emoji}{' '}
                           {listeningSpeakers.B.shortLabel}
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-sm text-indigojp-100 leading-relaxed">
+                    <p className="text-sm sm:text-base md:text-lg text-indigojp-100 leading-relaxed">
                       {currentQuestion.situation}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5 md:gap-3">
                       <button
                         type="button"
                         onClick={() =>
@@ -1543,7 +1554,7 @@ export default function QuizSection({
                             buildListeningSpeechPayload(currentQuestion)
                           )
                         }
-                        className="px-4 py-2.5 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-sm font-bold shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
+                        className="px-5 py-3 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-sm md:text-base font-bold shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
                       >
                         <span>🎧</span>
                         <span>Putar Audio Percakapan (2 Suara)</span>
@@ -1551,7 +1562,7 @@ export default function QuizSection({
                       <button
                         type="button"
                         onClick={() => speakJP(currentQuestion.questionJp)}
-                        className="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                        className="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm md:text-base font-semibold transition-colors cursor-pointer"
                       >
                         🔊 Dengar Pertanyaan
                       </button>
@@ -1559,7 +1570,7 @@ export default function QuizSection({
                         <button
                           type="button"
                           onClick={() => setListeningShowTranscript((v) => !v)}
-                          className="ml-auto px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-indigojp-100 text-xs font-semibold transition-colors cursor-pointer"
+                          className="ml-auto px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-indigojp-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                         >
                           {listeningShowTranscript
                             ? '🙈 Sembunyikan Transkrip'
@@ -1571,8 +1582,8 @@ export default function QuizSection({
 
                   {/* Collapsible Transcript (hidden before answering unless toggled) */}
                   {showScript && (
-                    <div className="space-y-2.5 bg-slate-50/90 border border-slate-200 rounded-2xl p-4">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <div className="space-y-3 bg-slate-50/90 border border-slate-200 rounded-2xl p-4 md:p-5">
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
                         Transkrip Percakapan
                       </div>
                       {currentQuestion.lines.map((line, lineIdx) => {
@@ -1583,10 +1594,10 @@ export default function QuizSection({
                         return (
                           <div
                             key={`${currentQuestion.uid}-l-${lineIdx}`}
-                            className="flex items-start gap-2.5"
+                            className="flex items-start gap-3"
                           >
                             <span
-                              className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
+                              className={`w-8 h-8 md:w-9 md:h-9 rounded-full shrink-0 flex items-center justify-center text-xs sm:text-sm font-bold ${
                                 isA
                                   ? 'bg-indigojp-700 text-white'
                                   : 'bg-sakura-600 text-white'
@@ -1594,9 +1605,9 @@ export default function QuizSection({
                             >
                               {line.speaker}
                             </span>
-                            <div className="flex-1 bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5 space-y-1">
-                              <div className="flex items-start justify-between gap-2">
-                                <div className="font-jp text-sm sm:text-base font-medium text-slate-900 leading-relaxed flex-1">
+                            <div className="flex-1 bg-white rounded-xl border border-slate-200/80 px-4 py-3 space-y-1.5">
+                              <div className="flex items-start justify-between gap-2.5">
+                                <div className="font-jp text-base sm:text-lg md:text-xl font-medium text-slate-900 leading-relaxed flex-1">
                                   <FuriganaText
                                     text={line.jp}
                                     forceShow={listeningShowFurigana}
@@ -1606,13 +1617,13 @@ export default function QuizSection({
                                   type="button"
                                   onClick={() => speakJP(line.jp, lineVoice)}
                                   title={`Dengar baris pembicara ${line.speaker}`}
-                                  className="shrink-0 w-7 h-7 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-500 hover:text-indigojp-700 border border-slate-200 flex items-center justify-center text-xs transition-colors cursor-pointer"
+                                  className="shrink-0 w-8 h-8 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-500 hover:text-indigojp-700 border border-slate-200 flex items-center justify-center text-sm transition-colors cursor-pointer"
                                 >
                                   🔊
                                 </button>
                               </div>
                               {(locked || listeningShowTranslation) && (
-                                <div className="text-xs text-slate-500 pt-1 border-t border-slate-100">
+                                <div className="text-xs sm:text-sm md:text-base text-slate-500 pt-1.5 border-t border-slate-100">
                                   {line.id}
                                 </div>
                               )}
@@ -1624,9 +1635,9 @@ export default function QuizSection({
                   )}
 
                   {/* Question Box */}
-                  <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1.5">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                  <div className="rounded-2xl bg-white border border-slate-200 p-4 md:p-5 space-y-2">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="font-jp text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-relaxed">
                         <FuriganaText
                           text={currentQuestion.questionJp}
                           forceShow={listeningShowFurigana}
@@ -1635,20 +1646,20 @@ export default function QuizSection({
                       <button
                         type="button"
                         onClick={() => speakJP(currentQuestion.questionJp)}
-                        className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                        className="shrink-0 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                       >
                         🔊 Soal
                       </button>
                     </div>
                     {listeningShowTranslation && (
-                      <div className="text-xs sm:text-sm text-slate-500">
+                      <div className="text-sm md:text-base text-slate-500">
                         {currentQuestion.questionId}
                       </div>
                     )}
                   </div>
 
                   {/* 4 Choices */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                     {currentQuestion.options.map((opt, cIdx) => {
                       let btnStyle =
                         'bg-white border-slate-200 hover:border-indigojp-400 hover:bg-indigojp-50/40 text-slate-900';
@@ -1670,21 +1681,21 @@ export default function QuizSection({
                           type="button"
                           disabled={locked}
                           onClick={() => handleChoiceAnswer(cIdx)}
-                          className={`p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer disabled:cursor-default ${btnStyle}`}
+                          className={`p-4 md:p-5 rounded-2xl border-2 text-left transition-all cursor-pointer disabled:cursor-default ${btnStyle}`}
                         >
-                          <div className="flex items-start gap-2.5">
-                            <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          <div className="flex items-start gap-3">
+                            <span className="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
                               {cIdx + 1}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <div className="font-jp text-sm sm:text-base font-bold leading-snug">
+                              <div className="font-jp text-base sm:text-lg md:text-xl font-bold leading-snug">
                                 <FuriganaText
                                   text={opt}
                                   forceShow={listeningShowFurigana}
                                 />
                               </div>
                               {(listeningShowTranslation || locked) && (
-                                <div className="text-xs text-slate-500 mt-0.5">
+                                <div className="text-xs sm:text-sm text-slate-500 mt-1">
                                   {currentQuestion.optionsId[cIdx]}
                                 </div>
                               )}
@@ -1701,7 +1712,7 @@ export default function QuizSection({
             {/* Shared Feedback & Explanation Box */}
             {locked && lastIsCorrect !== null && (
               <div
-                className={`rounded-2xl border p-4 sm:p-5 space-y-3 ${
+                className={`rounded-2xl border p-5 md:p-6 space-y-3.5 ${
                   lastIsCorrect
                     ? 'bg-emerald-50/70 border-emerald-200'
                     : 'bg-sakura-50/70 border-sakura-200'
@@ -1711,7 +1722,7 @@ export default function QuizSection({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div
-                        className={`text-sm sm:text-base font-bold ${
+                        className={`text-base md:text-lg xl:text-xl font-bold ${
                           lastIsCorrect ? 'text-emerald-700' : 'text-sakura-700'
                         }`}
                       >
@@ -1719,7 +1730,7 @@ export default function QuizSection({
                           ? '✓ Sempurna! Semua 3 pertanyaan bacaan benar.'
                           : `✗ Benar ${currentQuestion.questions.reduce((acc, sq, i) => acc + (readingAnswers[i] === sq.answerIdx ? 1 : 0), 0)} / 3 pertanyaan — Periksa pembahasan tiap soal di atas.`}
                       </div>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <p className="text-xs sm:text-sm md:text-base text-slate-600 mt-0.5">
                         Aktifkan tombol Terjemahan atau Furigana di atas untuk
                         meninjau kembali isi cerita.
                       </p>
@@ -1727,7 +1738,7 @@ export default function QuizSection({
                     <button
                       type="button"
                       onClick={handleNextQuestion}
-                      className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                      className="px-6 py-3 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm md:text-base font-semibold transition-colors shadow-sm cursor-pointer"
                     >
                       {idx + 1 >= queue.length
                         ? 'Lihat Hasil Akhir →'
@@ -1738,7 +1749,7 @@ export default function QuizSection({
                   <>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div
-                        className={`text-sm sm:text-base font-bold ${
+                        className={`text-base md:text-lg xl:text-xl font-bold ${
                           lastIsCorrect ? 'text-emerald-700' : 'text-sakura-700'
                         }`}
                       >
@@ -1764,7 +1775,7 @@ export default function QuizSection({
                             speakJP(currentQuestion.fullJp);
                           }
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                       >
                         {currentQuestion.type === 'dialog' ||
                         currentQuestion.type === 'listening' ||
@@ -1773,13 +1784,13 @@ export default function QuizSection({
                           : '🔊 Dengar Kalimat'}
                       </button>
                     </div>
-                    <div className="font-jp text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                    <div className="font-jp text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-relaxed">
                       <FuriganaText text={currentQuestion.fullJp} />
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-slate-700">
+                    <div className="text-sm md:text-base xl:text-lg font-medium text-slate-700">
                       Arti: {currentQuestion.artiId}
                     </div>
-                    <div className="text-xs sm:text-sm text-slate-600 bg-white/80 rounded-xl p-3 border border-slate-200/70">
+                    <div className="text-sm md:text-base text-slate-600 bg-white/80 rounded-xl p-3.5 md:p-4 border border-slate-200/70">
                       <strong>Pembahasan:</strong>{' '}
                       <FuriganaText text={currentQuestion.exp} />
                     </div>
@@ -1787,7 +1798,7 @@ export default function QuizSection({
                       <button
                         type="button"
                         onClick={handleNextQuestion}
-                        className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                        className="px-6 py-3 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-sm md:text-base font-semibold transition-colors shadow-sm cursor-pointer"
                       >
                         {idx + 1 >= queue.length
                           ? 'Lihat Hasil Akhir →'
@@ -1804,19 +1815,19 @@ export default function QuizSection({
 
       {/* QUIZ RESULT SUMMARY */}
       {screen === 'result' && (
-        <div className="max-w-2xl mx-auto">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-6">
-            <div className="text-5xl">
+        <div className="w-full md:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto">
+          <div className="bg-white rounded-2xl md:rounded-3xl border border-slate-200 p-6 sm:p-8 md:p-10 shadow-sm text-center space-y-6">
+            <div className="text-5xl md:text-6xl">
               {resultPct >= 90 ? '🏆' : resultPct >= 70 ? '🎉' : '💪'}
             </div>
             <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold mb-2">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700 text-xs sm:text-sm md:text-base font-bold mb-2">
                 {activeTopicObj ? activeTopicObj.title : 'Semua Topik (Campuran)'}
               </span>
-              <h3 className="text-2xl font-bold text-slate-900">
+              <h3 className="text-2xl md:text-3xl xl:text-4xl font-bold text-slate-900">
                 Latihan Selesai!
               </h3>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-sm md:text-base xl:text-lg text-slate-600 mt-1.5">
                 {resultPct >= 85
                   ? 'Luar biasa! Pemahaman N5 kamu sangat mantap.'
                   : 'Bagus! Cek evaluasi di bawah untuk memperkuat materi yang masih salah.'}

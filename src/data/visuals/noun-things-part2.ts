@@ -36,6 +36,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'かばんはベッドの上にあります。',
     artiId: 'Tas ada di atas tempat tidur.',
     exp: 'Pada denah kamar, ikon 👜 かばん berada tepat di atas ベッド (tempat tidur).',
+    level: 'medium',
   },
   {
     visualTag: 'Denah Pintu Masuk (玄関の図)',
@@ -70,6 +71,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'かぎはくつばこの上にあります。',
     artiId: 'Kunci ada di atas rak sepatu.',
     exp: 'Pada denah 玄関 (げんかん = pintu masuk), ikon 🔑 かぎ (kunci) terletak di atas くつばこ (rak sepatu).',
+    level: 'medium',
   },
   {
     visualTag: 'Denah Ruang Kelas (教室の図)',
@@ -105,6 +107,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '辞書はBの机の上にあります。',
     artiId: 'Kamus ada di atas meja B.',
     exp: 'Pada denah kelas, ikon 📕 辞書 (じしょ = kamus) diletakkan tepat di atas Bの机 (meja B).',
+    level: 'medium',
   },
   {
     visualTag: 'Rak Buku (本だなの図)',
@@ -141,6 +144,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '新聞は辞書と雑誌の間にあります。',
     artiId: 'Koran ada di antara kamus dan majalah.',
     exp: 'Pada rak bagian atas, urutan benda dari kiri ke kanan adalah 辞書 (kamus), 新聞 (koran), 雑誌 (majalah). Jadi 新聞 berada di antara 辞書 dan 雑誌.',
+    level: 'medium',
   },
   {
     visualTag: 'Meja Kantor (会社の机)',
@@ -165,6 +169,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'パソコンの左に電話があります。',
     artiId: 'Di sebelah kiri komputer ada telepon.',
     exp: 'Pada meja kantor, benda di sebelah kiri パソコン (komputer) adalah ☎️ 電話 (でんわ = telepon).',
+    level: 'medium',
   },
   {
     visualTag: 'Denah Ruang Keluarga (居間の図)',
@@ -199,6 +204,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'いぬはソファの上にいます。',
     artiId: 'Anjing ada di atas sofa.',
     exp: 'Pada denah ruang keluarga, ikon 🐕 いぬ (anjing) berada tepat di atas ソファ (sofa).',
+    level: 'medium',
   },
   {
     visualTag: 'Denah Kamar Tidur (部屋の図)',
@@ -234,6 +240,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'かさはドアの近くにあります。',
     artiId: 'Payung ada di dekat pintu.',
     exp: 'Pada denah kamar, ikon ☂️ かさ (payung) berada di sisi kanan, tepat di dekat ドア (pintu).',
+    level: 'medium',
   },
   {
     visualTag: 'Alat Tulis di Meja (机の上の文房具)',
@@ -266,6 +273,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'けしごむはペンとはさみの間にあります。',
     artiId: 'Penghapus ada di antara pena dan gunting.',
     exp: 'Pada gambar meja, けしごむ (penghapus) terletak di tengah-tengah antara ペン (pena) di kiri dan はさみ (gunting) di kanan.',
+    level: 'medium',
   },
   {
     visualTag: 'Isi Lemari Pakaian (タンスの中)',
@@ -291,6 +299,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'ズボンの右にくつしたがあります。',
     artiId: 'Di sebelah kanan celana panjang ada kaus kaki.',
     exp: 'Pada rak bawah lemari, di sebelah kanan 👖 ズボン (celana panjang) terdapat 🧦 くつした (kaus kaki).',
+    level: 'medium',
   },
   {
     visualTag: 'Panduan Lantai Depstore (デパートの案内)',
@@ -312,6 +321,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'くつとかさを買いたいですから、一階へ行きます。',
     artiId: 'Karena ingin membeli sepatu dan payung, saya pergi ke lantai satu.',
     exp: 'Pada panduan lantai, くつ (sepatu) dan かさ (payung) berada di lantai 1F = 一階 (いっかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Toko Elektronik (電気屋の案内)',
@@ -333,6 +343,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'カメラは三階で売っています。',
     artiId: 'Kamera dijual di lantai tiga.',
     exp: 'Pada panduan toko elektronik, カメラ (kamera) bersama パソコン (komputer) berada di 3F = 三階 (さんがい).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Gedung Sekolah (学校の案内)',
@@ -353,6 +364,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '図書館は三階にあります。',
     artiId: 'Perpustakaan ada di lantai tiga.',
     exp: 'Pada panduan gedung sekolah, 図書館 (としょかん = perpustakaan) berada di 3F = 三階 (さんがい).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Rumah 3 Lantai (家の図)',
@@ -373,6 +385,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '三階に弟の部屋があります。',
     artiId: 'Di lantai tiga ada kamar adik laki-laki.',
     exp: 'Pada denah rumah Suzuki, lantai 3F (三階) berisi 弟の部屋 (おとうとのへや = kamar adik laki-laki) dan ベランダ (balkon).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Gedung Buku (文房具ビル)',
@@ -393,6 +406,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'ノートとえんぴつは二階にあります。',
     artiId: 'Buku catatan dan pensil ada di lantai dua.',
     exp: 'Pada panduan gedung, ノート (buku catatan) dan えんぴつ (pensil) dijual di lantai 2F = 二階 (にかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Harga Alat Tulis (文房具屋)',
@@ -414,6 +428,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'ノート一さつとボールペン二本で、全部で五百円です。',
     artiId: 'Satu buku catatan dan dua pulpen total semuanya 500 yen.',
     exp: 'ノート 1 buah = 200円. ボールペン 2 batang = 150 × 2 = 300円. Total: 200 + 300 = 500円 = 五百円 (ごひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Harga Toko Sepatu & Tas (くつ・かばんの店)',
@@ -435,6 +450,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'この店で一番高いものはかばんです。',
     artiId: 'Barang yang paling mahal di toko ini adalah tas.',
     exp: 'かばん (tas) berharga 6,000円, lebih mahal daripada くつ (4,500円), さいふ (3,200円), dan ぼうし (1,800円).',
+    level: 'easy',
   },
   {
     visualTag: 'Harga Toko Buku (本屋)',
@@ -456,6 +472,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '雑誌と地図は全部で千五百円です。',
     artiId: 'Majalah dan peta total semuanya 1.500 yen.',
     exp: '雑誌 (ざっし = majalah) = 600円, 地図 (ちず = peta) = 900円. 600 + 900 = 1,500円 = 千五百円 (せんごひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Harga Toko Kamera & Jam (カメラ・時計屋)',
@@ -477,6 +494,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '一番安いものはでんちです。',
     artiId: 'Barang yang paling murah adalah baterai.',
     exp: 'でんち (baterai) harganya 400円, paling murah dibandingkan めざまし時計 (1,200円), うで時計 (3,500円), dan カメラ (9,800円).',
+    level: 'easy',
   },
   {
     visualTag: 'Harga Toko Baju (服の店)',
@@ -498,6 +516,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'Tシャツとくつしたで二千円です。',
     artiId: 'Kaus dan kaus kaki totalnya 2.000 yen.',
     exp: 'Tシャツ (1,500円) + くつした (500円) = 2,000円 = 二千円 (にせんえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Pengumuman Barang Hilang (忘れ物)',
@@ -530,6 +549,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '赤いかさを忘れた人は一階の事務室へ行きます。',
     artiId: 'Orang yang melupakan payung merah pergi ke ruang tata usaha lantai satu.',
     exp: 'Pada papan pengumuman, baris 受け取り (pengambilan) tertulis 1階の 事務室 (じむしつ = ruang tata usaha lantai 1).',
+    level: 'easy',
   },
   {
     visualTag: 'Pengumuman Diskon Buku (本屋のセール)',
@@ -552,6 +572,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'セールの時、辞書は五百円安くなります。',
     artiId: 'Saat promo, kamus menjadi lebih murah 500 yen.',
     exp: 'Pada pengumuman promo, tertulis 辞書 500円引き (diskon 500 yen untuk kamus) → 五百円 (ごひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Aturan Perpustakaan (図書館のルール)',
@@ -574,6 +595,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '図書館で本は五さつまで借りられます。',
     artiId: 'Di perpustakaan bisa meminjam buku sampai lima jilid.',
     exp: 'Pada aturan perpustakaan, baris 本 (buku) tertulis 5さつ まで = 五さつ まで (ごさつまで = maksimal 5 buku).',
+    level: 'easy',
   },
   {
     visualTag: 'Info Loker Koin (コインロッカー)',
@@ -596,6 +618,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '大きいロッカーは五百円です。',
     artiId: 'Loker besar harganya 500 yen.',
     exp: 'Pada papan info loker, 大きいロッカー (loker besar) berharga 500円 = 五百円 (ごひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jam Aktivitas Pagi (朝の予定)',
@@ -615,6 +638,7 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: '父は七時に新聞を読みます。',
     artiId: 'Ayah membaca koran pada pukul tujuh.',
     exp: 'Jam pertama berlabel 新聞を読む (membaca koran) menunjukkan jarum pendek di 7 dan jarum panjang di 12 = 七時 (しちじ / 7:00).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Pekerjaan Rumah (家事の予定)',
@@ -637,5 +661,6 @@ export const VISUALS_NOUN_THINGS_PART2: QuizVisualRaw[] = [
     fullJp: 'シャツにアイロンをかけるのは金曜日です。',
     artiId: 'Menyetrika kemeja dilakukan pada hari Jumat.',
     exp: 'Pada tabel jadwal, baris アイロン dan シャツ (kemeja) berada pada hari 金曜日 (きんようび = Jumat).',
+    level: 'hard',
   },
 ];

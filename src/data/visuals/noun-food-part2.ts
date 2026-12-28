@@ -22,6 +22,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'クロワッサンを二つとミルクパンを一つで、全部で六百円です。',
     artiId: 'Dua croissant dan satu roti susu total semuanya 600 yen.',
     exp: 'クロワッサン 2 buah = 180 × 2 = 360円. Ditambah ミルクパン 1 buah (240円) → 360 + 240 = 600円 = 六百円 (ろっぴゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Menu Kedai Mi (うどん・そば)',
@@ -44,6 +45,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'この店で一番高い食べ物はてんぷらそばです。',
     artiId: 'Makanan yang paling mahal di kedai ini adalah tempura soba.',
     exp: 'Harga てんぷらそば adalah 950円, paling tinggi dibandingkan ざるそば (720円), きつねうどん (680円), dan かけうどん (550円).',
+    level: 'easy',
   },
   {
     visualTag: 'Menu Izakaya (居酒屋メニュー)',
@@ -66,6 +68,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'やきとりとビールで九百五十円です。',
     artiId: 'Yakitori dan bir harganya 950 yen.',
     exp: 'やきとり = 400円, ビール = 550円. 400 + 550 = 950円 = 九百五十円 (きゅうひゃくごじゅうえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Harga Daging & Ikan (肉・魚コーナー)',
@@ -87,6 +90,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'この中で一番安いものは鶏肉です。',
     artiId: 'Di antara ini, yang paling murah adalah daging ayam.',
     exp: '鶏肉 (とりにく = daging ayam) berharga 300円, lebih murah daripada 豚肉 (420円), 魚 (500円), dan 牛肉 (680円).',
+    level: 'easy',
   },
   {
     visualTag: 'Harga Toko Buah (くだもの屋)',
@@ -108,6 +112,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'みかんを二ふくろ買いますから、六百円です。',
     artiId: 'Karena membeli dua kantong jeruk mikan, harganya 600 yen.',
     exp: 'みかん 1ふくろ = 300円. Untuk 2 kantong: 300 × 2 = 600円 = 六百円 (ろっぴゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Menu Set Kafe (カフェのセット)',
@@ -130,6 +135,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'ケーキとコーヒーのセットは七百円です。',
     artiId: 'Set kue dan kopi harganya 700 yen.',
     exp: 'ケーキ (450円) + コーヒー (350円) = 800円. Karena mendapat diskon set 100円引き: 800 - 100 = 700円 = 七百円 (ななひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Menu Toko Bento (お弁当屋)',
@@ -151,6 +157,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'おつりは三百八十円です。',
     artiId: 'Kembaliannya adalah 380 yen.',
     exp: 'やさい弁当 (500円) + お茶 (120円) = 620円. Membayar 1,000円 → kembalian (おつり) = 1,000 - 620 = 380円 = 三百八十円 (さんびゃくはちじゅうえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Menu Kedai Ramen (ラーメン屋)',
@@ -172,6 +179,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'みそラーメンとぎょうざは全部で千百五十円です。',
     artiId: 'Miso ramen dan gyoza total semuanya 1.150 yen.',
     exp: 'みそラーメン (800円) + ぎょうざ (350円) = 1,150円 = 千百五十円 (せんひゃくごじゅうえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Harga Toko Sayur (八百屋)',
@@ -193,6 +201,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'トマトを二つとキャベツを一つで五百円です。',
     artiId: 'Dua tomat dan satu kubis harganya 500 yen.',
     exp: 'トマト 2 buah = 150 × 2 = 300円. Ditambah キャベツ 1 buah (200円) → 300 + 200 = 500円 = 五百円 (ごひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Menu Es Krim (アイスクリーム屋)',
@@ -214,6 +223,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '一番高いアイスクリームは抹茶です。',
     artiId: 'Es krim yang paling mahal adalah matcha.',
     exp: '抹茶 (まっちゃ) harganya 380円, lebih mahal daripada チョコレート (350円), いちご (320円), dan バニラ (300円).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Meja Makan Jepang (和食のテーブル)',
@@ -248,6 +258,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'みそ汁はご飯の右にあります。',
     artiId: 'Sup miso ada di sebelah kanan nasi.',
     exp: 'Pada gambar meja makan, ご飯 (nasi) berada di sisi kiri dan みそ汁 (sup miso) berada di sisi kanannya → ご飯の右.',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Dapur (台所の図)',
@@ -270,6 +281,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '冷蔵庫とコンロの間にながしがあります。',
     artiId: 'Di antara kulkas dan kompor ada bak cuci piring.',
     exp: 'Di sisi atas dapur dari kiri ke kanan adalah 冷蔵庫 (kulkas), ながし (bak cuci piring), lalu コンロ (kompor). Jadi di antaranya ada ながし.',
+    level: 'medium',
   },
   {
     visualTag: 'Isi Kulkas (冷蔵庫の中)',
@@ -305,6 +317,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '卵は牛乳の右にあります。',
     artiId: 'Telur ada di sebelah kanan susu.',
     exp: 'Pada rak atas kulkas, 🥚 卵 (たまご = telur) berada di sebelah kanan 🥛 牛乳 (ぎゅうにゅう = susu).',
+    level: 'medium',
   },
   {
     visualTag: 'Meja Kafe (喫茶店のテーブル)',
@@ -328,6 +341,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'ケーキの左にコーヒーがあります。',
     artiId: 'Di sebelah kiri kue ada kopi.',
     exp: 'Di atas meja kafe, urutan dari kiri ke kanan adalah コーヒー, ケーキ, スプーン. Jadi di sebelah kiri ケーキ ada コーヒー.',
+    level: 'medium',
   },
   {
     visualTag: 'Rak Bumbu Dapur (台所の棚)',
@@ -359,6 +373,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '砂糖は塩としょうゆの間にあります。',
     artiId: 'Gula ada di antara garam dan kecap asin.',
     exp: 'Pada rak bumbu, 砂糖 (さとう = gula) terletak di tengah-tengah antara 塩 (しお = garam) dan しょうゆ (kecap asin).',
+    level: 'medium',
   },
   {
     visualTag: 'Menu Kantin Sekolah (学校の食堂)',
@@ -382,6 +397,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '水曜日のランチは魚定食です。',
     artiId: 'Menu makan siang hari Rabu adalah paket ikan.',
     exp: 'Pada tabel menu mingguan, baris 水曜日 (すいようび = Rabu) menunjukkan 魚定食 (さかなていしょく = paket ikan).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Makan Keluarga (家族の食事)',
@@ -403,6 +419,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '父はきのう昼ご飯にそばを食べました。',
     artiId: 'Kemarin ayah makan soba untuk makan siang.',
     exp: 'Pada tabel, baris 父 (ちち = ayah) di kolom 昼ご飯 (ひるごはん = makan siang) tertulis そば.',
+    level: 'medium',
   },
   {
     visualTag: 'Jadwal Kelas Memasak (料理教室)',
@@ -434,6 +451,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'すしを作るクラスは水曜日の午後二時です。',
     artiId: 'Kelas membuat sushi adalah hari Rabu pukul 2 siang.',
     exp: 'Baris yang berisi すし adalah 水曜日 (Rabu) pukul 14:00 = 午後二時 (ごごにじ).',
+    level: 'medium',
   },
   {
     visualTag: 'Jam Restoran Hotel (ホテルのレストラン)',
@@ -455,6 +473,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '朝ご飯は九時半まで食べられます。',
     artiId: 'Sarapan bisa dimakan sampai pukul 9:30.',
     exp: 'Pada baris 朝ご飯 (あさごはん = sarapan), tertulis 7:00 ～ 9:30. Jadi batas waktunya sampai 九時半 (くじはん = 9:30).',
+    level: 'medium',
   },
   {
     visualTag: 'Info Restoran (レストランの案内)',
@@ -477,6 +496,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'このレストランの休みは火曜日です。',
     artiId: 'Hari libur restoran ini adalah hari Selasa.',
     exp: 'Pada papan pengumuman, baris お休み (libur/tutup) tertulis 火曜日 (かようび = Selasa).',
+    level: 'easy',
   },
   {
     visualTag: 'Promo Toko Roti (パン屋のセール)',
@@ -499,6 +519,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '土曜日の十一時はセールですから、パンは一つ百円です。',
     artiId: 'Karena hari Sabtu pukul 11 sedang promo, roti harganya 100 yen per buah.',
     exp: 'Sabtu pukul 11:00 masuk dalam jadwal promo (土曜日・日曜日 10:00～12:00), di mana semua roti berharga 100円 = 百円 (ひゃくえん).',
+    level: 'medium',
   },
   {
     visualTag: 'Jadwal Diskon Supermarket (スーパーのお知らせ)',
@@ -521,6 +542,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '魚が安い日は金曜日です。',
     artiId: 'Hari ikan dijual lebih murah adalah hari Jumat.',
     exp: 'Pada papan pengumuman, 魚 20% 引き (ikan diskon 20%) berlaku pada hari 金曜日 (きんようび = Jumat).',
+    level: 'easy',
   },
   {
     visualTag: 'Promo Sarapan Kafe (モーニング案内)',
@@ -543,6 +565,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'モーニングセットに入っていないものはジュースです。',
     artiId: 'Yang tidak termasuk dalam set sarapan adalah jus.',
     exp: 'Set sarapan hanya berisi パン (roti), 卵 (telur), dan コーヒー (kopi). ジュース (jus) tidak ada di dalam daftar.',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Lantai Makanan (デパート案内)',
@@ -564,6 +587,7 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: '野菜と果物を買いたいですから、地下一階へ行きます。',
     artiId: 'Karena ingin membeli sayur dan buah, saya pergi ke basement 1.',
     exp: 'Pada panduan lantai, 野菜 (sayur) dan 果物 (buah) berada di lantai B1F = 地下一階 (ちかいっかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Gedung Stasiun (駅ビルの案内)',
@@ -585,5 +609,6 @@ export const VISUALS_NOUN_FOOD_PART2: QuizVisualRaw[] = [
     fullJp: 'お弁当は二階で売っています。',
     artiId: 'Bento dijual di lantai dua.',
     exp: 'Pada panduan gedung stasiun, お弁当 (bento) dan おにぎり (onigiri) dijual di 2F = 二階 (にかい).',
+    level: 'easy',
   },
 ];

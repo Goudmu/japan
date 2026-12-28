@@ -39,6 +39,7 @@ export const VISUALS_NOUN_TRANSPORT: QuizVisualRaw[] = [
     fullJp: '二つ目の角を右へ曲がります。',
     artiId: 'Di persimpangan kedua belok ke kanan.',
     exp: 'Dari titik awal 駅 (bawah) berjalan lurus ke utara melewati persimpangan pertama, lalu di persimpangan kedua (二つ目の角) panah merah berbelok ke kanan (右へ曲がります) menuju 図書館.',
+    level: 'hard',
   },
   {
     visualTag: 'Peta Arah Mata Angin (方角の地図)',
@@ -64,6 +65,7 @@ export const VISUALS_NOUN_TRANSPORT: QuizVisualRaw[] = [
     fullJp: 'ホテルは駅の東にあります。',
     artiId: 'Hotel ada di sebelah timur stasiun.',
     exp: 'Berdasarkan kompas (北=utara, 南=selatan, 東=timur, 西=barat), ホテル terletak di sisi kanan 駅, yaitu 東 (ひがし = timur).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Jalur Kereta (路線図)',
@@ -86,6 +88,7 @@ export const VISUALS_NOUN_TRANSPORT: QuizVisualRaw[] = [
     fullJp: 'あさひ駅からさくら駅まで十三分かかります。',
     artiId: 'Dari Stasiun Asahi ke Stasiun Sakura membutuhkan 13 menit.',
     exp: 'Dari あさひ駅 ke みどり駅 = 5分, lalu dari みどり駅 ke さくら駅 = 8分. Totalnya 5 + 8 = 13分 = 十三分 (じゅうさんぷん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Keberangkatan Kereta (時刻表)',
@@ -108,6 +111,7 @@ export const VISUALS_NOUN_TRANSPORT: QuizVisualRaw[] = [
     fullJp: '次の電車は八時二十五分で、二番ののりばから出ます。',
     artiId: 'Kereta berikutnya jam 8:25 dan berangkat dari peron nomor dua.',
     exp: 'Karena sekarang 8:15, kereta jam 8:10 sudah lewat. Kereta berikutnya adalah きゅうこう jam 8:25 yang berangkat dari 2ばん = 二番 (にばん).',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Pintu Keluar Stasiun (駅の出口)',
@@ -132,5 +136,6 @@ export const VISUALS_NOUN_TRANSPORT: QuizVisualRaw[] = [
     fullJp: 'タクシーに乗りたいですから、東口へ行きます。',
     artiId: 'Karena ingin naik taksi, saya pergi ke Pintu Timur.',
     exp: 'Pada panduan pintu keluar stasiun, タクシー (taksi) berada di 東口 (ひがしぐち = Pintu Timur).',
+    level: 'medium',
   },
 ];

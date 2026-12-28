@@ -25,6 +25,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '鈴木さんの家族は六人です。',
     artiId: 'Keluarga Suzuki berjumlah enam orang.',
     exp: 'Pada silsilah terdapat 6 orang: 祖父 (kakek), 祖母 (nenek), 父 (ayah), 母 (ibu), 姉 (kakak perempuan), dan わたし (Suzuki). Enam orang dibaca 六人 (ろくにん).',
+    level: 'easy',
   },
   {
     visualTag: 'Silsilah Keluarga (家系図)',
@@ -49,6 +50,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '佐藤さんの弟は十九歳です。',
     artiId: 'Adik laki-laki Sato berumur 19 tahun.',
     exp: '弟 (おとうと = adik laki-laki) pada bagan tertulis 19さい, dibaca 十九歳 (じゅうきゅうさい).',
+    level: 'easy',
   },
   {
     visualTag: 'Silsilah Keluarga (家系図)',
@@ -73,6 +75,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '山田さんの姉は二十二歳です。',
     artiId: 'Kakak perempuan Yamada berumur 22 tahun.',
     exp: '姉 (あね = kakak perempuan) pada bagan tertulis 22さい, dibaca 二十二歳 (にじゅうにさい).',
+    level: 'easy',
   },
   {
     visualTag: 'Silsilah Keluarga (家系図)',
@@ -96,6 +99,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '森さんの家族は四人です。',
     artiId: 'Keluarga Mori berjumlah empat orang.',
     exp: 'Keluarga Mori terdiri dari 4 orang: 父, 母, わたし, dan 弟. Empat orang dibaca 四人 (よにん).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Tempat Duduk (座席表)',
@@ -121,6 +125,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '木村さんの後ろに小林さんが座っています。',
     artiId: 'Di belakang Kimura ada Kobayashi yang sedang duduk.',
     exp: '木村さん duduk di baris depan kanan (前・右). Tepat di belakangnya (後ろ・右) adalah 小林さん (Kobayashi).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Tempat Duduk (座席表)',
@@ -146,6 +151,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: 'トムさんの左にアンナさんが座っています。',
     artiId: 'Di sebelah kiri Tom ada Anna yang sedang duduk.',
     exp: 'トムさん duduk di depan tengah (前・真ん中). Di sebelah kirinya (前・左) adalah アンナさん (Anna).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Tempat Duduk (座席表)',
@@ -171,6 +177,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '社長の隣に田中さんが座っています。',
     artiId: 'Di sebelah direktur ada Tanaka yang sedang duduk.',
     exp: '社長 (direktur) duduk di depan kiri (前・左). Yang duduk tepat di sebelahnya (隣) adalah 田中さん di depan tengah.',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Tempat Duduk (座席表)',
@@ -195,6 +202,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '弟の右に妹が座っています。',
     artiId: 'Di sebelah kanan adik laki-laki ada adik perempuan yang sedang duduk.',
     exp: '弟 berada di baris belakang tengah (後ろ・真ん中). Tepat di sebelah kanannya (後ろ・右) adalah 妹 (いもうと = adik perempuan).',
+    level: 'easy',
   },
   {
     visualTag: 'Perbandingan Usia (年齢の比較)',
@@ -217,6 +225,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '四人の中で、タロウさんが一番若いです。',
     artiId: 'Di antara keempat orang, Taro adalah yang paling muda.',
     exp: '若い (わかい) berarti muda. タロウさん berumur 19 tahun (19さい), yang paling muda di antara keempatnya.',
+    level: 'easy',
   },
   {
     visualTag: 'Perbandingan Tinggi (背の高さ)',
@@ -239,6 +248,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '四人の中で、サラさんが一番背が低いです。',
     artiId: 'Di antara keempat orang, Sara yang paling pendek.',
     exp: '背が低い (せがひくい) berarti pendek. サラさん memiliki tinggi 155 cm, yaitu yang paling pendek.',
+    level: 'easy',
   },
   {
     visualTag: 'Lama Belajar (勉強の期間)',
@@ -261,6 +271,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: 'リンさんが一番長く日本語を勉強しています。',
     artiId: 'Lin yang paling lama belajar bahasa Jepang.',
     exp: 'リンさん telah belajar selama 3年 (さんねん = 3 tahun), paling lama dibandingkan yang lain.',
+    level: 'medium',
   },
   {
     visualTag: 'Jumlah Buku (読んだ本の数)',
@@ -283,6 +294,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '今月、本を七冊読んだ人はけんたさんです。',
     artiId: 'Orang yang membaca tujuh buku bulan ini adalah Kenta.',
     exp: '七冊 (ななさつ) berarti 7 jilid/buku. Pada grafik, orang yang membaca 7冊 adalah けんたさん (Kenta).',
+    level: 'medium',
   },
   {
     visualTag: 'Panduan Lantai (病院の案内)',
@@ -304,6 +316,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '歯医者は三階にいます。',
     artiId: 'Dokter gigi ada di lantai tiga.',
     exp: 'Pada panduan lantai Rumah Sakit Midori, 歯医者 (はいしゃ = dokter gigi) berada di 3F = 三階 (さんがい).',
+    level: 'medium',
   },
   {
     visualTag: 'Panduan Lantai (会社の案内)',
@@ -326,6 +339,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '社長は五階にいます。',
     artiId: 'Direktur perusahaan ada di lantai lima.',
     exp: '社長室 (ruang direktur / 社長) terletak di lantai 5F, dibaca 五階 (ごかい).',
+    level: 'medium',
   },
   {
     visualTag: 'Panduan Lantai (学校の案内)',
@@ -347,6 +361,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '先生の部屋は三階です。',
     artiId: 'Ruang guru ada di lantai tiga.',
     exp: '先生の部屋 (ruang guru) berada di lantai 3F = 三階 (さんがい).',
+    level: 'medium',
   },
   {
     visualTag: 'Harga Tiket (美術館の切符)',
@@ -369,6 +384,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '大学生二人の切符は千円です。',
     artiId: 'Tiket untuk dua orang mahasiswa adalah 1.000 yen.',
     exp: 'Harga tiket 大学生 (mahasiswa) adalah 500円 per orang. Untuk 2 orang (二人): 500 × 2 = 1.000円 = 千円 (せんえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Tarif Masuk (プールの料金)',
@@ -391,6 +407,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '大人一人と学生一人は千円です。',
     artiId: 'Satu orang dewasa dan satu pelajar adalah 1.000 yen.',
     exp: '大人 (dewasa) = 600円 dan 学生 (pelajar) = 400円. Totalnya 600 + 400 = 1.000円 = 千円 (せんえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Pengumuman Acara (パーティー)',
@@ -413,6 +430,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: 'パーティーに学生は十人来ます。',
     artiId: 'Sepuluh orang pelajar datang ke pesta.',
     exp: 'Pada papan pengumuman, baris 学生 (pelajar) tertulis 10人, dibaca 十人 (じゅうにん).',
+    level: 'medium',
   },
   {
     visualTag: 'Daftar Anggota (テニス部)',
@@ -435,6 +453,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: 'テニス部に女の人は七人います。',
     artiId: 'Di klub tenis ada tujuh orang perempuan.',
     exp: 'Baris 女の人 (perempuan) menunjukkan 7人, dibaca 七人 (しちにん / ななにん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Guru (先生の予定)',
@@ -455,6 +474,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '水曜日の午前に教える先生は鈴木先生です。',
     artiId: 'Guru yang mengajar pada Rabu pagi adalah Guru Suzuki.',
     exp: 'Pada kolom 水 (水曜日 = Rabu) dan baris 午前 (pagi), tertera 鈴木先生 (Guru Suzuki).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Kerja (アルバイト表)',
@@ -475,6 +495,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '金曜日のひるに働く人はユミさんです。',
     artiId: 'Orang yang bekerja pada Jumat siang adalah Yumi.',
     exp: 'Pada kolom 金 (金曜日 = Jumat) dan baris ひる (siang), tertera ユミ (Yumi).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Tugas Rumah (お手伝い表)',
@@ -495,6 +516,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '日曜日にりょうりをする人は父です。',
     artiId: 'Orang yang memasak pada hari Minggu adalah ayah.',
     exp: 'Pada baris 日曜日 (hari Minggu) dan kolom りょうり (memasak), tertulis 父 (ちち = ayah).',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Rumah (家族のいる場所)',
@@ -523,6 +545,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: 'お母さんは台所にいます。',
     artiId: 'Ibu ada di dapur.',
     exp: 'Pada denah rumah, ikon 母 (ibu) berada di dalam area 台所 (だいどころ = dapur).',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Kafe (喫茶店の人)',
@@ -560,6 +583,7 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: '店員はカウンターにいます。',
     artiId: 'Pelayan toko ada di konter.',
     exp: 'Pada denah kafe, 店員 (てんいん = pelayan/staf toko) berada di area カウンター (konter).',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Taman (公園の人)',
@@ -586,5 +610,6 @@ export const VISUALS_NOUN_PEOPLE_PART2: QuizVisualRaw[] = [
     fullJp: 'ベンチにおじいさんがいます。',
     artiId: 'Di bangku taman ada seorang kakek.',
     exp: 'Pada denah taman, di area ベンチ (bangku) terdapat おじいさん (kakek).',
+    level: 'hard',
   },
 ];

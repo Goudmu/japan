@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Di dalam tas', 'Di bawah koran', 'Di atas TV', 'Di samping tempat tidur'],
     answerIdx: 1,
     exp: 'Kacamata tersembunyi di bawah koran di atas meja (新聞の下に隠れています).',
+    level: 'easy',
   },
   {
     title: 'Membeli Jam Tangan Baru',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['3.000 yen', '4.000 yen', '5.000 yen', '6.000 yen'],
     answerIdx: 1,
     exp: 'Jam bulat harganya 4.000 yen (丸いのは四千円).',
+    level: 'hard',
   },
   {
     title: 'Meminjam Pengisi Daya Ponsel',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Keluar dari kafe', 'Pindah ke kursi dekat jendela', 'Beli baterai baru', 'Memanggil pelayan'],
     answerIdx: 1,
     exp: 'Mereka pindah ke kursi dekat jendela karena ada stopkontak (窓際の席…あちらへ移りましょう).',
+    level: 'medium',
   },
   {
     title: 'Membeli Buku Catatan dan Map',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['1 buku', '2 buku', '3 buku', '5 buku'],
     answerIdx: 2,
     exp: 'Pelanggan membeli 3 buku catatan (ノートを三冊).',
+    level: 'easy',
   },
   {
     title: 'Kamera Baru untuk Liburan',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Karena kamera lama rusak', 'Karena kamera lama berat', 'Karena kamera lama hilang', 'Karena murah'],
     answerIdx: 1,
     exp: 'Kamera sebelumnya terlalu berat untuk dibawa liburan (前のカメラは重くて).',
+    level: 'medium',
   },
   {
     title: 'Memilih Kursi untuk Kamar',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Kursi kayu yang keras', 'Kursi kecil dan ringan', 'Kursi empuk dan nyaman diduduki', 'Kursi paling murah'],
     answerIdx: 2,
     exp: 'Karena duduk lama untuk belajar, ia ingin kursi yang empuk dan nyaman (柔らかいほうがいいです).',
+    level: 'hard',
   },
   {
     title: 'Mengirim Paket ke Indonesia',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Sekitar 3 hari', 'Sekitar 1 minggu', 'Sekitar 1 bulan', 'Sekitar 2 bulan'],
     answerIdx: 1,
     exp: 'Pos laut 2 bulan, sedangkan pos udara sekitar 1 minggu (航空便は…一週間ぐらいです).',
+    level: 'medium',
   },
   {
     title: 'Membeli Handuk dan Sabun',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['1 lembar', '2 lembar', '3 lembar', 'Tidak bawa'],
     answerIdx: 1,
     exp: 'Ia membawa dua lembar saputangan kecil (小さいハンカチだけは二枚持って行きます).',
+    level: 'hard',
   },
   {
     title: 'Komputer yang Lambat',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['2 tahun', '4 tahun', '6 tahun', '10 tahun'],
     answerIdx: 2,
     exp: 'Komputer itu sudah dipakai selama 6 tahun (もう六年使っています).',
+    level: 'medium',
   },
   {
     title: 'Hadiah Buku untuk Adik',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Kereta', 'Hewan', 'Masakan', 'Bintang'],
     answerIdx: 1,
     exp: 'Adiknya berumur 10 tahun dan sangat suka hewan (動物が大好きです).',
+    level: 'easy',
   },
   {
     title: 'Membeli Mantel untuk Musim Dingin',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Hitam', 'Putih', 'Cokelat', 'Merah'],
     answerIdx: 2,
     exp: 'Pelanggan membeli mantel berwarna cokelat (この茶色いコート…これにします).',
+    level: 'medium',
   },
   {
     title: 'Kertas Printer Habis',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Di atas meja', 'Di rak bawah mesin fotokopi', 'Di dalam ruang rapat', 'Di dalam laci'],
     answerIdx: 1,
     exp: 'Kertas baru tersimpan di rak di bawah mesin fotokopi (コピー機の下の棚).',
+    level: 'medium',
   },
   {
     title: 'Sepeda Baru Berwarna Merah',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Membeli di toko', 'Meminjam dari teman', 'Diberi oleh kakak laki-laki', 'Menang undian sekolah'],
     answerIdx: 2,
     exp: 'Ia mendapatkannya dari kakak laki-lakinya yang tidak memakainya lagi (兄が使わなくなったのでもらいました).',
+    level: 'hard',
   },
   {
     title: 'Memperbaiki Jam Dinding',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Rak dapur', 'Laci bawah TV', 'Kotak pintu masuk', 'Atas meja'],
     answerIdx: 1,
     exp: 'Baterai baru ada di laci di bawah TV (テレビの下の引き出し).',
+    level: 'medium',
   },
   {
     title: 'Membawa Kado yang Dibungkus',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Pink', 'Biru', 'Kuning', 'Hijau'],
     answerIdx: 1,
     exp: 'Karena hadiah untuk teman laki-laki, ia memilih kertas kado biru (青をお願いします).',
+    level: 'easy',
   },
   {
     title: 'Kartu Pelajar Hilang',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['500 yen', '1.000 yen', '2.000 yen', 'Gratis'],
     answerIdx: 1,
     exp: 'Diperlukan 1 foto dan biaya 1.000 yen (写真が一枚と千円が必要です).',
+    level: 'medium',
   },
   {
     title: 'Botol Minum Tahan Panas',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Kopi', 'Teh panas', 'Jus', 'Susu'],
     answerIdx: 1,
     exp: 'Di dalam botolnya berisi teh panas yang diseduh di rumah (家で入れた熱いお茶).',
+    level: 'hard',
   },
   {
     title: 'Membeli Buku Teks Baru',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Jilid 1 saja', 'Jilid 2 saja', 'Jilid 1 dan 2', 'Jilid 3'],
     answerIdx: 1,
     exp: 'Ia membeli jilid 2 untuk kelas barunya minggu depan (二巻をお願いします).',
+    level: 'easy',
   },
   {
     title: 'Lampu Kamar Mati',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Minimarket', 'Supermarket depan stasiun', 'Department store', 'Kios sekolah'],
     answerIdx: 1,
     exp: 'Mereka pergi membeli bohlam ke supermarket depan stasiun (駅前のスーパーへ買いに行きましょう).',
+    level: 'hard',
   },
   {
     title: 'Membawa Payung Lipat',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Payung panjang', 'Payung lipat ringan', 'Jas hujan', 'Topi besar'],
     answerIdx: 1,
     exp: 'Ia selalu menyimpan payung lipat yang ringan di dalam tas (軽い折りたたみ傘をかばんに入れている).',
+    level: 'hard',
   },
 ];

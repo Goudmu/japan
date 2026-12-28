@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Sebelah kanan keluar RS', 'Sebelah toko roti', 'Di bawah gedung biru sebelah kiri', 'Di dalam stasiun'],
     answerIdx: 2,
     exp: 'Toko roti di kanan, sedangkan apotek ada di bawah gedung biru sebelah kiri (左側の青いビルの下).',
+    level: 'hard',
   },
   {
     title: 'Letak Toilet di Pusat Perbelanjaan',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Bagian dalam lantai 1', 'Di belakang eskalator lantai 2', 'Sebelah kanan lantai 3', 'Basement lantai 1'],
     answerIdx: 1,
     exp: 'Toilet lantai ini sedang dibersihkan, jadi ia diarahkan ke belakang eskalator lantai 2 (二階のエスカレーターの後ろ).',
+    level: 'medium',
   },
   {
     title: 'Kamar di Apartemen Baru',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Supermarket', 'Minimarket', 'Kantor pos', 'Bank'],
     answerIdx: 1,
     exp: 'Di bawah apartemennya ada minimarket sehingga praktis (下にコンビニもあります).',
+    level: 'easy',
   },
   {
     title: 'Membeli Prangko di Kantor Pos',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Sisi utara stasiun', 'Sisi selatan stasiun', 'Sebelah sekolah', 'Depan taman'],
     answerIdx: 0,
     exp: 'Kantor pos berada di sisi utara stasiun (駅の北側にあります).',
+    level: 'hard',
   },
   {
     title: 'Kolam Renang di Gedung Olahraga',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Gedung olahraga kota', 'Kolam renang sekolah', 'Pusat olahraga', 'Laut'],
     answerIdx: 2,
     exp: 'Gedung olahraga kota sedang renovasi, sehingga mereka pergi ke pusat olahraga di sebelah taman (スポーツセンター).',
+    level: 'easy',
   },
   {
     title: 'Mencari Toko Buku Bekas',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Depan universitas', 'Di dalam stasiun', 'Di antara toko bunga dan kafe', 'Di sebelah perpustakaan'],
     answerIdx: 2,
     exp: 'Toko buku bekas terletak di dalam pertokoan, di antara toko bunga dan kafe (花屋とカフェの間).',
+    level: 'medium',
   },
   {
     title: 'Ruang Kesehatan di Sekolah',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Sebelah ruang guru lantai 1', 'Depan perpustakaan lantai 2', 'Samping kelas lantai 3', 'Di dalam gedung olahraga'],
     answerIdx: 0,
     exp: 'Ruang kesehatan ada di lantai 1 tepat di sebelah ruang guru (一階…職員室のすぐ隣).',
+    level: 'easy',
   },
   {
     title: 'Kafe Favorit untuk Membaca',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Depan stasiun', 'Di dalam mal', 'Di pinggir sungai', 'Di atas gunung'],
     answerIdx: 2,
     exp: 'Kafe kecil itu terletak di pinggir sungai (川沿いにある小さいカフェ).',
+    level: 'easy',
   },
   {
     title: 'Tempat Membeli Oleh-oleh',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Depan kuil', 'Lantai 1 hotel', 'Pusat belanja bawah tanah Stasiun Kyoto', 'Di dalam bandara'],
     answerIdx: 2,
     exp: 'Pusat belanja bawah tanah Stasiun Kyoto luas dan pilihannya banyak (京都駅の地下街).',
+    level: 'medium',
   },
   {
     title: 'Mencari Ruang Kelas Bahasa Jepang',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Lantai 2 Gedung A', 'Lantai 3 Gedung A', 'Lantai 2 Gedung B', 'Lantai 3 Gedung B'],
     answerIdx: 3,
     exp: 'Ruang 302 ada di lantai 3 Gedung B di sebelah kanan (B館の三階です).',
+    level: 'easy',
   },
   {
     title: 'Taman Bermain vs Akuarium',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Taman hiburan', 'Akuarium', 'Kebun binatang', 'Bioskop'],
     answerIdx: 1,
     exp: 'Taman hiburan terlalu antre, jadi mereka sepakat pergi ke akuarium (水族館…そこに行きましょう).',
+    level: 'easy',
   },
   {
     title: 'Loker Koin di Stasiun',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Dekat gerbang tiket', 'Depan Pintu Utara', 'Di bawah tangga menuju Pintu Selatan', 'Di atas peron'],
     answerIdx: 2,
     exp: 'Loker besar berada di bawah tangga di perjalanan menuju Pintu Selatan (南口へ行く途中の階段の下).',
+    level: 'medium',
   },
   {
     title: 'Restoran Jepang di Lantai Atas',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Lantai 1', 'Lantai 3', 'Lantai 6', 'Lantai 8'],
     answerIdx: 3,
     exp: 'Mereka naik lift ke restoran tempura di lantai 8 (八階へ行きましょう).',
+    level: 'medium',
   },
   {
     title: 'Kantor Kelurahan untuk Lapor Alamat',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Gedung putih kecil', 'Gedung cokelat tinggi', 'Gedung biru baru', 'Gedung merah tua'],
     answerIdx: 1,
     exp: 'Kantor kelurahan adalah gedung tinggi berwarna cokelat di seberang taman besar (茶色い高い建物).',
+    level: 'easy',
   },
   {
     title: 'Klinik Mata di Dekat Stasiun',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Lantai 1', 'Lantai 2', 'Lantai 3', 'Lantai 4'],
     answerIdx: 2,
     exp: 'Lantai 1 toko buku, sedangkan klinik mata berada di lantai 3 (眼科は三階です).',
+    level: 'hard',
   },
   {
     title: 'Lapangan Tenis di Taman',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Nomor 1', 'Nomor 2', 'Nomor 3', 'Nomor 5'],
     answerIdx: 2,
     exp: 'Mereka memesan lapangan nomor 3 di Taman Pusat (三番コートです).',
+    level: 'easy',
   },
   {
     title: 'Membeli Sayuran di Pasar Pagi',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Depan supermarket', 'Lapangan depan kuil Shinto', 'Di dalam stasiun', 'Lapangan sekolah'],
     answerIdx: 1,
     exp: 'Pasar pagi diadakan di lapangan depan kuil Shinto (神社の前の広場).',
+    level: 'hard',
   },
   {
     title: 'Kamar Mandi Bersama di Ryokan',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Basement lantai 1', 'Lantai 1', 'Lantai 2', 'Atap gedung'],
     answerIdx: 0,
     exp: 'Pemandian besar berada di lantai basement 1 (地下一階にございます).',
+    level: 'hard',
   },
   {
     title: 'Mencari Mesin Fotokopi',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Samping kios lantai 1', 'Lantai 2 perpustakaan', 'Di dalam kelas', 'Minimarket'],
     answerIdx: 1,
     exp: 'Mesin di lantai 1 rusak, jadi ia bisa memakai mesin di lantai 2 perpustakaan (図書館の二階).',
+    level: 'medium',
   },
   {
     title: 'Rumah Teman di Dekat Sungai',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Rumah dekat Pintu Utara', 'Rumah merah sebelum jembatan', 'Rumah pintu putih di kanan setelah jembatan', 'Rumah hitam sebelah taman'],
     answerIdx: 2,
     exp: 'Rumahnya berpintu putih tepat di sebelah kanan setelah jembatan kecil (橋を渡ってすぐ右にある、白いドアの家).',
+    level: 'medium',
   },
 ];

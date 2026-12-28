@@ -54,6 +54,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「毎晩八時から九時半まで部屋のつくえでしゅくだいをします。」 (Setiap malam dari pukul 08.00 sampai 09.30 mengerjakan PR), yang berarti durasinya 1 jam 30 menit (一時間半).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Jadwal Kegiatan dalam Satu Minggu',
@@ -128,6 +129,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Paragraf 3 menjelaskan bahwa hari Sabtu digunakan untuk bersih-bersih, mencuci, dan belanja ke supermarket, sedangkan hari Minggu biasanya di rumah menonton film, memasak, dan kadang menelepon keluarga.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Minggu Lalu, Minggu Ini, dan Minggu Depan',
@@ -202,6 +204,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis jelas 「来週の火曜日に、クラスの友達と京都へ旅行に行きます。」 (Pada hari Selasa minggu depan, pergi berwisata ke Kyoto bersama teman sekelas).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Empat Musim di Jepang',
@@ -276,6 +279,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「私は四つの季節の中で秋がいちばん好きです。暑くも寒くもありませんし、おいしい食べ物がたくさんあるからです。」 (Di antara empat musim saya paling suka musim gugur, karena tidak panas tidak dingin dan banyak makanan enak).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pesta Ulang Tahun di Bulan Mei',
@@ -340,6 +344,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「午後四時にパーティーが始まりました。」 dan 「夜七時に終わるまで」 (Dimulai pukul 04.00 sore sampai berakhir pukul 07.00 malam).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Rencana Liburan Musim Panas di Kampung Halaman',
@@ -414,6 +419,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di akhir paragraf 3 tertulis 「来年の夏休みは、家族を日本へよびたいと思っています。」 (Liburan musim panas tahun depan, saya ingin mengundang keluarga ke Jepang).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Akhir Pekan yang Padat namun Menyenangkan',
@@ -488,6 +494,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「日曜日は朝から雨がたくさんふりました。外へ出かけないで、一日中家でのんびりすごしました。」 (Hari Minggu hujan deras sejak pagi, sehingga tidak keluar rumah dan bersantai seharian).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Musim Semi dan Tahun Ajaran Baru',
@@ -562,6 +569,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Paragraf 3 menyatakan 「今年の目標は、十二月の日本語のテストにごうかくすることです。」 dan 「来年の春には日本の大学に入りたいと思っています。」.',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Musim Gugur yang Sejuk dan Hobi Membaca',
@@ -636,6 +644,7 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di akhir paragraf 2 tertulis 「先月は日本のれきしの本を読んで、今月はやさしいしょうせつを読んでいます。」 (Bulan lalu membaca buku sejarah Jepang, dan bulan ini sedang membaca novel yang mudah).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Musim Dingin dan Tradisi Tahun Baru',
@@ -710,5 +719,6 @@ export const READINGS_NOUN_TIME: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「おせち料理とおもちを食べてから、午前十時ごろ家族で近くのじんじゃへ行きます。」 (Setelah makan osechi dan mochi, sekitar pukul 10.00 AM pergi ke kuil Shinto dekat rumah bersama keluarga).',
       },
     ],
+    level: 'medium',
   },
 ];

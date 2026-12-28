@@ -74,6 +74,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan bahwa dompet, tiket langganan, saputangan, dan smartphone ada di saku depan, sedangkan payung lipat dimasukkan di samping tas ("かばんのよこに入れます").',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Tata Letak Kamar Tidur Baru',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf pertama disebutkan kamar ada di lantai dua ("二かいに") dan terpasang tirai biru ("青いカーテンがかかっています").',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Mencari Dompet yang Terselip',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan "昼ごろソファで少し休んだとき、ズボンのポケットから落ちたようです" (Sepertinya saat beristirahat sebentar di sofa sekitar siang hari, dompet itu jatuh dari saku celana).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Membersihkan Kamar di Akhir Pekan',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf pertama bersih-bersih dimulai pukul 9 pagi ("朝九時から") dan di paragraf ketiga butuh waktu sekitar 2 jam ("二時間ぐらいかかりました"), jadi selesai sekitar pukul 11 pagi.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Pemandangan Pagi dari Jendela Kamar',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "晴れた日には、ビルのうしろに白くてきれいな山も見ることができます" (Pada hari yang cerah, di belakang gedung-gedung saya juga bisa melihat gunung putih yang indah).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Membeli Sepatu dan Baju di Mal',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Sepatu kets putih harganya 6.500 yen (paragraf 2) dan kemeja lengan panjang cokelat muda harganya 3.200 yen (paragraf 3). Totalnya 6.500 + 3.200 = 9.700 yen (九千七百円).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Memilih Hadiah Ulang Tahun Ibu',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "スカーフのねだんは四千円で、二人で二千円ずつはらいました" (Harga syal itu 4.000 yen, dan kami berdua membayar masing-masing 2.000 yen).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Membandingkan Tas di Dua Toko',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Tas di "Midori-ya" lebih murah 1.300 yen (3.500 vs 4.800 yen) dan sangat ringan ("とても軽くて"), meskipun sakunya lebih sedikit (2 vs 4).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pengumuman Diskon Akhir Pekan Toko Pakaian',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "セールで買った品物のこうかんはできますが、へんぴんはできません" (Barang yang dibeli saat obral bisa ditukar, tetapi tidak bisa dikembalikan).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Belanja Alat Tulis di Toko 100 Yen',
@@ -740,6 +749,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "全部で八点買って、税金を入れて八百八十円でした" (Totalnya saya membeli delapan barang, dan termasuk pajak harganya 880 yen).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Membeli Payung Baru Saat Hujan Mendadak',
@@ -814,6 +824,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan payung itu saat dibuka sangat besar dan kuat menahan angin, serta saat naik kereta bisa dilipat kecil dan dimasukkan ke tas ("開くととても大きかったです...小さくたたんでかばんにしまえる").',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Oleh-Oleh Khas dari Perjalanan ke Kyoto',
@@ -888,6 +899,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf kedua disebutkan "仲のいい友だちのミナさんには、きれいな花のもようの手ぬぐいを選びました" (Untuk teman dekat saya Mina, saya memilih handuk tenugui bermotif bunga cantik).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Menukar Ukuran Baju di Toko',
@@ -962,6 +974,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "これからは、どんなに急いでいても、かならずお店で試着してから買おうと思います" (Mulai sekarang, seberapa pun terburu-burunya, saya berniat selalu mencobanya di toko sebelum membeli).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Menghitung Struk Belanja di Minimarket',
@@ -1036,6 +1049,7 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Total belanjaan 420 + 230 = 650 yen, dibayar dengan 1.000 yen, sehingga kembaliannya 350 yen ("店員さんから三百五十円のおつりをもらいました").',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Menabung Uang Saku untuk Membeli Sepeda',
@@ -1110,5 +1124,6 @@ export const READINGS_NOUN_THINGS_PART2: QuizReadingRaw[] = [
         exp: 'Di dalam celengan ada 24.500 yen (paragraf 3) dan harga sepeda merah adalah 24.000 yen (paragraf 1). Jadi sisanya 24.500 - 24.000 = 500 yen (五百円).',
       },
     ],
+    level: 'hard',
   },
 ];

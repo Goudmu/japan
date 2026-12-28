@@ -36,6 +36,7 @@ export const VISUALS_NOUN_THINGS: QuizVisualRaw[] = [
     fullJp: 'ねこはいすの上にいます。',
     artiId: 'Kucing ada di atas kursi.',
     exp: 'Pada denah kamar, ikon 🐱 ねこ berada tepat di atas いす (kursi) di depan meja (つくえ).',
+    level: 'medium',
   },
   {
     visualTag: 'Denah Rumah 2 Lantai (家の図)',
@@ -55,6 +56,7 @@ export const VISUALS_NOUN_THINGS: QuizVisualRaw[] = [
     fullJp: '台所は一階にあります。',
     artiId: 'Dapur ada di lantai satu.',
     exp: 'Pada denah rumah 2 lantai, 台所 (だいどころ = dapur) berada di 1F = 一階 (いっかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Harga Toko Pakaian (服の店)',
@@ -76,6 +78,7 @@ export const VISUALS_NOUN_THINGS: QuizVisualRaw[] = [
     fullJp: '青いコートは八千五百円です。',
     artiId: 'Mantel biru harganya 8.500 yen.',
     exp: 'Pada daftar harga, 青いコート (mantel biru) harganya 8,500円 = 八千五百円 (はっせんごひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Meja Belajar (机の上)',
@@ -108,6 +111,7 @@ export const VISUALS_NOUN_THINGS: QuizVisualRaw[] = [
     fullJp: 'めがねはノートの右にあります。',
     artiId: 'Kacamata ada di sebelah kanan buku catatan.',
     exp: 'Pada denah meja belajar, めがね (kacamata) berada di sebelah kanan ノート (buku catatan) → ノートの右.',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Ruang Tamu (居間の図)',
@@ -130,5 +134,6 @@ export const VISUALS_NOUN_THINGS: QuizVisualRaw[] = [
     fullJp: 'テレビの左に時計があります。',
     artiId: 'Di sebelah kiri TV ada jam.',
     exp: 'Pada denah ruang keluarga, benda yang berada di sebelah kiri テレビ (TV) adalah 時計 (とけい = jam).',
+    level: 'hard',
   },
 ];

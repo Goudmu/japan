@@ -65,6 +65,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「来月の休みに、家族五人で京都へ旅行に行くよていです」 (Pada hari libur bulan depan, kami berlima berencana pergi berwisata ke Kyoto).',
       },
     ],
+    level: 'easy',
   },
 
   // 2. Teman Mahasiswa Asing dari Indonesia
@@ -141,6 +142,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 Ali berkata 「将来、日本の会社で働きたいです」 (Di masa depan, saya ingin bekerja di perusahaan Jepang).',
       },
     ],
+    level: 'easy',
   },
 
   // 3. Ayah Saya yang Seorang Dokter
@@ -217,6 +219,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「午後は弟とキャッチボールをしたり、庭の花に水をやったりします」 (Pada siang hari ayah bermain lempar tangkap bola dengan adik laki-laki, atau menyiram bunga di halaman).',
       },
     ],
+    level: 'medium',
   },
 
   // 4. Polisi yang Ramah di Dekat Stasiun
@@ -293,6 +296,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「二十分ぐらいして、お母さんが走って交番へ来ました」 (Sekitar dua puluh menit kemudian, ibu anak itu datang berlari ke pos polisi).',
       },
     ],
+    level: 'medium',
   },
 
   // 5. Pegawai Toko Roti Favorit
@@ -369,6 +373,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「わたしは家族のためにメロンパンを四つとサンドイッチを二つ買いました」 (Saya membeli empat roti melon dan dua roti lapis untuk keluarga saya).',
       },
     ],
+    level: 'medium',
   },
 
   // 6. Bayi Baru di Rumah Kakak Perempuan
@@ -445,6 +450,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「姉の夫も会社から早く帰って、おふろや洗濯を手伝っています」 (Suami kakak juga pulang cepat dari kantor dan membantu memandikan bayi serta mencuci pakaian).',
       },
     ],
+    level: 'hard',
   },
 
   // 7. Guru Bahasa Jepang yang Baik Hati
@@ -511,6 +517,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「先週、わたしは少し元気がないとき、先生に相談しました」 (Minggu lalu, ketika saya sedang kurang bersemangat, saya berkonsultasi dengan guru).',
       },
     ],
+    level: 'hard',
   },
 
   // 8. Keseharian Adik Laki-laki dan Adik Perempuan
@@ -587,6 +594,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 1 disebutkan kesukaan mereka sama sekali berbeda, dan di paragraf 3 dijelaskan meski kadang bertengkar, mereka segera berbaikan dan menonton TV bersama.',
       },
     ],
+    level: 'medium',
   },
 
   // 9. Teman Sekantor Kakak Laki-laki
@@ -663,6 +671,7 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「夜九時ごろ、ケンさんは『今日は本当に楽しかったです』と言って帰りました」 (Sekitar pukul sembilan malam, Ken berkata "Hari ini benar-benar menyenangkan" lalu pulang).',
       },
     ],
+    level: 'hard',
   },
 
   // 10. Pesta Ulang Tahun Kedua Orang Tua
@@ -739,5 +748,6 @@ export const READINGS_NOUN_PEOPLE: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「兄が父に青いネクタイを、母に赤いスカーフをわたしました」 (Kakak laki-laki menyerahkan dasi biru kepada ayah dan syal merah kepada ibu).',
       },
     ],
+    level: 'medium',
   },
 ];

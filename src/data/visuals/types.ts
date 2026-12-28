@@ -1,3 +1,5 @@
+import type { QuizDifficultyLevel } from '../quiz-types';
+
 export interface ClockSpec {
   kind: 'clock';
   title?: string;
@@ -256,4 +258,6 @@ export interface QuizVisualRaw {
   artiId: string;
   /** Pembahasan dalam bahasa Indonesia */
   exp: string;
+  /** Tingkat kesulitan soal */
+  level: QuizDifficultyLevel;
 }

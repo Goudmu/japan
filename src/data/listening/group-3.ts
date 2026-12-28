@@ -16,6 +16,7 @@ export const LISTENING_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Cerah', 'Berawan', 'Hujan', 'Salju'],
     answerIdx: 2,
     exp: 'Pagi hari cerah, tetapi mulai sore diperkirakan turun hujan (夕方から雨が降るそうです).',
+    level: 'medium',
   },
   {
     title: 'Liburan ke Gunung atau Laut',
@@ -32,6 +33,7 @@ export const LISTENING_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Laut', 'Gunung', 'Kolam renang', 'Tokyo'],
     answerIdx: 1,
     exp: 'Awalnya mengusulkan laut, tetapi akhirnya sepakat pergi ke gunung yang sejuk dan ada sungai (山へ行きましょう).',
+    level: 'hard',
   },
   {
     title: 'Musim Favorit di Jepang',
@@ -48,6 +50,7 @@ export const LISTENING_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Musim semi', 'Musim panas', 'Musim gugur', 'Musim dingin'],
     answerIdx: 2,
     exp: 'Ia juga menyukai musim semi, namun yang paling disukai adalah musim gugur (一番好きなのは秋です).',
+    level: 'easy',
   },
   {
     title: 'Salju Pertama di Musim Dingin',
@@ -64,6 +67,7 @@ export const LISTENING_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Sedang hujan', 'Angin kencang', 'Turun salju', 'Sangat panas'],
     answerIdx: 2,
     exp: 'Di luar serba putih karena salju turun (雪が降ったんですね).',
+    level: 'hard',
   },
   {
     title: 'Bunga di Taman',
@@ -80,6 +84,7 @@ export const LISTENING_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Di dekat stasiun', 'Di dekat kolam', 'Di atas gunung', 'Di belakang sekolah'],
     answerIdx: 1,
     exp: 'Bunga merah bermekaran banyak di dekat kolam (池の近くに赤い花がたくさん咲いています).',
+    level: 'easy',
   },
 ];
 
@@ -99,6 +104,7 @@ export const LISTENING_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Kereta', 'Sepeda', 'Bus', 'Taksi'],
     answerIdx: 2,
     exp: 'Biasanya naik sepeda, tetapi khusus saat hujan ia naik bus (雨の日はバスで来ます).',
+    level: 'medium',
   },
   {
     title: 'Waktu Tempuh ke Bandara',
@@ -115,6 +121,7 @@ export const LISTENING_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['20 menit', '30 menit', '40 menit', '1 jam'],
     answerIdx: 2,
     exp: 'Bus memakan waktu 1 jam, sedangkan kereta 40 menit (電車なら四十分です).',
+    level: 'hard',
   },
   {
     title: 'Kereta ke Kyoto',
@@ -131,6 +138,7 @@ export const LISTENING_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Peron 1', 'Peron 3', 'Peron 5', 'Peron 7'],
     answerIdx: 2,
     exp: 'Kereta biasa ke Kyoto di peron 3, tetapi penumpang ingin naik ekspres yang berangkat dari peron 5 (急行は五番線から出ます).',
+    level: 'easy',
   },
   {
     title: 'Membeli Tiket Kereta',
@@ -147,6 +155,7 @@ export const LISTENING_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['1 lembar', '2 lembar', '3 lembar', '4 lembar'],
     answerIdx: 0,
     exp: 'Awalnya mau beli 2 lembar, tetapi pembicara B sudah punya kartu IC sehingga cukup beli 1 lembar (一枚だけでいいです).',
+    level: 'hard',
   },
   {
     title: 'Turun di Halte Mana?',
@@ -163,6 +172,7 @@ export const LISTENING_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Depan perpustakaan', 'Depan kebun binatang', 'Depan stasiun', 'Depan rumah sakit'],
     answerIdx: 1,
     exp: 'Halte berikutnya adalah depan perpustakaan; penumpang turun satu halte setelahnya yaitu depan kebun binatang (動物園前).',
+    level: 'easy',
   },
 ];
 
@@ -182,6 +192,7 @@ export const LISTENING_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Mendengarkan musik', 'Mengambil foto', 'Menggambar', 'Memasak'],
     answerIdx: 1,
     exp: 'Ia juga suka musik, tetapi hobi utamanya adalah mengambil foto (一番好きなのは写真を撮ることです).',
+    level: 'hard',
   },
   {
     title: 'Cara Belajar Bahasa Jepang',
@@ -198,6 +209,7 @@ export const LISTENING_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Menulis Kanji', 'Mendengarkan berita', 'Menonton TV', 'Menelepon teman'],
     answerIdx: 1,
     exp: 'Ia mendengarkan berita sebelum tidur setiap hari (寝る前にニュースを聞きます).',
+    level: 'easy',
   },
   {
     title: 'Tugas Pekerjaan Rumah',
@@ -214,6 +226,7 @@ export const LISTENING_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Halaman 10', 'Halaman 20', 'Halaman 21', 'Halaman 22'],
     answerIdx: 1,
     exp: 'Halaman 21 dikerjakan minggu depan di kelas; PR hari ini hanya halaman 20 (二十ページ).',
+    level: 'easy',
   },
   {
     title: 'Aturan di Museum',
@@ -230,6 +243,7 @@ export const LISTENING_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Mengambil foto', 'Minum minuman', 'Menulis catatan dengan pensil', 'Berbicara keras'],
     answerIdx: 2,
     exp: 'Foto dilarang dan minum harus di luar; yang diperbolehkan di dalam adalah menulis catatan dengan pensil (鉛筆でメモを書くのは大丈夫).',
+    level: 'hard',
   },
   {
     title: 'Rencana Malam Ini',
@@ -246,5 +260,6 @@ export const LISTENING_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Malam ini', 'Besok pagi', 'Besok malam', 'Minggu malam'],
     answerIdx: 2,
     exp: 'Malam ini sibuk mencuci dan bersih-bersih, jadi mereka sepakat menonton film besok malam (明日の夜).',
+    level: 'medium',
   },
 ];

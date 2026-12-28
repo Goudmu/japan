@@ -22,6 +22,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '目が大きいです。',
     artiId: 'Matanya besar.',
     exp: 'Panah ① menunjuk tepat ke mata = 目 (め). ② menunjuk 髪 (rambut), ③ menunjuk 鼻 (hidung), ④ menunjuk 口 (mulut).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Wajah (顔の図)',
@@ -44,6 +45,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '④は口です。',
     artiId: 'Nomor ④ adalah mulut.',
     exp: 'Panah ④ menunjuk ke mulut = 口 (くち). ① = 目 (mata), ② = 耳 (telinga), ③ = 鼻 (hidung).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Wajah (顔の図)',
@@ -65,6 +67,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '姉は髪が長いです。',
     artiId: 'Kakak perempuan rambutnya panjang.',
     exp: 'Panah ① menunjuk bagian rambut = 髪 (かみ). ② menunjuk 目 (mata), ③ menunjuk 耳 (telinga).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Wajah (顔の図)',
@@ -86,6 +89,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'Bはほおです。',
     artiId: 'B adalah pipi.',
     exp: 'Panah B menunjuk ke bagian pipi = ほお (atau ほっぺた). A menunjuk 目 (mata), C menunjuk 口 (mulut).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Wajah (顔の図)',
@@ -117,6 +121,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '耳で音楽を聞きます。',
     artiId: 'Mendengarkan musik dengan telinga.',
     exp: 'Panah C menunjuk ke telinga = 耳 (みみ). Telinga digunakan untuk mendengar musik (音楽を聞きます).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Wajah (顔の図)',
@@ -138,6 +143,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'Aは目です。目で本を読みます。',
     artiId: 'A adalah mata. Membaca buku dengan mata.',
     exp: 'Panah A menunjuk ke mata kanan = 目 (め), yang digunakan untuk membaca buku (本を読みます).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -160,6 +166,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '②は首です。',
     artiId: 'Nomor ② adalah leher.',
     exp: 'Panah ② menunjuk bagian leher = 首 (くび). ① = 頭 (kepala), ③ = 胸 (dada), ④ = お腹 (perut).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -182,6 +189,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '③は胸です。',
     artiId: 'Nomor ③ adalah dada.',
     exp: 'Panah ③ menunjuk bagian dada = 胸 (むね). ① = 頭 (kepala), ② = 首 (leher), ④ = お腹 (perut).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -204,6 +212,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'Bは腕です。',
     artiId: 'B adalah lengan.',
     exp: 'Panah B menunjuk bagian lengan = 腕 (うで). C menunjuk 手 (tangan), A = 頭 (kepala), D = 足 (kaki).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -225,6 +234,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'ご飯の前に手を洗います。',
     artiId: 'Sebelum makan saya mencuci tangan.',
     exp: 'Panah C menunjuk ke tangan = 手 (て). Sebelum makan kita mencuci tangan (手を洗います).',
+    level: 'easy',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -247,6 +257,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'たくさん歩いて、足が痛いです。',
     artiId: 'Karena banyak berjalan, kaki saya sakit.',
     exp: 'Panah ④ menunjuk ke kaki = 足 (あし). ① = 頭 (kepala), ② = 腕 (lengan), ③ = お腹 (perut).',
+    level: 'medium',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -268,6 +279,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'Bは手です。手で字を書きます。',
     artiId: 'B adalah tangan. Menulis huruf dengan tangan.',
     exp: 'Panah B menunjuk tangan kanan = 手 (て). A menunjuk 頭 (kepala), C menunjuk 足 (kaki).',
+    level: 'medium',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -290,6 +302,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'くつをはくところはDの足です。',
     artiId: 'Tempat memakai sepatu adalah kaki di huruf D.',
     exp: 'Panah D menunjuk ke telapak/bagian kaki = 足 (あし), tempat kita memakai sepatu (くつをはく).',
+    level: 'medium',
   },
   {
     visualTag: 'Panduan Lantai Rumah Sakit (病院案内)',
@@ -311,6 +324,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '目が痛いですから、三階へ行きます。',
     artiId: 'Karena mata sakit, saya pergi ke lantai tiga.',
     exp: 'Pada panduan lantai rumah sakit, poli mata 目 (がんか) berada di 3F = 三階 (さんがい).',
+    level: 'hard',
   },
   {
     visualTag: 'Panduan Rumah Sakit (中央病院)',
@@ -331,6 +345,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '足をけがしましたから、二階へ行きます。',
     artiId: 'Karena kaki terluka, saya pergi ke lantai dua.',
     exp: 'Pada panduan lantai, poli tangan, kaki, dan tulang (手・足・骨) berada di 2F = 二階 (にかい).',
+    level: 'hard',
   },
   {
     visualTag: 'Panduan Gedung Klinik (健康ビル)',
@@ -352,6 +367,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '薬を買うのは一階です。',
     artiId: 'Membeli obat ada di lantai satu.',
     exp: 'Pada panduan gedung klinik, 薬局 (やっきょく / くすり屋 = apotek) berada di 1F = 一階 (いっかい).',
+    level: 'hard',
   },
   {
     visualTag: 'Info Klinik Gigi (歯医者の案内)',
@@ -384,6 +400,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'いいえ、木曜日は休みです。',
     artiId: 'Tidak, hari Kamis tutup.',
     exp: 'Pada papan info klinik gigi, baris お休み (tutup/libur) tertulis 木曜日・日曜日 (Kamis & Minggu).',
+    level: 'hard',
   },
   {
     visualTag: 'Aturan Minum Obat (薬の飲み方)',
@@ -416,6 +433,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'この薬はご飯のあとで飲みます。',
     artiId: 'Obat ini diminum setelah makan.',
     exp: 'Pada aturan minum obat, baris いつ (kapan) tertulis 朝・昼・晩 ご飯の あと (pagi, siang, malam setelah makan).',
+    level: 'hard',
   },
   {
     visualTag: 'Info Cek Kesehatan (健康診断)',
@@ -448,6 +466,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '朝ご飯を食べないでください。',
     artiId: 'Jangan makan sarapan.',
     exp: 'Pada papan pengumuman, bagian 注意 (perhatian) tertulis 朝ご飯を 食べないで ください (jangan makan sarapan).',
+    level: 'hard',
   },
   {
     visualTag: 'Aturan Pencegahan Flu (かぜの予防)',
@@ -480,6 +499,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '外から帰ったら手を洗います。',
     artiId: 'Setelah pulang dari luar, mencuci tangan.',
     exp: 'Pada poin ① tertulis 外から 帰ったら 手を 洗う (jika pulang dari luar, cuci tangan).',
+    level: 'hard',
   },
   {
     visualTag: 'Perbandingan Tinggi Badan (背の高さ)',
@@ -502,6 +522,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '一番背が高い人はケンさんです。',
     artiId: 'Orang yang paling tinggi adalah Ken.',
     exp: 'Pada grafik perbandingan tinggi badan, ケン memiliki tinggi 180cm, paling tinggi di antara keempatnya.',
+    level: 'medium',
   },
   {
     visualTag: 'Perbandingan Tinggi Badan (背の高さ)',
@@ -524,6 +545,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '一番背が低い人はリナさんです。',
     artiId: 'Orang yang paling pendek adalah Rina.',
     exp: 'Pada grafik tinggi badan, リナ (145cm) adalah yang paling rendah/pendek (背が低い = せがひくい).',
+    level: 'medium',
   },
   {
     visualTag: 'Ciri Fisik Teman (人の特徴)',
@@ -546,6 +568,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '髪が長い人はさくらさんです。',
     artiId: 'Orang yang berambut panjang adalah Sakura.',
     exp: 'Pada kartu orang, label 髪が 長い (かみがながい = rambutnya panjang) tertera pada さくら.',
+    level: 'medium',
   },
   {
     visualTag: 'Jadwal Jam Klinik (診療時間)',
@@ -579,6 +602,7 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: 'いいえ、土曜日の午後は休みですから、行けません。',
     artiId: 'Tidak, karena Sabtu sore tutup, jadi tidak bisa pergi.',
     exp: 'Pada tabel jadwal klinik, baris 土曜日 (Sabtu) kolom 午後 (sore) bertanda × (やすみ = tutup). Jadi tidak bisa pergi.',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Kesehatan Harian (健康スケジュール)',
@@ -611,5 +635,6 @@ export const VISUALS_NOUN_BODY_PART2: QuizVisualRaw[] = [
     fullJp: '十二時半に歯をみがきます。',
     artiId: 'Pada pukul 12:30 menggosok gigi.',
     exp: 'Pada tabel kebiasaan sehat, jam 12:30 (十二時半) di baris 昼 menunjukkan 歯を みがく (はをみがく = menggosok gigi).',
+    level: 'hard',
   },
 ];

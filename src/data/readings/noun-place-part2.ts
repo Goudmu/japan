@@ -74,6 +74,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga dijelaskan 「休みの日の朝、わたしはよく公園をさんぽします。天気がいい日はベンチにすわってコーヒーを飲みます」(Pada pagi hari libur saya sering berjalan-jalan di taman, dan pada hari cerah duduk di bangku minum kopi).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Baru Pindah ke Apartemen Baru',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「まだカーテンを買っていませんから、今週の土曜日に買いに行きます」(Karena belum membeli tirai, Sabtu minggu ini saya akan pergi membelinya).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Perbedaan Rumah Tradisional Jepang dan Rumah di Negara Asal',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「やまもとさんのお母さんがたてたお茶をたたみの部屋で飲みました」(Saya minum teh yang dibuat ibu Yamamoto di ruang tatami).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Aturan Membuang Sampah dan Ketenangan di Apartemen',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「このアパートでは夜十時から朝七時までしずかにしなければなりません」(Di apartemen ini harus tenang dari jam sepuluh malam hingga jam tujuh pagi).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Fasilitas Umum di Sekitar Stasiun Kota',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「わたしは日本へ来たばかりのとき、市役所へ行ってじゅうしょをとうろくしました」(Saat baru datang ke Jepang, saya pergi ke balai kota untuk mendaftarkan alamat).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Mengundang Teman Makan Siang di Apartemen',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「昼ごはんのあとで、コーヒーを入れながらキムさんのケーキを食べました。それから、みんなで国のしゃしんを見たり、ゲームをしたりしました」(Setelah makan siang, makan kue Kim sambil minum kopi, lalu melihat foto dan bermain gim).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Denah Gedung Pertemuan Kota',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「市民会館は月曜日が休みで、午前九時から午後九時まであいています」(Balai warga libur hari Senin dan buka dari jam 9 pagi sampai jam 9 malam).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Rencana Wisata Tiga Hari ke Kyoto',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「三日目の日曜日は、朝ごはんのあとで京都の大きい市場へ行きます。そこで家族と学校の友達におかしを買います。そして、午後四時の新幹線で東京へ帰ります」(Pergi ke pasar membeli camilan lalu pulang naik Shinkansen jam empat sore).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Mengunjungi Kuil Tua dan Mengambil Foto',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga tertulis 「帰るまえに、お寺のまえでしんせつなおじいさんにわたしのしゃしんをとってもらいました」(Sebelum pulang, seorang kakek yang ramah memotret saya di depan kuil).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Hari Libur di Taman Bunga dan Museum Seni',
@@ -740,6 +749,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan museum berada di sebelah taman, tenang, memajang banyak lukisan bunga, dan 「帰りに美術館のおみせで絵はがきを三まい買いました」(saat pulang membeli 3 kartu pos bergambar).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pengalaman Menginap di Ryokan Tradisional',
@@ -814,6 +824,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Pada awal paragraf ketiga tertulis 「晩ごはんは部屋のテーブルで食べました」(Kami menyantap makan malam di meja kamar).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Rencana Akhir Pekan ke Bioskop dan Makan Malam',
@@ -888,6 +899,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「けんじさんはカレーがすきですが、わたしはパスタが食べたいです。ですから、どちらもあるファミリーレストランに入ることにしました」(Kenji suka kari, saya ingin pasta, jadi memilih restoran keluarga yang menyediakan keduanya).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Tempat Wisata yang Ramai dan Tempat yang Tenang',
@@ -962,6 +974,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「買い物をしたいときはにぎやかな町へ行き、ゆっくり休みたいときはしずかな町へ行きます」(Saat ingin belanja pergi ke kota ramai, saat ingin istirahat santai pergi ke kota yang tenang).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Aturan Penggunaan Ruang Belajar Bersama',
@@ -1036,6 +1049,7 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Kalimat terakhir paragraf ketiga menyebutkan 「さいごに出る人は、でんきとエアコンをけしてからドアをしめます」(Orang yang keluar terakhir mematikan lampu dan AC lalu menutup pintu).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Belajar Bersama di Perpustakaan Sekolah Setelah Pelajaran',
@@ -1110,5 +1124,6 @@ export const READINGS_NOUN_PLACE_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「ひとりで部屋でべんきょうすると、すぐねむくなってしまいます。でも、図書館でリオさんといっしょだと、二時間くらいすぐすぎてしまいます」(Jika sendiri di kamar langsung mengantuk, tetapi bersama Rio di perpustakaan dua jam berlalu begitu saja).',
       },
     ],
+    level: 'hard',
   },
 ];

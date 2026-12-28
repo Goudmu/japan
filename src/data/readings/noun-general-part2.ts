@@ -74,6 +74,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「月曜日は休みですが、家で漢字の練習をたくさんするつもりです。」 (Meskipun hari Senin libur, saya berencana banyak berlatih kanji di rumah).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Meminjam Kamus dan Buku Catatan Teman Sekelas',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「今朝、学校へ行ってすぐに辞書とノートを返しました。」 (Pagi ini, begitu pergi ke sekolah langsung mengembalikan kamus dan buku catatan).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pengalaman Pertama Menulis Karangan Pendek Bahasa Jepang',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga disebutkan 「間違いを直して、もう一回きれいに書き直しました。」 (Memperbaiki kesalahan lalu menulisnya ulang sekali lagi dengan rapi).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Pesan Singkat dari Guru tentang Perubahan Ruang Kelas',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「明日の朝の漢字の授業は、いつもの二〇三教室に戻ります。」 (Pelajaran kanji besok pagi kembali ke ruang 203 seperti biasa).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Membersihkan Ruang Kelas Bersama Setelah Pelajaran',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「そのあとみんなで駅の近くの喫茶店へ寄りました。」 (Setelah itu, semuanya mampir ke kafe dekat stasiun).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Rencana Pesta Perpisahan Kecil di Akhir Semester',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「プレゼントは全員のメッセージを書いたアルバムにしました。」 (Hadiahnya adalah album yang ditulisi pesan oleh semua orang).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Hobi Membaca Buku, Mendengarkan Musik, dan Menonton Anime',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「特に料理や日常の生活が出てくる静かなアニメが好きです。」 (Terutama menyukai anime tenang yang menampilkan masakan atau kehidupan sehari-hari).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Belajar Bermain Gitar di Akhir Pekan',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Di kalimat terakhir paragraf ketiga tertulis 「今年の冬に、友達の前でギターを弾いてみたいです。」 (Pada musim dingin tahun ini, saya ingin mencoba bermain gitar di depan teman-teman).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Email Singkat Mengajak Teman Menonton Pertandingan Sepak Bola',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「行けるかどうか、木曜日の夜までに返事をください。」 (Tolong beri balasan sebelum Kamis malam apakah bisa pergi atau tidak).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Bergabung dengan Klub Fotografi di Kampus',
@@ -740,6 +749,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「一人三枚ずつ自分の好きな写真を選んで、大きい紙に印刷して飾ります。」 (Setiap orang memilih tiga foto favoritnya, mencetaknya di kertas besar, dan memajangnya).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Berlatih Percakapan di Acara Pertukaran Bahasa',
@@ -814,6 +824,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「最後に、佐藤さんと連絡先を交換して、また会う約束をしました。」 (Terakhir, bertukar kontak dengan Sato dan berjanji bertemu lagi).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Menghafal Kosakata N5 dengan Kartu Kata dan Buku Catatan',
@@ -888,6 +899,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「カードで覚えた言葉を使って、自分で短い例文をノートに書きます。」 (Memakai kata yang dihafal dari kartu untuk menulis sendiri contoh kalimat pendek di buku catatan).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Presentasi Singkat tentang Negara Asal di Kelas',
@@ -962,6 +974,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「雨が少なくて晴れる日が多い五月ごろがいいですよ」 (Sekitar bulan Mei bagus karena sedikit hujan dan banyak hari cerah).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Menonton Film Jepang dengan Teks Bahasa Jepang untuk Melatih Pendengaran',
@@ -1036,6 +1049,7 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「二回目を見たときは、字幕をあまり見なくても意味が分かる場面が増えました。」 (Saat menonton kedua kali, adegan yang dipahami tanpa banyak melihat teks bertambah).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Mengikuti Lomba Pidato Singkat Bahasa Jepang di Sekolah',
@@ -1110,5 +1124,6 @@ export const READINGS_NOUN_GENERAL_PART2: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「結果は三位でしたが、賞状をもらえて本当にうれしかったです。」 (Hasilnya juara tiga, dan sangat senang mendapat sertifikat penghargaan).',
       },
     ],
+    level: 'hard',
   },
 ];

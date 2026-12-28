@@ -16,6 +16,7 @@ export const LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Hujan seharian', 'Hangat dan cerah', 'Dingin dan bersalju', 'Angin kencang'],
     answerIdx: 1,
     exp: 'Hujan berhenti di pagi hari, dan besok siang menjadi hangat serta cerah (午後は暖かくていい天気).',
+    level: 'hard',
   },
   {
     title: 'Melihat Bunga Sakura',
@@ -32,6 +33,7 @@ export const LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Awal Maret', 'Akhir Maret', 'Awal April', 'Akhir April'],
     answerIdx: 1,
     exp: 'Biasanya awal April, tetapi tahun ini lebih hangat sehingga mekar sekitar akhir Maret (三月の終わりごろ).',
+    level: 'hard',
   },
   {
     title: 'Angin Kencang dan Jemuran',
@@ -48,6 +50,7 @@ export const LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Pergi berbelanja', 'Mengangkat jemuran', 'Membuka jendela', 'Jalan-jalan di taman'],
     answerIdx: 1,
     exp: 'Karena mendung dan angin kencang akan hujan, mereka segera mengangkat jemuran di balkon (洗濯物を取り込みましょう).',
+    level: 'medium',
   },
   {
     title: 'Memotret Gunung Fuji',
@@ -64,6 +67,7 @@ export const LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Musim semi', 'Musim panas', 'Musim gugur', 'Musim dingin'],
     answerIdx: 3,
     exp: 'Pemandu mengatakan Gunung Fuji sering terlihat jelas di musim dingin (冬はよく見えますよ).',
+    level: 'medium',
   },
   {
     title: 'Suara Serangga di Malam Musim Gugur',
@@ -80,6 +84,7 @@ export const LISTENING_V4_NOUN_NATURE: QuizListeningRaw[] = [
     optionsId: ['Banyak bintang', 'Awan tebal', 'Pesawat', 'Salju'],
     answerIdx: 0,
     exp: 'Pembicara A mengatakan banyak bintang terlihat indah malam ini (今夜は星がたくさん見えて).',
+    level: 'hard',
   },
 ];
 
@@ -99,6 +104,7 @@ export const LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Tetap naik kereta ini', 'Pindah ke kereta hijau di stasiun berikutnya', 'Naik bus', 'Pergi naik taksi'],
     answerIdx: 1,
     exp: 'Petugas menyuruhnya turun di stasiun berikutnya dan pindah ke kereta hijau (次の駅で降りて、緑の電車に乗り換えてください).',
+    level: 'easy',
   },
   {
     title: 'Naik Taksi Karena Bawaan Berat',
@@ -115,6 +121,7 @@ export const LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Jalan kaki', 'Naik bus', 'Naik taksi', 'Naik kereta bawah tanah'],
     answerIdx: 2,
     exp: 'Barang terlalu berat untuk jalan kaki dan bus masih 20 menit lagi, jadi mereka naik taksi (タクシーに乗りましょう).',
+    level: 'medium',
   },
   {
     title: 'Jalan Kaki ke Kantor Pos',
@@ -131,6 +138,7 @@ export const LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Jalan lurus', 'Belok kanan', 'Belok kiri', 'Kembali'],
     answerIdx: 2,
     exp: 'Ia diminta belok kiri di lampu lalu lintas pertama (一つ目の信号を左に曲がってください).',
+    level: 'medium',
   },
   {
     title: 'Keterlambatan Kereta',
@@ -147,6 +155,7 @@ export const LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['5 menit', '10 menit', '15 menit', '25 menit'],
     answerIdx: 1,
     exp: 'Pengumuman menyebutkan kereta terlambat 10 menit (十分遅れているそうです).',
+    level: 'medium',
   },
   {
     title: 'Menuju Pintu Keluar Barat',
@@ -163,6 +172,7 @@ export const LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Depan Pintu Timur', 'Depan toko buku Pintu Barat', 'Kafe Pintu Selatan', 'Gerbang tiket Pintu Utara'],
     answerIdx: 1,
     exp: 'Pembicara A salah pintu di Timur; tempat janjian sebenarnya adalah depan toko buku Pintu Barat (西口の本屋の前).',
+    level: 'medium',
   },
 ];
 
@@ -182,6 +192,7 @@ export const LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['3 hari', '1 minggu', '2 minggu', '1 bulan'],
     answerIdx: 2,
     exp: 'Majalah 1 minggu, sedangkan buku biasa bisa dipinjam selama 2 minggu (期間は二週間です).',
+    level: 'hard',
   },
   {
     title: 'Menonton Pertandingan Sepak Bola',
@@ -198,6 +209,7 @@ export const LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Jam 12', 'Jam 1', 'Jam 2', 'Jam 3'],
     answerIdx: 2,
     exp: 'Mereka bertemu di stasiun jam 1, sedangkan pertandingannya dimulai jam 2 (二時から始まります).',
+    level: 'medium',
   },
   {
     title: 'Kursus Memasak Hari Minggu',
@@ -214,6 +226,7 @@ export const LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['1 kali', '2 kali', '3 kali', 'Setiap hari'],
     answerIdx: 0,
     exp: 'Ia hanya pergi setiap Minggu pagi, yaitu seminggu sekali (週に一回です).',
+    level: 'medium',
   },
   {
     title: 'Aturan Membuang Sampah',
@@ -230,6 +243,7 @@ export const LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Senin', 'Selasa', 'Rabu', 'Jumat'],
     answerIdx: 2,
     exp: 'Selasa & Jumat untuk sampah bisa dibakar; botol plastik dan kaca dibuang setiap Rabu (毎週水曜日です).',
+    level: 'easy',
   },
   {
     title: 'Rencana Liburan Akhir Tahun',
@@ -246,5 +260,6 @@ export const LISTENING_V4_NOUN_GENERAL: QuizListeningRaw[] = [
     optionsId: ['Pulang ke negara asal', 'Tidur terus di rumah', 'Bermain ski di Hokkaido', 'Bekerja di kantor'],
     answerIdx: 2,
     exp: 'Karena tiket pulang mahal, ia berencana pergi ke Hokkaido bermain ski bersama teman (北海道へ行って、スキーをするつもりです).',
+    level: 'medium',
   },
 ];

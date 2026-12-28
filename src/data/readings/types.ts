@@ -1,3 +1,5 @@
+import type { QuizDifficultyLevel } from '../quiz-types';
+
 export interface QuizReadingParagraph {
   /** Minimal 5 kalimat bahasa Jepang level JLPT N5 */
   jp: string;
@@ -33,4 +35,6 @@ export interface QuizReadingRaw {
     QuizReadingSubQuestion,
     QuizReadingSubQuestion,
   ];
+  /** Tingkat kesulitan soal */
+  level: QuizDifficultyLevel;
 }

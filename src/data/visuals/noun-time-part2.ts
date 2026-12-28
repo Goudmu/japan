@@ -16,6 +16,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '今、一時半です。',
     artiId: 'Sekarang jam 1:30.',
     exp: 'Jarum pendek di antara 1 dan 2, jarum panjang tepat di angka 6 (30 menit = 半). Dibaca 一時半 (いちじはん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -32,6 +33,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '学校は四時四十五分に終わります。',
     artiId: 'Sekolah selesai pada jam 4:45.',
     exp: 'Jarum pendek mendekati angka 5 (masih di jam 4) dan jarum panjang di angka 9 (45 menit), dibaca 四時四十五分 (よじよんじゅうごふん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -48,6 +50,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '毎朝六時十分に起きます。',
     artiId: 'Setiap pagi saya bangun jam 6:10.',
     exp: 'Jarum pendek menunjuk angka 6 dan jarum panjang di angka 2 (10 menit), dibaca 六時十分 (ろくじじゅっぷん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -64,6 +67,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'バスは八時二十分に来ます。',
     artiId: 'Bus datang pada jam 8:20.',
     exp: 'Jarum pendek melewati angka 8 dan jarum panjang di angka 4 (20 menit), dibaca 八時二十分 (はちじにじゅっぷん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -80,6 +84,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'ゆうべ十一時五分に寝ました。',
     artiId: 'Tadi malam saya tidur jam 11:05.',
     exp: 'Jarum pendek menunjuk angka 11 dan jarum panjang di angka 1 (5 menit), dibaca 十一時五分 (じゅういちじごふん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -96,6 +101,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '昼休みは十二時半からです。',
     artiId: 'Istirahat siang dimulai dari jam 12:30.',
     exp: 'Jarum pendek di antara 12 dan 1, jarum panjang di angka 6 (30 menit = 半). Dibaca 十二時半 (じゅうにじはん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -112,6 +118,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '仕事は五時四十分に終わります。',
     artiId: 'Pekerjaan selesai pada jam 5:40.',
     exp: 'Jarum pendek berada di antara 5 dan 6 (mendekati 6) dan jarum panjang di angka 8 (40 menit), dibaca 五時四十分 (ごじよんじゅっぷん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -128,6 +135,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '病院の予約は午後二時十五分です。',
     artiId: 'Janji rumah sakit adalah jam 2:15 siang.',
     exp: 'Jarum pendek melewati angka 2 dan jarum panjang di angka 3 (15 menit), dengan keterangan 午後 dibaca 午後二時十五分 (ごごにじじゅうごふん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -144,6 +152,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '試験は九時五十分に終わります。',
     artiId: 'Ujian selesai pada jam 9:50.',
     exp: 'Jarum pendek hampir di angka 10 (masih jam 9) dan jarum panjang di angka 10 (50 menit), dibaca 九時五十分 (くじごじゅっぷん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Analog (時計)',
@@ -160,6 +169,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '映画は夜十時からです。',
     artiId: 'Film dimulai dari jam 10 malam.',
     exp: 'Jarum pendek tepat di angka 10 dan jarum panjang di angka 12 (00 menit), dibaca 夜十時 (よるじゅうじ).',
+    level: 'easy',
   },
   {
     visualTag: 'Dua Jam • Durasi (時間)',
@@ -179,6 +189,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '映画は三時間です。',
     artiId: 'Filmnya berdurasi tiga jam.',
     exp: 'Dari jam 10:00 sampai jam 1:00 (13:00) adalah 3 jam = 三時間 (さんじかん).',
+    level: 'hard',
   },
   {
     visualTag: 'Dua Jam • Durasi (時間)',
@@ -198,6 +209,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '家から駅まで三十分かかります。',
     artiId: 'Dari rumah ke stasiun memakan waktu 30 menit.',
     exp: 'Keluar rumah jam 8:30 dan tiba di stasiun jam 9:00. Selisihnya adalah 30 menit = 三十分 (さんじゅっぷん).',
+    level: 'hard',
   },
   {
     visualTag: 'Dua Jam • Durasi (時間)',
@@ -217,6 +229,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'アルバイトは四時間です。',
     artiId: 'Kerja paruh waktunya empat jam.',
     exp: 'Mulai jam 1:00 dan selesai jam 5:00. Selisihnya 4 jam = 四時間 (よじかん).',
+    level: 'hard',
   },
   {
     visualTag: 'Dua Jam • Durasi (時間)',
@@ -236,6 +249,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '会議は一時間半です。',
     artiId: 'Rapatnya berlangsung satu jam setengah.',
     exp: 'Dari jam 2:00 sampai 3:30 adalah 1 jam 30 menit = 一時間半 (いちじかんはん).',
+    level: 'hard',
   },
   {
     visualTag: 'Kalender (カレンダー)',
@@ -258,6 +272,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'はなみは四月五日です。',
     artiId: 'Hanami adalah pada tanggal 5 April.',
     exp: 'Pada kalender bulan April (4月), acara はなみ ditandai pada tanggal 5 (5日), dibaca いつか → 四月五日 (しがついつか).',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender (カレンダー)',
@@ -280,6 +295,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'パーティーは木曜日です。',
     artiId: 'Pestanya pada hari Kamis.',
     exp: 'Tanggal 1 Mei jatuh pada hari Jumat (金), sehingga tanggal 14 (パーティー) jatuh pada kolom 木 = 木曜日 (もくようび = Kamis).',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender (カレンダー)',
@@ -302,6 +318,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'りょこうは七月二十日です。',
     artiId: 'Wisatanya pada tanggal 20 Juli.',
     exp: 'Pada kalender bulan Juli (7月), りょこう ditandai pada tanggal 20 (20日). Tanggal 20 memiliki bacaan khusus はつか → 七月二十日 (しちがつはつか).',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender (カレンダー)',
@@ -324,6 +341,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'びょういんへ行く日は水曜日です。',
     artiId: 'Hari pergi ke rumah sakit adalah hari Rabu.',
     exp: 'Tanggal 1 September jatuh pada hari Minggu (日), sehingga tanggal 4 (びょういん) berada di kolom 水 = 水曜日 (すいようび = Rabu).',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender (カレンダー)',
@@ -346,6 +364,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'クリスマス会は金曜日です。',
     artiId: 'Acara Natalnya pada hari Jumat.',
     exp: 'Tanggal 1 Desember jatuh pada hari Rabu (水), sehingga tanggal 24 (クリスマス会) berada di kolom 金 = 金曜日 (きんようび = Jumat).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Kereta (時刻表)',
@@ -366,6 +385,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '2番の電車は八時二十五分に東京を出ます。',
     artiId: 'Kereta nomor 2 berangkat dari Tokyo jam 8:25.',
     exp: 'Pada kolom 2番 dan baris 東京 発 (berangkat dari Tokyo), tertera 8:25 = 八時二十五分 (はちじにじゅうごふん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Pelajaran (時間割)',
@@ -386,6 +406,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '火曜日の九時から会話の授業があります。',
     artiId: 'Pada hari Selasa jam 9:00 ada pelajaran percakapan.',
     exp: 'Pada kolom 火 (火曜日 = Selasa) dan baris 9:00, tertera 会話 (かいわ = percakapan).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Bus (バス時刻表)',
@@ -406,6 +427,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '土曜日の一番早いバスは九時です。',
     artiId: 'Bus paling awal pada hari Sabtu adalah jam 9:00.',
     exp: 'Pada baris 土・日 (Sabtu & Minggu), bus pertama (1本目 / paling awal) berangkat pukul 9:00 = 九時 (くじ).',
+    level: 'hard',
   },
   {
     visualTag: 'Jam Buka Bank (銀行の時間)',
@@ -426,6 +448,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: '銀行は午後三時まで開いています。',
     artiId: 'Bank buka sampai jam 3:00 sore.',
     exp: 'Pada papan pengumuman, jam operasional hari kerja adalah 午前 9:00 〜 午後 3:00, sehingga buka sampai 午後三時 (ごごさんじ).',
+    level: 'medium',
   },
   {
     visualTag: 'Pengumuman Diskon (セールの案内)',
@@ -447,6 +470,7 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'セールは三日間です。',
     artiId: 'Diskonnya berlangsung selama tiga hari.',
     exp: 'Dari tanggal 8 Maret sampai 10 Maret mencakup 8日, 9日, dan 10日 = 3 hari, dibaca 三日間 (みっかかん).',
+    level: 'medium',
   },
   {
     visualTag: 'Jam Buka Klinik (病院の時間)',
@@ -478,5 +502,6 @@ export const VISUALS_NOUN_TIME_PART2: QuizVisualRaw[] = [
     fullJp: 'さくら病院は水曜日と日曜日が休みです。',
     artiId: 'Klinik Sakura tutup pada hari Rabu dan Minggu.',
     exp: 'Pada baris お休み (hari libur/tutup), tertulis 水曜日・日曜日 (すいようび・にちようび = Rabu dan Minggu).',
+    level: 'medium',
   },
 ];

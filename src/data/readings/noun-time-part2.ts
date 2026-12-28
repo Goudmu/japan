@@ -74,6 +74,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「十一時半には電気を消して、すぐにねます。」 (Pada pukul 11.30 saya mematikan lampu dan langsung tidur). Pukul 10.30 adalah waktu mandi.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Perbedaan Pagi di Hari Kerja dan Hari Libur',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「音楽を聞きながら、十時ごろゆっくり朝ごはんを食べます。」 (Sambil mendengarkan musik, saya makan sarapan dengan santai sekitar pukul 10.00).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Kebiasaan Belajar Bahasa Jepang Sebelum Tidur',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 2 tertulis 「最後の十分は、日本のラジオや会話の音声を聞きます。」 (Sepuluh menit terakhir saya mendengarkan radio Jepang atau audio percakapan).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Rutinitas Pagi Pegawai Kantor Sebelum Naik Kereta',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「毎朝七時二十五分の電車に乗らなければなりません。」 dan 「会社の近くの駅には八時ごろ着きます。」 (Setiap pagi harus naik kereta pukul 07.25, dan tiba di stasiun dekat kantor sekitar pukul 08.00).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Akhir Pekan Bersama Keluarga di Rumah',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「昼ごはんのあとで、父と弟は近くの公園でキャッチボールをします。私は母といっしょに台所でお菓子を作ります。」 (Setelah makan siang, ayah dan adik bermain lempar tangkap bola, sementara saya membuat kue bersama ibu di dapur).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Membagi Waktu Kuliah, Kerja Paruh Waktu, dan Istirahat',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「前の晩に夜おそくまで起きないようにして、毎日七時間は寝ます。」 (Saya menjaga agar tidak begadang larut malam sebelumnya dan tidur tujuh jam setiap hari).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Memo Jadwal Ujian Sekolah Selama Satu Minggu',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「スマートフォンはテストの前に電源を切って、かばんの中に入れます。」 (Sebelum ujian, ponsel dimatikan dayanya dan dimasukkan ke dalam tas).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Hari yang Sangat Sibuk Karena Banyak Tugas Kampus',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「夜中の十二時半にやっと三つぜんぶ終わりました。」 (Pada pukul 12.30 tengah malam akhirnya ketiga-tiganya selesai semua).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Perbandingan Rutinitas Musim Panas dan Musim Dingin di Jepang',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「なべ料理を食べて、冬は夏より一時間ぐらい早く寝ます。」 (Makan hidangan nabe, dan di musim dingin tidur sekitar satu jam lebih awal dibanding musim panas).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Musim Favorit dalam Setahun',
@@ -740,6 +749,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「来月の休みには、家族と紅葉を見に京都へ行きたいと思っています。」 (Pada libur bulan depan, saya ingin pergi ke Kyoto bersama keluarga untuk melihat dedaunan musim gugur).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pengumuman Jam Buka dan Hari Libur Perpustakaan Kota',
@@ -814,6 +824,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 2 tertulis 「お休みの日でも、入り口の白いポストに本を返すことができます。」 (Meskipun pada hari libur, buku tetap dapat dikembalikan ke kotak pos putih di pintu masuk).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Harapan dan Rencana untuk Tahun Depan',
@@ -888,6 +899,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「また、少しずつ貯金をして、来年の秋に初めて日本へ旅行に行きたいです。」 (Selain itu, saya ingin menabung sedikit demi sedikit lalu pergi berwisata ke Jepang untuk pertama kalinya pada musim gugur tahun depan).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Menghitung Mundur Libur Panjang Golden Week di Bulan Mei',
@@ -962,6 +974,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「旅行から帰ってきたあとの五月四日と五日は、家でゆっくり過ごします。たくさん写真を撮ってきますから、パソコンでアルバムを作る予定です。」 (Tanggal 4 dan 5 Mei bersantai di rumah dan berencana membuat album di komputer).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Perubahan Jadwal Saat Musim Gugur yang Cepat Gelap',
@@ -1036,6 +1049,7 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「晩ごはんを作る時間も増えました。夜はあたたかいシチューやスープをゆっくり作ります。秋は夜が長いので、食後に本を読む時間もできてうれしいです。」 (Waktu memasak bertambah untuk membuat semur/sup dengan santai, dan ada waktu membaca buku setelah makan).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Mengatur Jadwal Belajar Sebulan Sebelum Ujian JLPT N5',
@@ -1110,5 +1124,6 @@ export const READINGS_NOUN_TIME_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「テストの前の日の土曜日は、新しい勉強をしないで早めに寝ました。」 (Pada hari Sabtu sehari sebelum ujian, saya tidak mempelajari materi baru dan tidur lebih awal).',
       },
     ],
+    level: 'hard',
   },
 ];

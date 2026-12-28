@@ -1,6 +1,7 @@
 import { ALL_KANJI_LIST } from '@/data/kanji';
 import { ALL_VOCAB_LIST } from '@/data/vocab';
 import { READING_EXTRA_FURIGANA } from '@/lib/furigana-readings';
+import { QUIZ_TOPIC_FURIGANA } from '@/lib/furigana-extra';
 
 const EXTRA_FURIGANA: Record<string, string> = {
   '日本語': 'にほんご', '英語': 'えいご', '外国人': 'がいこくじん', '富士山': 'ふじさん',
@@ -111,7 +112,12 @@ ALL_VOCAB_LIST.forEach((v) => {
 });
 
 // 3. Supplemental quiz compounds & conjugated words
-Object.assign(FURIGANA_DICT, EXTRA_FURIGANA, READING_EXTRA_FURIGANA);
+Object.assign(
+  FURIGANA_DICT,
+  EXTRA_FURIGANA,
+  READING_EXTRA_FURIGANA,
+  QUIZ_TOPIC_FURIGANA
+);
 
 const FURIGANA_KEYS_SORTED = Object.keys(FURIGANA_DICT)
   .filter((k) => /[\u4e00-\u9faf]/.test(k))

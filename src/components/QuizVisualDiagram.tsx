@@ -68,7 +68,7 @@ function AnalogClock({
       )}
       <svg
         viewBox="0 0 160 160"
-        className="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-2xs"
+        className="w-40 h-40 sm:w-44 sm:h-44 md:w-48 md:h-48 2xl:w-52 2xl:h-52 drop-shadow-2xs"
         role="img"
         aria-label={`Jam analog ${hour}:${String(minute).padStart(2, '0')}`}
       >
@@ -196,9 +196,9 @@ function CalendarDiagram({ spec }: { spec: CalendarSpec }) {
   while (cells.length % 7 !== 0) cells.push(null);
 
   return (
-    <div className="max-w-md mx-auto bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+    <div className="max-w-lg xl:max-w-none mx-auto bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
       <div className="bg-indigojp-700 text-white px-4 py-2.5 flex items-center justify-between">
-        <span className="font-jp font-bold text-sm sm:text-base">
+        <span className="font-jp font-bold text-sm sm:text-base md:text-lg">
           📅 {spec.monthLabel}
         </span>
         <span className="text-[11px] font-jp text-indigojp-200">カレンダー</span>
@@ -291,7 +291,7 @@ function CityMapDiagram({ spec }: { spec: CityMapSpec }) {
       )}
       <svg
         viewBox="0 0 400 260"
-        className="w-full max-w-lg mx-auto rounded-xl border border-slate-200 bg-[#f7f8fa] shadow-2xs"
+        className="w-full max-w-xl xl:max-w-none mx-auto rounded-xl border border-slate-200 bg-[#f7f8fa] shadow-2xs"
         role="img"
         aria-label={spec.title || 'Peta kota JLPT N5'}
       >
@@ -484,7 +484,7 @@ function RoomPlanDiagram({ spec }: { spec: RoomPlanSpec }) {
       )}
       <svg
         viewBox="0 0 400 250"
-        className="w-full max-w-lg mx-auto rounded-xl border border-slate-200 bg-white shadow-2xs"
+        className="w-full max-w-xl xl:max-w-none mx-auto rounded-xl border border-slate-200 bg-white shadow-2xs"
         role="img"
         aria-label={spec.title || 'Denah ruangan JLPT N5'}
       >
@@ -659,8 +659,8 @@ function RoomPlanDiagram({ spec }: { spec: RoomPlanSpec }) {
    ============================================================================ */
 function FloorGuideDiagram({ spec }: { spec: FloorGuideSpec }) {
   return (
-    <div className="max-w-md mx-auto bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
-      <div className="bg-indigojp-800 text-white px-4 py-2.5 text-center font-jp font-bold text-sm sm:text-base">
+    <div className="max-w-lg xl:max-w-none mx-auto bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+      <div className="bg-indigojp-800 text-white px-4 py-2.5 text-center font-jp font-bold text-sm sm:text-base md:text-lg">
         🏢 {spec.buildingName}
       </div>
       <div className="divide-y divide-slate-200">
@@ -708,9 +708,9 @@ function FloorGuideDiagram({ spec }: { spec: FloorGuideSpec }) {
    ============================================================================ */
 function MenuBoardDiagram({ spec }: { spec: MenuBoardSpec }) {
   return (
-    <div className="max-w-md mx-auto bg-amber-50/40 rounded-xl border-2 border-amber-200 overflow-hidden shadow-2xs">
+    <div className="max-w-lg xl:max-w-none mx-auto bg-amber-50/40 rounded-xl border-2 border-amber-200 overflow-hidden shadow-2xs">
       <div className="bg-amber-100/80 border-b border-amber-200 px-4 py-2.5 text-center">
-        <div className="font-jp font-bold text-sm sm:text-base text-amber-950">
+        <div className="font-jp font-bold text-sm sm:text-base md:text-lg text-amber-950">
           {spec.shopName}
         </div>
         {spec.subtitle && (
@@ -762,12 +762,12 @@ function MenuBoardDiagram({ spec }: { spec: MenuBoardSpec }) {
    ============================================================================ */
 function TimetableDiagram({ spec }: { spec: TimetableSpec }) {
   return (
-    <div className="max-w-lg mx-auto bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
-      <div className="bg-indigojp-700 text-white px-4 py-2.5 text-center font-jp font-bold text-sm">
+    <div className="max-w-xl xl:max-w-none mx-auto bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+      <div className="bg-indigojp-700 text-white px-4 py-2.5 text-center font-jp font-bold text-sm md:text-base">
         📋 {spec.title}
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-center border-collapse font-jp text-xs sm:text-sm">
+        <table className="w-full text-center border-collapse font-jp text-xs sm:text-sm md:text-base">
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200">
               <th className="py-2 px-2 font-bold text-slate-500 border-r border-slate-200">
@@ -820,14 +820,14 @@ function TimetableDiagram({ spec }: { spec: TimetableSpec }) {
    ============================================================================ */
 function NoticeBoardDiagram({ spec }: { spec: NoticeBoardSpec }) {
   return (
-    <div className="max-w-md mx-auto bg-white rounded-xl border-2 border-indigojp-200 overflow-hidden shadow-2xs">
+    <div className="max-w-lg xl:max-w-none mx-auto bg-white rounded-xl border-2 border-indigojp-200 overflow-hidden shadow-2xs">
       <div className="bg-indigojp-50 border-b border-indigojp-200 px-4 py-3 text-center space-y-1">
         {spec.badge && (
-          <span className="inline-block px-2.5 py-0.5 rounded-full bg-sakura-600 text-white font-jp text-[11px] font-bold">
+          <span className="inline-block px-2.5 py-0.5 rounded-full bg-sakura-600 text-white font-jp text-xs font-bold">
             {spec.badge}
           </span>
         )}
-        <div className="font-jp font-bold text-base text-indigojp-900">
+        <div className="font-jp font-bold text-base md:text-lg text-indigojp-900">
           {spec.title}
         </div>
       </div>
@@ -839,10 +839,10 @@ function NoticeBoardDiagram({ spec }: { spec: NoticeBoardSpec }) {
               r.highlight ? 'text-sakura-700' : 'text-slate-800'
             }`}
           >
-            <span className="font-jp text-xs font-bold text-slate-500 shrink-0">
+            <span className="font-jp text-xs sm:text-sm font-bold text-slate-500 shrink-0">
               {r.label}
             </span>
-            <span className="font-jp text-xs sm:text-sm font-bold text-right">
+            <span className="font-jp text-sm sm:text-base font-bold text-right">
               {r.value}
             </span>
           </div>
@@ -876,7 +876,7 @@ function WeatherMapDiagram({ spec }: { spec: WeatherMapSpec }) {
       </div>
       <svg
         viewBox="0 0 400 240"
-        className="w-full max-w-lg mx-auto rounded-xl border border-sky-200 bg-sky-50 shadow-2xs"
+        className="w-full max-w-xl xl:max-w-none mx-auto rounded-xl border border-sky-200 bg-sky-50 shadow-2xs"
         role="img"
         aria-label={spec.title}
       >
@@ -947,7 +947,7 @@ function BodyDiagram({ spec }: { spec: BodyDiagramSpec }) {
       </div>
       <svg
         viewBox="0 0 400 260"
-        className="w-full max-w-lg mx-auto rounded-xl border border-slate-200 bg-white shadow-2xs"
+        className="w-full max-w-xl xl:max-w-none mx-auto rounded-xl border border-slate-200 bg-white shadow-2xs"
         role="img"
         aria-label={spec.title}
       >
@@ -1266,7 +1266,7 @@ function NatureSceneDiagram({ spec }: { spec: NatureSceneSpec }) {
       )}
       <svg
         viewBox="0 0 400 240"
-        className="w-full max-w-lg mx-auto rounded-xl border border-slate-200 shadow-2xs"
+        className="w-full max-w-xl xl:max-w-none mx-auto rounded-xl border border-slate-200 shadow-2xs"
         role="img"
         aria-label={spec.title || 'Ilustrasi alam JLPT N5'}
       >

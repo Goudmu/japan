@@ -16,6 +16,7 @@ export const LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Kakak perempuan', 'Adik perempuan', 'Ibu', 'Teman'],
     answerIdx: 1,
     exp: 'Bukan kakak perempuan, melainkan adik perempuannya yang baru masuk kuliah tahun ini (姉じゃなくて妹です).',
+    level: 'hard',
   },
   {
     title: 'Guru Baru di Sekolah',
@@ -32,6 +33,7 @@ export const LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Guru laki-laki muda', 'Guru perempuan muda', 'Guru laki-laki sekitar 50 tahun', 'Guru perempuan sekitar 50 tahun'],
     answerIdx: 3,
     exp: 'Guru barunya bukan laki-laki muda, melainkan guru perempuan berusia sekitar 50 tahun (五十歳ぐらいの女の先生です).',
+    level: 'hard',
   },
   {
     title: 'Siapa yang Memasak Makan Malam?',
@@ -48,6 +50,7 @@ export const LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Ibu', 'Ayah', 'Kimura-san', 'Adik perempuan'],
     answerIdx: 1,
     exp: 'Kimura-san hanya membuat salad, sedangkan karinya dimasak oleh ayah (カレーは父が作りました).',
+    level: 'hard',
   },
   {
     title: 'Menelepon Teman di Kantor',
@@ -64,6 +67,7 @@ export const LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['Di ruang rapat', 'Sedang keluar', 'Sudah pulang ke rumah', 'Sedang makan di kantin'],
     answerIdx: 1,
     exp: 'Pegawai mengatakan Suzuki sedang keluar kantor sekarang (今、外へ出ています).',
+    level: 'easy',
   },
   {
     title: 'Anak Kembar Tetangga',
@@ -80,6 +84,7 @@ export const LISTENING_V4_NOUN_PEOPLE: QuizListeningRaw[] = [
     optionsId: ['4 tahun', '5 tahun', '6 tahun', '7 tahun'],
     answerIdx: 2,
     exp: 'Keduanya berumur 6 tahun dan masih TK (二人とも六歳です).',
+    level: 'medium',
   },
 ];
 
@@ -99,6 +104,7 @@ export const LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 6', 'Jam 6:30', 'Jam 8', 'Jam 9'],
     answerIdx: 3,
     exp: 'Senin–Jumat bangun jam 6:30, sedangkan hari Minggu bangun sekitar jam 9 (日曜日は九時ごろ起きます).',
+    level: 'hard',
   },
   {
     title: 'Jam Tutup Toko Roti',
@@ -115,6 +121,7 @@ export const LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 5', 'Jam 6', 'Jam 7', 'Jam 8'],
     answerIdx: 1,
     exp: 'Hari biasa sampai jam 8 malam, tetapi Sabtu dan Minggu tutup pukul 6 (六時に閉まります).',
+    level: 'easy',
   },
   {
     title: 'Kapan Pergi ke Okinawa?',
@@ -131,6 +138,7 @@ export const LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['8 Agustus', '10 Agustus', '12 Agustus', '15 Agustus'],
     answerIdx: 2,
     exp: 'Awalnya tanggal 10, diundur 2 hari menjadi tanggal 12 Agustus (八月の十二日に出発します).',
+    level: 'hard',
   },
   {
     title: 'Lama Tinggal di Jepang',
@@ -147,6 +155,7 @@ export const LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Setengah tahun', '1 tahun', '1,5 tahun', '2 tahun'],
     answerIdx: 2,
     exp: 'Ia mengatakan sudah 1,5 tahun sejak datang April tahun lalu (もう一年半になります).',
+    level: 'hard',
   },
   {
     title: 'Jadwal Film di Bioskop',
@@ -163,6 +172,7 @@ export const LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 1:10', 'Jam 1:15', 'Jam 3:15', 'Jam 3:40'],
     answerIdx: 3,
     exp: 'Yang jam 1:15 terlalu mepet, jadi mereka memilih jadwal jam 3:40 (三時四十分のを見ましょう).',
+    level: 'easy',
   },
 ];
 
@@ -182,6 +192,7 @@ export const LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Depan gerbang utama', 'Sebelah gedung olahraga', 'Belakang perpustakaan', 'Depan kantin'],
     answerIdx: 2,
     exp: 'Tempat parkir sepeda yang luas terletak di belakang perpustakaan (図書館の後ろ).',
+    level: 'medium',
   },
   {
     title: 'Mencari ATM di Dekat Stasiun',
@@ -198,6 +209,7 @@ export const LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Bank di seberang stasiun', 'ATM di dalam minimarket', 'Kantor pos', 'Lantai 1 department store'],
     answerIdx: 1,
     exp: 'Pegawai memberi tahu ada ATM di bagian dalam minimarket ini yang bisa langsung dipakai (このコンビニの奥にATMがあります).',
+    level: 'hard',
   },
   {
     title: 'Memesan Kamar Hotel',
@@ -214,6 +226,7 @@ export const LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Lantai 2', 'Lantai 5', 'Lantai 6', 'Lantai 7'],
     answerIdx: 2,
     exp: 'Lantai 2 adalah restoran sarapan, sedangkan kamar Yamada ada di lantai 6 nomor 605 (六階の六百五号室).',
+    level: 'hard',
   },
   {
     title: 'Belajar Bersama Setelah Kelas',
@@ -230,6 +243,7 @@ export const LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Perpustakaan', 'Kedai kopi', 'Lobi lantai 2 sekolah', 'Ruang kelas'],
     answerIdx: 2,
     exp: 'Mereka memilih lobi lantai 2 sekolah karena gratis dan tenang (学校の二階のロビー…そこにしましょう).',
+    level: 'hard',
   },
   {
     title: 'Mencari Taman Bermain Anak',
@@ -246,5 +260,6 @@ export const LISTENING_V4_NOUN_PLACE: QuizListeningRaw[] = [
     optionsId: ['Di seberang SD', 'Sekitar 5 menit setelah menyeberangi jembatan', 'Di sebelah stasiun', 'Di belakang rumah sakit'],
     answerIdx: 1,
     exp: 'Di seberang SD hanya taman kecil; taman yang besar berada sekitar 5 menit setelah menyeberangi jembatan (橋を渡って五分ぐらい).',
+    level: 'medium',
   },
 ];

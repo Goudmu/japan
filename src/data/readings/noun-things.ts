@@ -74,6 +74,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "来月父のたんじょうびがありますから、そのさいふをプレゼントに買いました" (Karena bulan depan ulang tahun ayah, saya membeli dompet itu sebagai hadiah).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Kamar Saya yang Nyaman',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "毎週土曜日の午前中に、へやのそうじをします" (Setiap hari Sabtu pagi, saya membersihkan kamar).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Payung Biru yang Tertinggal',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan bahwa payung tidak ada di tempat payung, lalu "お店の人が奥から私の青いかさを持ってきてくれました" (pegawai toko membawakan payung biru saya dari bagian dalam).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Jam Tangan dari Kakek',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "夜、ねる前にはとけいをはずして、ベッドのよこの小さいつくえに置きます" (Malam hari sebelum tidur, saya melepas jam tangan dan meletakkannya di meja kecil samping tempat tidur).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Mencari Kunci Rumah yang Hilang',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "かばんの一ばん奥に、小さいファスナーつきのポケットがありました...そこを開けてみると、かぎが入っていました！" (Di bagian paling dalam tas ada saku kecil beresleting... ketika dibuka, kuncinya ada di sana).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Belanja Pakaian Musim Dingin',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Total belanja adalah 8.000 yen ("ぜんぶで八千円でした"). Sweter putih 3.000 yen dan topi merah 1.000 yen, sehingga harga celana cokelat adalah 8.000 − 3.000 − 1.000 = 4.000 yen (四千円).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Dapur Keluarga Tanaka',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis "このだいどころでパンとたまごの料理を作りました。みんなでテーブルにすわって食べて、とてもおいしかったです" (Kami membuat masakan roti dan telur di dapur ini, lalu duduk di meja dan memakannya).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Kacamata Baru Ibu',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis "三日あとに、新しいめがねができました" (Tiga hari kemudian, kacamata baru itu selesai dibuat).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Kamera Kesayangan di Taman Bunga',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis "一ばんよくとれた花の写真をいんさつして、へやのつくえの上にかざりました" (Saya mencetak foto bunga terbaik dan memajangnya di atas meja kamar).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Smartphone Baru untuk Sehari-hari',
@@ -740,5 +749,6 @@ export const READINGS_NOUN_THINGS: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan "朝おきたら、まずその日の天気を見て、かさを持って行くかどうか決めます" (Setelah bangun pagi, pertama-tama melihat cuaca hari itu untuk memutuskan membawa payung atau tidak).',
       },
     ],
+    level: 'easy',
   },
 ];

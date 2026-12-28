@@ -20,6 +20,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '英語の授業は週に三回あります。',
     artiId: 'Pelajaran bahasa Inggris ada tiga kali seminggu.',
     exp: 'Pada tabel jadwal, 英語 (えいご = bahasa Inggris) muncul pada hari Senin (2), Selasa (1), dan Kamis (2) → total 3 kali = 三回 (さんかい).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Klub Sekolah (クラブ予定)',
@@ -39,6 +40,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: 'サッカーのクラブは水曜日です。',
     artiId: 'Klub sepak bola diadakan pada hari Rabu.',
     exp: 'Pada jadwal klub, サッカー (sepak bola) berada di kolom 水 = 水曜日 (すいようび = Rabu).',
+    level: 'medium',
   },
   {
     visualTag: 'Jam Buka Perpustakaan (図書館の時間)',
@@ -60,6 +62,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '土曜日、図書館は午後六時に閉まります。',
     artiId: 'Pada hari Sabtu, perpustakaan tutup pada jam 6:00 sore.',
     exp: 'Pada baris 土曜日 (Sabtu), kolom 閉まる (tutup) tertulis 18:00 = 午後六時 (ごごろくじ).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Ujian (テスト時間割)',
@@ -86,6 +89,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '英語のテストは十一時二十分に始まります。',
     artiId: 'Ujian bahasa Inggris dimulai jam 11:20.',
     exp: 'Pada baris 3限 (英語), waktu ujian adalah 11:20 ～ 12:10, sehingga mulai jam 11:20 = 十一時二十分.',
+    level: 'hard',
   },
   {
     visualTag: 'Tiket Konser (コンサート切符)',
@@ -108,6 +112,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: 'このコンサートの切符は二千円です。',
     artiId: 'Tiket konser ini harganya 2.000 yen.',
     exp: 'Pada tiket, baris 値段 (ねだん = harga) tertulis 2,000円 = 二千円 (にせんえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Pengumuman Lomba Pidato (スピーチ大会)',
@@ -140,6 +145,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '十月三十一日までに申し込みます。',
     artiId: 'Mendaftar paling lambat tanggal 31 Oktober.',
     exp: 'Baris 申し込み (もうしこみ = pendaftaran) tertulis 10月31日 まで = 十月三十一日まで.',
+    level: 'easy',
   },
   {
     visualTag: 'Aturan Kelas (教室のルール)',
@@ -171,6 +177,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '教室から帰る時、電気を消します。',
     artiId: 'Saat pulang dari kelas, mematikan lampu.',
     exp: 'Pada baris 帰る時 (かえるとき = saat pulang), tertulis 電気を消してください (tolong matikan lampu).',
+    level: 'easy',
   },
   {
     visualTag: 'Pengumuman Barang Hilang (忘れ物)',
@@ -203,6 +210,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '一階の事務所へ取りに行きます。',
     artiId: 'Pergi mengambilnya ke kantor di lantai satu.',
     exp: 'Baris 取りに行く所 (tempat mengambil) menunjukkan 1階の 事務所 (いっかいのじむしょ = kantor lantai 1).',
+    level: 'medium',
   },
   {
     visualTag: 'Tiket Museum Seni (美術館チケット)',
@@ -235,6 +243,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '美術館の中で写真を撮ってはいけません。',
     artiId: 'Di dalam museum seni tidak boleh mengambil foto.',
     exp: 'Baris お願い tertulis 写真を撮らないでください (jangan mengambil foto).',
+    level: 'medium',
   },
   {
     visualTag: 'Jam Mulai Kelas (授業の時計)',
@@ -251,6 +260,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '一時間目の授業は午前八時半に始まります。',
     artiId: 'Pelajaran jam pertama dimulai jam 8:30 pagi.',
     exp: 'Jarum pendek di antara 8 dan 9, jarum panjang di angka 6 (30 menit) → 午前八時半 (ごぜんはちじはん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Durasi Belajar (勉強時間)',
@@ -270,6 +280,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '午後二時間日本語を勉強しました。',
     artiId: 'Saya belajar bahasa Jepang selama dua jam di sore hari.',
     exp: 'Mulai belajar pukul 4:00 sore dan selesai pukul 6:00 sore. Selisihnya 6 - 4 = 2 jam = 二時間 (にじかん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jam Durasi Ujian (テスト時間)',
@@ -289,6 +300,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '漢字のテストは四十五分間あります。',
     artiId: 'Ujian kanji berlangsung selama 45 menit.',
     exp: 'Dari jam 1:15 sampai jam 2:00 adalah 45 menit = 四十五分間 (よんじゅうごふんかん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jam Tutup Perpustakaan (閉館時計)',
@@ -310,6 +322,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '図書館は夜七時五十分に閉まります。',
     artiId: 'Perpustakaan tutup jam 7:50 malam.',
     exp: 'Jarum pendek mendekati 8 (masih jam 7) dan jarum panjang di angka 10 (50 menit) → 夜七時五十分 (よるしちじごじゅっぷん).',
+    level: 'easy',
   },
   {
     visualTag: 'Kalender Ujian JLPT (12月のカレンダー)',
@@ -340,6 +353,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: 'JLPTの試験は十二月三日の日曜日です。',
     artiId: 'Ujian JLPT adalah hari Minggu, 3 Desember.',
     exp: 'Pada kalender Desember (1 Des = Jumat), tanggal 3 berada di kolom 日 = 日曜日 (Minggu) → 十二月三日の日曜日.',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender Libur Perpustakaan (9月のカレンダー)',
@@ -362,6 +376,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '図書館の休みは水曜日です。',
     artiId: 'Hari libur perpustakaan adalah hari Rabu.',
     exp: 'Pada kalender September (1 Sep = Minggu), tanggal 11 dan 25 keduanya berada di kolom 水 = 水曜日 (すいようび = Rabu).',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender Hari Olahraga (10月のカレンダー)',
@@ -383,6 +398,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '運動会は十月十二日の土曜日です。',
     artiId: 'Hari olahraga sekolah adalah hari Sabtu tanggal 12 Oktober.',
     exp: 'Pada kalender Oktober (1 Okt = Selasa), tanggal 12 jatuh di kolom 土 = 土曜日 (どようび = Sabtu).',
+    level: 'medium',
   },
   {
     visualTag: 'Kalender Tenggat Tugas (3月のカレンダー)',
@@ -404,6 +420,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '宿題は三月十六日の金曜日までに出します。',
     artiId: 'PR dikumpulkan paling lambat hari Jumat, 16 Maret.',
     exp: 'Pada kalender Maret (1 Mar = Kamis), tanggal 16 jatuh di kolom 金 = 金曜日 (きんようび = Jumat).',
+    level: 'medium',
   },
   {
     visualTag: 'Panduan Lantai Sekolah (学校案内)',
@@ -425,6 +442,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '学校の図書館は二階にあります。',
     artiId: 'Perpustakaan sekolah ada di lantai dua.',
     exp: 'Pada panduan gedung sekolah, 図書館 (としょかん = perpustakaan) terletak di 2F = 二階 (にかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Lantai Perpustakaan (図書館案内)',
@@ -446,6 +464,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '外国語の本を借りたいですから、二階へ行きます。',
     artiId: 'Karena ingin meminjam buku bahasa asing, saya pergi ke lantai dua.',
     exp: '外国語の本 (buku bahasa asing) berada di 2F = 二階 (にかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Lantai Pusat Komunitas (市民センター)',
@@ -467,6 +486,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '料理を習いたいですから、三階へ行きます。',
     artiId: 'Karena ingin belajar memasak, saya pergi ke lantai tiga.',
     exp: '料理教室 (kelas memasak) terletak di 3F = 三階 (さんがい).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Tempat Duduk Kelas (教室の席)',
@@ -492,6 +512,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '佐藤さんの後ろにキムさんが座っています。',
     artiId: 'Di belakang Sato duduk Kim.',
     exp: 'Pada denah kelas, 佐藤 duduk di baris depan tengah (前・中), sehingga tepat di belakangnya (後・中) adalah キムさん.',
+    level: 'easy',
   },
   {
     visualTag: 'Grafik Buku Dibaca (読書グラフ)',
@@ -514,6 +535,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '今月、本を一番たくさん読んだ人はさくらさんです。',
     artiId: 'Bulan ini orang yang membaca buku paling banyak adalah Sakura.',
     exp: 'Pada grafik, さくらさん membaca 12冊 (12 buku), terbanyak dibanding けんじ (8冊), マイク (5冊), dan ゆい (3冊).',
+    level: 'easy',
   },
   {
     visualTag: 'Daftar Harga Toko Buku (本屋の値段)',
@@ -535,6 +557,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: '辞書は二千五百円です。',
     artiId: 'Kamus harganya 2.500 yen.',
     exp: 'Pada papan harga toko buku, 辞書 (じしょ = kamus) berharga 2,500円 = 二千五百円 (にせんごひゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Daftar Harga Alat Tulis (文房具屋)',
@@ -556,6 +579,7 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: 'ノート一冊と消しゴム一つで二百五十円です。',
     artiId: 'Satu buku catatan dan satu penghapus semuanya 250 yen.',
     exp: 'ノート (150円) + 消しゴム (100円) = 250円 = 二百五十円 (にひゃくごじゅうえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Daftar Harga Fotokopi (コピーコーナー)',
@@ -577,5 +601,6 @@ export const VISUALS_NOUN_GENERAL_PART2: QuizVisualRaw[] = [
     fullJp: 'カラーコピーを二枚すると百円です。',
     artiId: 'Membuat dua lembar fotokopi berwarna biayanya 100 yen.',
     exp: 'Harga カラーコピー adalah 50円 per lembar (1枚). Untuk 2 lembar (二枚): 50円 × 2 = 100円 = 百円 (ひゃくえん).',
+    level: 'hard',
   },
 ];

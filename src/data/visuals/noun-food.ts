@@ -23,6 +23,7 @@ export const VISUALS_NOUN_FOOD: QuizVisualRaw[] = [
     fullJp: 'カレーライスとお茶は全部で八百円です。',
     artiId: 'Nasi kari dan teh total semuanya 800 yen.',
     exp: 'カレーライス = 650円, お茶 = 150円. 650 + 150 = 800円, dibaca 八百円 (はっぴゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Menu Kafe (喫茶店メニュー)',
@@ -45,6 +46,7 @@ export const VISUALS_NOUN_FOOD: QuizVisualRaw[] = [
     fullJp: 'メニューの中で、一番安いものはジュースです。',
     artiId: 'Di dalam menu, yang paling murah adalah jus.',
     exp: 'Harga ジュース adalah 350円, lebih murah dibandingkan コーヒー (400円), 紅茶 (400円), dan ケーキ (500円).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Meja Makan (テーブルの上)',
@@ -79,6 +81,7 @@ export const VISUALS_NOUN_FOOD: QuizVisualRaw[] = [
     fullJp: 'パンはりんごと牛乳の間にあります。',
     artiId: 'Roti ada di antara apel dan susu.',
     exp: 'Pada gambar meja makan, パン (roti) terletak di tengah-tengah antara りんご (apel) dan 牛乳 (ぎゅうにゅう = susu).',
+    level: 'medium',
   },
   {
     visualTag: 'Harga Buah Supermarket (スーパー)',
@@ -101,6 +104,7 @@ export const VISUALS_NOUN_FOOD: QuizVisualRaw[] = [
     fullJp: 'りんごを三つ買いますから、四百五十円です。',
     artiId: 'Karena membeli tiga apel, harganya 450 yen.',
     exp: 'Satu buah apel (りんご 1こ) harganya 150円. Untuk 三つ (みっつ = 3 buah): 150 × 3 = 450円, dibaca 四百五十円 (よんひゃくごじゅうえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Makan Harian (食事の時間)',
@@ -122,5 +126,6 @@ export const VISUALS_NOUN_FOOD: QuizVisualRaw[] = [
     fullJp: 'リナさんは昼ご飯に弁当を食べます。',
     artiId: 'Rina makan bekal bento untuk makan siang.',
     exp: 'Pada tabel, baris 昼ご飯 (ひるごはん = makan siang) kolom 食べ物 (makanan) tertulis 弁当 (べんとう = bento).',
+    level: 'medium',
   },
 ];

@@ -74,6 +74,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Paragraf pertama menyebutkan 「大学のとなりにあたらしくて広い図書館があります」(Di sebelah universitas ada perpustakaan baru dan luas). Ia pergi pada Sabtu sore (bukan Minggu), dan buku bahasa Jepang berada di lantai dua.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Di Sekitar Stasiun Baru',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Pada dua kalimat terakhir paragraf ketiga tertulis 「このスーパーの食べ物はやすくておいしいです。だから、夕方になるといつもお客さんがおおいです」(Makanan supermarket ini murah dan enak. Karena itu, saat sore pelanggannya selalu banyak).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Rumah Sakit dan Taman di Kota Saya',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「わたしはくすりをもらったあとで、公園のベンチにすわってすこし休みました」(Setelah mengambil obat, saya duduk di bangku taman dan beristirahat sebentar).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Hari Minggu di Department Store',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Kalimat pertama paragraf pertama jelas menyatakan 「日曜日にわたしは母と妹といっしょに大きいデパートへ行きました」(Pada hari Minggu saya pergi ke department store besar bersama ibu dan adik perempuan). Ayah tidak ikut, sehingga mereka membelikan kue sebagai oleh-oleh untuk ayah.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Rumah Tua di Desa yang Tenang',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Paragraf pertama dan ketiga menjelaskan bahwa desa itu sangat tenang 「とてもしずかで」 dan saat malam banyak bintang terlihat 「夜になるとほしがたくさん見えます」. Dari Tokyo butuh 3 jam naik kereta dan bus, tidak ada gedung tinggi, dan ada satu toko kecil.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Hotel di Dekat Laut',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「つぎの日の朝、はやめに起きてあさごはんを食べました。そのあとで、ホテルのまえのうみを三十分くらいさんぽしました」(Keesokan paginya bangun lebih awal dan sarapan. Setelah itu berjalan-jalan di pantai depan hotel sekitar tiga puluh menit).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Bioskop dan Kafe Favorit',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menjelaskan bahwa di kafe mereka memesan kopi dan roti 「そこでコーヒーとパンをちゅうもんしました」 lalu mengobrol tentang film sekitar satu jam sebelum pulang pukul sembilan.',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Sekolah Bahasa Jepang di Tokyo',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menulis 「じゅぎょうは月曜日から金曜日まで、午前九時から十二時半までです」(Pelajaran dari Senin sampai Jumat, pukul 09.00–12.30). Jarak dari stasiun 5 menit (bukan 15), kelas di lantai 2 (bukan 3), dan nasi kari 400 yen (bukan 500).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Jalan-jalan ke Museum Seni dan Taman',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Kalimat terakhir paragraf ketiga tertulis 「公園のいけのそばで昼ごはんのパンを食べてから、家へ帰りました」(Setelah makan roti makan siang di dekat kolam taman, ia pulang ke rumah).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Pagi Sibuk di Bank dan Kantor Pos',
@@ -740,5 +749,6 @@ export const READINGS_NOUN_PLACE: QuizReadingRaw[] = [
         exp: 'Urutan perjalanan Takahashi sesuai cerita adalah: pertama ke kantor pos (郵便局) untuk mengirim paket, kedua menyeberang ke bank (銀行) jam 09.00, ketiga naik kereta lalu ke minimarket (コンビニ) sebelah kantor untuk membeli kopi dan roti, dan terakhir tiba di kantor (会社) jam 09.45.',
       },
     ],
+    level: 'medium',
   },
 ];

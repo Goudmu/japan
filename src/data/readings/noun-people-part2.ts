@@ -75,6 +75,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「休みの日には、ときどき姉の花屋へ行って仕事を手伝います」 (Pada hari libur, kadang-kadang saya pergi ke toko bunga kakak perempuan untuk membantu pekerjaannya).',
       },
     ],
+    level: 'easy',
   },
 
   // 2. Cerita tentang kakak laki-laki yang tinggal dan bekerja di kota lain
@@ -151,6 +152,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「今年の冬休みに、わたしは初めて飛行機で札幌へ行くよていです」 (Pada liburan musim dingin tahun ini, saya berencana pergi ke Sapporo dengan pesawat untuk pertama kalinya).',
       },
     ],
+    level: 'medium',
   },
 
   // 3. Kunjungan kakek dan nenek ke rumah saat hari libur nasional
@@ -227,6 +229,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「午後は天気がとてもよかったですから、家族みんなで近くの公園へ行きました」 (Pada siang hari karena cuacanya sangat cerah, seluruh keluarga pergi ke taman dekat rumah).',
       },
     ],
+    level: 'medium',
   },
 
   // 4. Kebiasaan makan malam bersama keluarga setiap hari Minggu
@@ -303,6 +306,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「食事のあいだはテレビを消して、いろいろな話をします」 (Selama makan, kami mematikan televisi dan mengobrol tentang berbagai hal).',
       },
     ],
+    level: 'hard',
   },
 
   // 5. Cerita tentang adik perempuan yang pandai bermain piano dan menggambar
@@ -379,6 +383,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 2 dijelaskan 「今は毎朝学校へ行く前に三十分ぐらい練習します」 (Sekarang setiap pagi sebelum berangkat sekolah dia berlatih sekitar tiga puluh menit).',
       },
     ],
+    level: 'easy',
   },
 
   // 6. Memperkenalkan sahabat dekat yang dikenal sejak sekolah menengah
@@ -455,6 +460,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「今はちがう大学に通っていますが、今でも一か月に一回ぐらい会います」 (Sekarang kami berkuliah di universitas yang berbeda, tetapi sampai kini masih bertemu sekitar sebulan sekali).',
       },
     ],
+    level: 'hard',
   },
 
   // 7. Perbandingan tinggi badan, usia, dan hobi antaranggota keluarga
@@ -531,6 +537,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan 「姉は料理が大好きですが、わたしは料理より写真のほうが好きです」 (Kakak perempuan sangat suka memasak, tetapi saya lebih suka fotografi daripada memasak).',
       },
     ],
+    level: 'easy',
   },
 
   // 8. Surat kabar singkat untuk orang tua di kampung halaman mengenai kehidupan di Jepang
@@ -607,6 +614,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「先週の日曜日に、友達と山へ行ってきれいな紅葉を見ました。そのときとった写真をこの手紙といっしょに送ります」 (Foto dedaunan musim gugur yang diambil di gunung dikirim bersama surat ini).',
       },
     ],
+    level: 'hard',
   },
 
   // 9. Kenangan foto keluarga saat berlibur bersama tahun lalu
@@ -683,6 +691,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「二日目は大きい水族館へ行って、たくさんの大きい魚を見ました」 (Pada hari kedua kami pergi ke akuarium besar dan melihat banyak ikan besar).',
       },
     ],
+    level: 'medium',
   },
 
   // 10. Perkenalan diri murid baru di depan kelas bahasa Jepang
@@ -759,6 +768,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「これから毎日いっしょうけんめい勉強して、来年は日本の大学へ入りたいです」 (Mulai sekarang saya ingin belajar sungguh-sungguh setiap hari dan masuk universitas di Jepang tahun depan).',
       },
     ],
+    level: 'easy',
   },
 
   // 11. Cerita tentang teman sebangku yang berasal dari negara berbeda
@@ -835,6 +845,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「今度の日曜日に、二人で図書館へ行ってテストの勉強をする約束をしました」 (Kami berjanji akan pergi ke perpustakaan berdua hari Minggu nanti untuk belajar menghadapi ujian).',
       },
     ],
+    level: 'easy',
   },
 
   // 12. Catatan tempel (memo) di meja dari teman sekamar mengenai makanan di kulkas
@@ -911,6 +922,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「部屋に着くのは五時半ごろになると思います」 (Saya kira saya akan tiba di kamar sekitar pukul setengah enam).',
       },
     ],
+    level: 'easy',
   },
 
   // 13. Kartu pos ucapan terima kasih dari teman yang sudah pulang ke negaranya
@@ -987,6 +999,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「来週からまた大学の授業が始まりますから、今準備をしています」 (Mulai minggu depan kuliah di universitas dimulai lagi, jadi sekarang saya sedang bersiap-siap).',
       },
     ],
+    level: 'easy',
   },
 
   // 14. Pesan singkat membatalkan janji bertemu karena ada urusan mendadak
@@ -1063,6 +1076,7 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「来週の土曜日か日曜日は、一日じゅう時間が空いています。たかしさんの都合がよければ、来週の週末にぜひ会いましょう」 (Hari Sabtu atau Minggu depan saya luang sepanjang hari, ayo bertemu akhir pekan depan).',
       },
     ],
+    level: 'easy',
   },
 
   // 15. Cerita tentang manajer dan rekan kerja ramah di tempat kerja paruh waktu (kafe/restoran)
@@ -1139,5 +1153,6 @@ export const READINGS_NOUN_PEOPLE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「仕事が終わったあと、店長がおいしいケーキやコーヒーをごちそうしてくれることもあります」 (Setelah pekerjaan selesai, ada kalanya manajer mentraktir kami kue dan kopi yang lezat).',
       },
     ],
+    level: 'hard',
   },
 ];

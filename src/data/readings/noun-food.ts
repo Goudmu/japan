@@ -77,6 +77,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 dijelaskan bahwa pada Minggu pagi ayah membuat sarapan spesial di dapur, dan ayah sangat pandai memasak telur dan sayur (父がだいどころで特別な朝ごはんを作ります。父はたまごとやさいの料理がとてもじょうずです).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -155,6 +156,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan bahwa Kenji makan ramen panas yang di atasnya terdapat daging besar dan telur (あついラーメンを食べました。ラーメンの上におおきいにくとたまごがのっていました).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -233,6 +235,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「わたしはいちごが大好きなので、母にたのんで一パック買ってもらいました」 (karena saya sangat suka stroberi, saya meminta ibu membelikan satu pak).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -311,6 +314,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「姉のカレーはにくがやわらかくて、あまりからくありませんでした」 dan ayah memakannya sampai dua piring.',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -389,6 +393,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「帰るまえに、わたしは妹のためにおいしいクッキーをおみやげに買いました」 (sebelum pulang, saya membeli kue kering enak sebagai oleh-oleh untuk adik perempuan).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -467,6 +472,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「食後に、お店の人から甘いメロンとケーキが出ました」 (setelah makan, disajikan melon manis dan kue oleh pelayan).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -545,6 +551,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「外がとてもあつかったので、わたしはみかんとりんごのジュースを作りました」.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -623,6 +630,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 tertulis 「ラーメンは一ぱい七百五十円で、とても安いです」. Pernyataan lain salah karena ramennya berisi daging besar, jarak dari stasiun 3 menit, dan Takeshi menghabiskan semuanya.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -701,6 +709,7 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「あつすぎるおゆは使わないほうがいいそうです」 (katanya lebih baik tidak menggunakan air panas yang terlalu mendidih).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -779,5 +788,6 @@ export const READINGS_NOUN_FOOD: QuizReadingRaw[] = [
         exp: 'Di paragraf 3 disebutkan 「たなかさんのおかあさんがあたたかいこうちゃを入れてくれました」 (ibu Tanaka menyeduhkan teh hitam hangat).',
       },
     ],
+    level: 'medium',
   },
 ];

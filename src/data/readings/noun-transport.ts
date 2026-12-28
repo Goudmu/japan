@@ -74,6 +74,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「駅のすぐ隣に大きい銀行があります。わたしの会社はその銀行の後ろにあります。」 (Tepat di sebelah stasiun ada bank besar. Kantor saya berada di belakang bank itu).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Naik Bus ke Rumah Nenek di Selatan Kota',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga dijelaskan 「わたしたちは郵便局の前のバス停で降りました。」 (Kami turun di halte bus di depan kantor pos).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Bertanya Jalan ke Toko Buku Baru',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga disebutkan 「その本屋の中で、日本語のじしょと日本の地図を買いました。」 (Di dalam toko buku itu saya membeli kamus bahasa Jepang dan peta Jepang).',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Pergi ke Bandara dengan Taksi dan Pesawat',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga disebutkan 「一時間半ぐらいで北の空港に着きました。」 (Dalam sekitar satu setengah jam kami tiba di bandara utara). Empat puluh menit adalah waktu naik taksi ke bandara.',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Bersepeda di Sepanjang Sungai',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga disebutkan 「十一時ごろにまた自転車に乗って、家へ帰ります。」 (Sekitar pukul sebelas saya naik sepeda lagi untuk pulang ke rumah). Pukul delapan adalah waktu berangkat.',
       },
     ],
+    level: 'hard',
   },
   {
     title: 'Perjalanan Keluarga dengan Mobil ke Gunung',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「午前十時ごろに山の上の駐車場に着きました。」 (Sekitar pukul sepuluh pagi kami tiba di tempat parkir di atas gunung).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Membeli Tiket di Stasiun Besar untuk Pertama Kali',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga dijelaskan 「西口のすぐ左にきれいな花屋がありました。さくらさんはその花屋の前で笑顔で待っていました。」 (Tepat di sebelah kiri pintu barat ada toko bunga yang cantik. Sakura menunggu sambil tersenyum di depan toko bunga itu).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Mencari Kunci Sepeda di Dalam Rumah',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga disebutkan 「玄関の前を見に行くと、ドアの横のかさたての隣に小さいかごがありました。自転車のかぎはそのかごの中に入っていました。」 (Di depan pintu masuk ada keranjang kecil di sebelah tempat payung, dan kunci sepeda ada di dalam keranjang itu).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Wisata Sehari di Kyoto dengan Kereta dan Bus',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga dijelaskan 「昼ごはんを食べてから、今度はバスで南のお寺へ行きました。」 (Setelah makan siang, kali ini mereka pergi ke kuil di selatan naik bus).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Naik Taksi ke Rumah Sakit di Malam Hujan',
@@ -740,5 +749,6 @@ export const READINGS_NOUN_TRANSPORT: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga dinyatakan 「病院は大きい薬局の隣にあります。」 (Rumah sakit itu berada di sebelah apotek besar).',
       },
     ],
+    level: 'hard',
   },
 ];

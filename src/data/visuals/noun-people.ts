@@ -24,6 +24,7 @@ export const VISUALS_NOUN_PEOPLE: QuizVisualRaw[] = [
     fullJp: '田中さんの家族は五人です。',
     artiId: 'Keluarga Tanaka berjumlah lima orang.',
     exp: 'Pada bagan keluarga terdapat 5 orang: 父 (ayah), 母 (ibu), 兄 (kakak laki-laki), わたし (saya/Tanaka), dan 妹 (adik perempuan). Lima orang dalam bahasa Jepang adalah 五人 (ごにん).',
+    level: 'medium',
   },
   {
     visualTag: 'Denah Tempat Duduk (座席表)',
@@ -49,6 +50,7 @@ export const VISUALS_NOUN_PEOPLE: QuizVisualRaw[] = [
     fullJp: 'リナさんの後ろに田中さんが座っています。',
     artiId: 'Di belakang Rina ada Tanaka yang sedang duduk.',
     exp: 'Rina duduk di baris depan tengah (前・真ん中). Tepat di belakangnya (後ろ・真ん中) adalah 田中さん (Tanaka).',
+    level: 'medium',
   },
   {
     visualTag: 'Perbandingan Tinggi (背の高さ)',
@@ -71,6 +73,7 @@ export const VISUALS_NOUN_PEOPLE: QuizVisualRaw[] = [
     fullJp: '兄弟の中で、兄が一番背が高いです。',
     artiId: 'Di antara saudara kandung, kakak laki-laki paling tinggi.',
     exp: 'Pada gambar, 兄 (あに = kakak laki-laki) memiliki tinggi 178 cm dan merupakan yang paling tinggi (一番背が高い).',
+    level: 'medium',
   },
   {
     visualTag: 'Daftar Harga Tiket (切符の案内)',
@@ -94,6 +97,7 @@ export const VISUALS_NOUN_PEOPLE: QuizVisualRaw[] = [
     fullJp: '大人一人と子供一人の切符は千三百円です。',
     artiId: 'Tiket satu orang dewasa dan satu anak-anak adalah 1.300 yen.',
     exp: '大人 (dewasa) = 1.000円, 子供 (anak-anak) = 300円. Totalnya 1.300円, dibaca 千三百円 (せんさんびゃくえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Denah Gedung Kerja (ビルの案内)',
@@ -115,5 +119,6 @@ export const VISUALS_NOUN_PEOPLE: QuizVisualRaw[] = [
     fullJp: '先生と学生は二階にいます。',
     artiId: 'Guru dan pelajar ada di lantai dua.',
     exp: 'Di papan petunjuk gedung, 日本語学校 (先生・学生) berada di lantai 2F, dibaca 二階 (にかい).',
+    level: 'medium',
   },
 ];

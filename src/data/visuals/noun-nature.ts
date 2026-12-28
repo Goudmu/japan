@@ -21,6 +21,7 @@ export const VISUALS_NOUN_NATURE: QuizVisualRaw[] = [
     fullJp: '明日、大阪の天気は雨です。',
     artiId: 'Besok cuaca di Osaka adalah hujan.',
     exp: 'Pada peta cuaca, kota 大阪 (おおさか) memiliki ikon payung ☔ yang berarti 雨 (あめ = hujan).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Cuaca & Suhu (天気と気温)',
@@ -42,6 +43,7 @@ export const VISUALS_NOUN_NATURE: QuizVisualRaw[] = [
     fullJp: '今日、雪が降っている町は札幌です。',
     artiId: 'Hari ini kota yang sedang turun salju adalah Sapporo.',
     exp: 'Pada peta cuaca, 札幌 (さっぽろ = Sapporo) menunjukkan ikon ⛄ (-1℃) yang berarti 雪 (ゆき = salju).',
+    level: 'medium',
   },
   {
     visualTag: 'Ilustrasi Alam (自然の絵)',
@@ -66,6 +68,7 @@ export const VISUALS_NOUN_NATURE: QuizVisualRaw[] = [
     fullJp: '川の中に魚がいます。',
     artiId: 'Di dalam sungai ada ikan.',
     exp: 'Di aliran sungai (川の中) terdapat 🐟 魚 (さかな = ikan), sedangkan 犬 (anjing) berada di dekat pohon di daratan.',
+    level: 'easy',
   },
   {
     visualTag: 'Ilustrasi Hewan & Pohon (動物の絵)',
@@ -98,6 +101,7 @@ export const VISUALS_NOUN_NATURE: QuizVisualRaw[] = [
     fullJp: '鳥は木の上にいます。',
     artiId: 'Burung ada di atas pohon.',
     exp: 'Pada gambar, 🐦 鳥 (とり = burung) bertengger tepat di atas 🌳 木 (き = pohon) → 木の上にいます.',
+    level: 'easy',
   },
   {
     visualTag: 'Jadwal Cuaca Mingguan (週間天気)',
@@ -119,5 +123,6 @@ export const VISUALS_NOUN_NATURE: QuizVisualRaw[] = [
     fullJp: '木曜日は雨ですから、傘が要ります。',
     artiId: 'Karena hari Kamis hujan, diperlukan payung.',
     exp: 'Pada tabel cuaca mingguan, ikon hujan ☔ (雨) muncul pada kolom 木 = 木曜日 (もくようび = hari Kamis).',
+    level: 'hard',
   },
 ];

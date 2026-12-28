@@ -77,6 +77,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「歯を磨いたあとでは、甘いおかしやジュースを食べたり飲んだりしません。」 (Setelah menggosok gigi, tidak makan camilan manis atau minum jus).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -155,6 +156,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dokter berpesan 「今日はかたい食べ物を食べないでくださいね」 (Hari ini jangan makan makanan yang keras).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -233,6 +235,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga diceritakan Tanaka minum obat, minum air hangat, tidur sepanjang sore, dan tidur sekitar sembilan jam di malam hari sehingga Jumat pagi sembuh.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -311,6 +314,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「今では四十分ぐらい楽しく走ることができます」 dan 「足がじょうぶになって、階段も楽に上れます」.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -389,6 +393,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「朝ご飯はやわらかいおかゆだけを食べて」 (Untuk sarapan ia hanya makan bubur yang lembut).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -467,6 +472,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「一時間勉強したら、五分間目を閉じて休みます。窓の外の緑の木を遠くまで見ることもあります。」.',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -545,6 +551,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「この良いしゅうかんのおかげで、ハルカさんの家族はこの冬、だれもかぜをひきませんでした。」 (Tidak ada seorang pun di keluarga Haruka yang terkena flu musim dingin ini).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -623,6 +630,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「家へ帰ってから、リクさんは静かな部屋で音楽を聞かないで耳を休ませました。」 (Di kamar yang tenang tidak mendengarkan musik dan mengistirahatkan telinga).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -701,6 +709,7 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「やさしい医者は鼻の薬と目の薬を出してくれました。」 (Dokter memberinya obat hidung dan obat mata).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -779,5 +788,6 @@ export const READINGS_NOUN_BODY: QuizReadingRaw[] = [
         exp: 'Di akhir paragraf ketiga tertulis 「今は毎朝六時半に元気に起きて、頭も体もとても軽いです。仕事のあとで日本語の勉強も楽しくできるようになりました。」.',
       },
     ],
+    level: 'hard',
   },
 ];

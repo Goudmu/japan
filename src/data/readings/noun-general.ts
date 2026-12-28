@@ -74,6 +74,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「毎日晩ご飯を食べる前に、一時間くらい日本語を復習します。」 (Setiap hari sebelum makan malam, mengulang bahasa Jepang sekitar satu jam).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Ujian Bahasa Inggris dan Tugas Sekolah',
@@ -148,6 +149,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「そのあと、図書館の前のベンチで英語の会話を三十分練習しました。」 (Setelah itu, berlatih percakapan bahasa Inggris selama 30 menit di bangku depan perpustakaan).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Membaca Buku, Majalah, dan Koran di Perpustakaan',
@@ -222,6 +224,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyatakan 「図書館のカードがあると、二週間本を借りることができます。」 (Dengan kartu perpustakaan, bisa meminjam buku selama dua minggu). Tiga hari adalah waktu yang ia habiskan untuk menamatkan dua buku minggu lalu.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Hobi Musik dan Lagu Jepang',
@@ -296,6 +299,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Pada paragraf ketiga tertulis 「今度の学校のパーティーで、みんなで日本の歌を二曲歌う予定です。」 (Pada pesta sekolah yang akan datang, berencana menyanyikan dua lagu Jepang bersama-sama).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Menonton Film Bersama Teman di Akhir Pekan',
@@ -370,6 +374,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Kalimat terakhir paragraf ketiga menyebutkan 「来月の休みにまた二人で映画館へ行く約束をしました。」 (Mereka berjanji akan pergi ke bioskop berdua lagi pada hari libur bulan depan).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Memotret Pemandangan dan Mengirim Surat ke Keluarga',
@@ -444,6 +449,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「昨日…夜に国の両親へ長い手紙を書きました。」 (Kemarin malam menulis surat panjang untuk orang tua), lalu mengirimkannya tadi pagi (今朝).',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Perjalanan Wisata ke Kyoto saat Libur Sekolah',
@@ -518,6 +524,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menjelaskan 「日本語学校の先生には、京都の有名なお菓子を買いました。」 (Untuk guru sekolah bahasa Jepang, membeli kue terkenal dari Kyoto). Kartu pos dan teh adalah untuk keluarga.',
       },
     ],
+    level: 'easy',
   },
   {
     title: 'Kerja Paruh Waktu di Toko Buku',
@@ -592,6 +599,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「アルバイトのお金は毎月半分くらい貯金しています。残りの半分で、学校の教科書や好きな本を買ったり、友達と食事をしたりします。」 (Menabung sekitar setengahnya tiap bulan, sisanya dipakai membeli buku dan makan bersama teman).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Bersih-Bersih Kamar dan Ruang Kelas',
@@ -666,6 +674,7 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Paragraf ketiga menyebutkan 「部屋がきれいになると、気持ちもすっきりします。机の上が広くなりますから、日本語の宿題も楽しくできます。」 (Perasaan menjadi segar dan mengerjakan PR bahasa Jepang terasa menyenangkan).',
       },
     ],
+    level: 'medium',
   },
   {
     title: 'Kelas Kanji yang Menyenangkan dan Hobi Baru',
@@ -740,5 +749,6 @@ export const READINGS_NOUN_GENERAL: QuizReadingRaw[] = [
         exp: 'Kalimat terakhir paragraf ketiga menyatakan 「来月から学校のクラブで書道を始めてみたいと思います。」 (Mulai bulan depan, saya ingin mencoba memulai kaligrafi di klub sekolah).',
       },
     ],
+    level: 'easy',
   },
 ];

@@ -20,6 +20,7 @@ export const VISUALS_NOUN_GENERAL: QuizVisualRaw[] = [
     fullJp: '漢字の授業は週に二回あります。',
     artiId: 'Pelajaran kanji ada dua kali dalam seminggu.',
     exp: 'Pada tabel jadwal, 漢字 muncul di hari Senin (月) dan Kamis (木), sehingga berjumlah 2 kali = 二回 (にかい).',
+    level: 'hard',
   },
   {
     visualTag: 'Papan Pengumuman Sekolah (お知らせ)',
@@ -53,6 +54,7 @@ export const VISUALS_NOUN_GENERAL: QuizVisualRaw[] = [
     fullJp: '日本語パーティーは学校の三階ホールでします。',
     artiId: 'Pesta Bahasa Jepang diadakan di aula lantai tiga sekolah.',
     exp: 'Pada papan pengumuman, baris 場所 (ばしょ = tempat) tertulis 学校の 3かい ホール (aula lantai 3 sekolah).',
+    level: 'medium',
   },
   {
     visualTag: 'Tiket Bioskop (映画の切符)',
@@ -75,6 +77,7 @@ export const VISUALS_NOUN_GENERAL: QuizVisualRaw[] = [
     fullJp: '映画は午後一時半に始まります。',
     artiId: 'Film dimulai pada jam 1:30 siang.',
     exp: 'Pada tiket bioskop, waktu mulai (時間) adalah 午後 1:30 = 午後一時半 (ごごいちじはん).',
+    level: 'medium',
   },
   {
     visualTag: 'Jam Belajar (時計)',
@@ -96,6 +99,7 @@ export const VISUALS_NOUN_GENERAL: QuizVisualRaw[] = [
     fullJp: 'テストは午前十時四十五分に終わります。',
     artiId: 'Ujian selesai pada jam 10:45 pagi.',
     exp: 'Jarum pendek mendekati angka 11 (masih di jam 10) dan jarum panjang di angka 9 (45 menit), sehingga dibaca 午前十時四十五分 (ごぜんじゅうじよんじゅうごふん).',
+    level: 'easy',
   },
   {
     visualTag: 'Papan Pengumuman Perpustakaan (図書館)',
@@ -118,5 +122,6 @@ export const VISUALS_NOUN_GENERAL: QuizVisualRaw[] = [
     fullJp: '図書館で本を五冊まで借りられます。',
     artiId: 'Di perpustakaan bisa meminjam hingga lima jilid buku.',
     exp: 'Pada papan aturan, baris 本 tertulis 一人 5さつ まで = 五冊 (ごさつ = 5 jilid buku) per orang.',
+    level: 'medium',
   },
 ];

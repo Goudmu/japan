@@ -39,6 +39,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '一つ目の角を左へ曲がります。',
     artiId: 'Di persimpangan pertama belok ke kiri.',
     exp: 'Dari titik awal 駅 (bawah) menuju ke atas, tepat di persimpangan pertama (一つ目の角) garis merah berbelok ke kiri (左へ曲がります) menuju 郵便局.',
+    level: 'hard',
   },
   {
     visualTag: 'Peta Jalan Lurus (まっすぐの道)',
@@ -76,6 +77,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'この道をまっすぐ行きます。',
     artiId: 'Jalan lurus melewati jalan ini.',
     exp: 'Garis merah dari 学校 langsung lurus ke atas menuju 駅 tanpa berbelok → まっすぐ行きます.',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Arah Mata Angin (方角の地図)',
@@ -101,6 +103,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '郵便局は駅の西にあります。',
     artiId: 'Kantor pos ada di sebelah barat stasiun.',
     exp: 'Berdasarkan kompas (北=utara, 南=selatan, 東=timur, 西=barat), 郵便局 berada di sisi kiri 駅, yaitu 西 (にし = barat).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Sekitar Halte Bus (バス停のまわり)',
@@ -126,6 +129,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'スーパーはバス停の南にあります。',
     artiId: 'Supermarket ada di sebelah selatan halte bus.',
     exp: 'Pada peta, スーパー terletak di bagian bawah バス停, yang sesuai kompas adalah 南 (みなみ = selatan).',
+    level: 'medium',
   },
   {
     visualTag: 'Pintu Keluar Stasiun (駅の出口)',
@@ -149,6 +153,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '病院へ行きたいですから、東口から出ます。',
     artiId: 'Karena ingin pergi ke rumah sakit, keluar dari Pintu Timur.',
     exp: 'Pada panduan pintu keluar, 病院 (びょういん = rumah sakit) berada di 東口 (ひがしぐち = Pintu Timur).',
+    level: 'easy',
   },
   {
     visualTag: 'Denah Depan Stasiun (駅前の地図)',
@@ -173,6 +178,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '駐車場はバス停の東にあります。',
     artiId: 'Tempat parkir ada di sebelah timur halte bus.',
     exp: '駐車場 (ちゅうしゃじょう = tempat parkir) terletak di sebelah kanan バス停, yaitu arah 東 (ひがし = timur).',
+    level: 'medium',
   },
   {
     visualTag: 'Peta Jalur Subway (地下鉄路線図)',
@@ -195,6 +201,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'きた駅からこうえん駅まで十五分かかります。',
     artiId: 'Dari Stasiun Kita ke Stasiun Kouen membutuhkan 15 menit.',
     exp: 'Jumlah waktu tiap ruas: 4分 (きた→なか) + 6分 (なか→みなみ) + 5分 (みなみ→こうえん) = 15分 = 十五分 (じゅうごふん).',
+    level: 'hard',
   },
   {
     visualTag: 'Tarif Kereta (電車の運賃)',
@@ -217,6 +224,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '東京駅からやま駅まで三百四十円です。',
     artiId: 'Dari Stasiun Tokyo ke Stasiun Yama adalah 340 yen.',
     exp: 'Pada peta rute, tarif di stasiun やま駅 adalah 340円 = 三百四十円 (さんびゃくよんじゅうえん).',
+    level: 'hard',
   },
   {
     visualTag: 'Stasiun Transit (乗換駅)',
@@ -238,6 +246,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'しろ駅で地下鉄に乗り換えます。',
     artiId: 'Berpindah ke kereta bawah tanah di Stasiun Shiro.',
     exp: 'Pada jalur kereta, stasiun yang memiliki label 地下鉄乗換 (transit subway) adalah しろ駅.',
+    level: 'hard',
   },
   {
     visualTag: 'Rute Bus Kota (バス路線図)',
@@ -259,6 +268,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '市役所の次のバス停は病院です。',
     artiId: 'Halte bus setelah Balai Kota adalah Rumah Sakit.',
     exp: 'Urutan rute bus: 駅前 → 市役所 → 病院 → 大学. Jadi halte tepat setelah 市役所 adalah 病院 (びょういん).',
+    level: 'hard',
   },
   {
     visualTag: 'Waktu Antar Stasiun (駅間の時間)',
@@ -280,6 +290,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'B駅からC駅まで七分かかります。',
     artiId: 'Dari Stasiun B ke Stasiun C membutuhkan 7 menit.',
     exp: 'Pada peta rute, waktu tempuh ruas antara B駅 dan C駅 tertulis 7分 = 七分 (ななふん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jalur Kereta Bandara (空港線)',
@@ -300,6 +311,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'みなと駅から空港駅まで二十五分かかります。',
     artiId: 'Dari Stasiun Minato ke Stasiun Bandara membutuhkan 25 menit.',
     exp: 'Dari みなと駅 ke さくら駅 = 10分, lalu dari さくら駅 ke 空港駅 = 15分. Total 10 + 15 = 25分 = 二十五分 (にじゅうごふん).',
+    level: 'hard',
   },
   {
     visualTag: 'Jadwal Bus (バス時刻表)',
@@ -322,6 +334,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '次のバスは八時半に出ます。',
     artiId: 'Bus berikutnya berangkat pada jam 8:30.',
     exp: 'Karena sekarang 8:10, bus 8:05 sudah lewat. Bus berikutnya adalah jam 8:30 = 八時半 (はちじはん).',
+    level: 'medium',
   },
   {
     visualTag: 'Jadwal Shinkansen (新幹線時刻表)',
@@ -343,6 +356,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'のぞみは十六番ののりばから出ます。',
     artiId: 'Nozomi berangkat dari peron nomor 16.',
     exp: 'Pada baris のぞみ, kolom のりば (peron) tertulis 16ばん = 十六番 (じゅうろくばん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jadwal Bus Bandara (空港バス)',
@@ -364,6 +378,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '七時三十分に 出るバスは八時二十分に空港に着きます。',
     artiId: 'Bus yang berangkat jam 7:30 tiba di bandara jam 8:20.',
     exp: 'Pada baris 2便, keberangkatan 7:30 tiba di bandara (空港 到着) pukul 8:20 = 八時二十分 (はちじにじゅっぷん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jadwal Kapal Feri (船の時刻表)',
@@ -386,6 +401,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '島へ行く船は一日に四本あります。',
     artiId: 'Kapal menuju pulau ada empat kali dalam sehari.',
     exp: 'Pada tabel jadwal terdapat 4 keberangkatan (1便, 2便, 3便, 4便) → 四本 (よんほん).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Lantai Stasiun (駅ビル案内)',
@@ -407,6 +423,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '電車の切符は一階で買います。',
     artiId: 'Tiket kereta dibeli di lantai satu.',
     exp: 'Pada panduan lantai, 切符売り場 (tempat penjualan tiket) berada di 1F = 一階 (いっかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Lantai Bandara (空港案内)',
@@ -428,6 +445,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'バスに乗りたいですから、一階へ行きます。',
     artiId: 'Karena ingin naik bus, saya pergi ke lantai satu.',
     exp: 'Pada panduan bandara, バス停 (halte bus) terletak di 1F = 一階 (いっかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Panduan Lantai Stasiun Bawah Tanah (中央駅)',
@@ -449,6 +467,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '荷物をロッカーに入れたいですから、地下一階へ行きます。',
     artiId: 'Karena ingin menaruh barang di loker, saya pergi ke lantai B1.',
     exp: '荷物ロッカー (loker barang) berada di B1F = 地下一階 (ちかいっかい).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Keberangkatan Kereta (出発時計)',
@@ -470,6 +489,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '電車は午前七時二十分に出ます。',
     artiId: 'Kereta berangkat pada jam 7:20 pagi.',
     exp: 'Jarum pendek di lewat sedikit dari angka 7 dan jarum panjang di angka 4 (20 menit), sehingga 午前七時二十分 (ごぜんしちじにじゅっぷん).',
+    level: 'easy',
   },
   {
     visualTag: 'Jam Durasi Perjalanan (移動時間)',
@@ -489,6 +509,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '出発から到着まで一時間半かかります。',
     artiId: 'Dari berangkat hingga tiba membutuhkan satu setengah jam.',
     exp: 'Berangkat jam 9:00 dan tiba jam 10:30. Selisihnya adalah 1 jam 30 menit = 一時間半 (いちじかんはん).',
+    level: 'medium',
   },
   {
     visualTag: 'Jam Bus Terakhir (最終バス)',
@@ -510,6 +531,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '最終バスは夜十時十五分に出ます。',
     artiId: 'Bus terakhir berangkat jam 10:15 malam.',
     exp: 'Jarum pendek di angka 10 dan jarum panjang di angka 3 (15 menit) dengan tanda malam (pm) → 夜十時十五分.',
+    level: 'easy',
   },
   {
     visualTag: 'Info Tiket Terusan (1日切符)',
@@ -532,6 +554,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '大人の一日切符は八百円です。',
     artiId: 'Tiket satu hari untuk dewasa adalah 800 yen.',
     exp: 'Pada papan info, baris 大人 (おとな = dewasa) tertulis 800円 = 八百円 (はっぴゃくえん).',
+    level: 'medium',
   },
   {
     visualTag: 'Papan Parkir Sepeda (駐輪場)',
@@ -554,6 +577,7 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: '自転車を一日止めると百円です。',
     artiId: 'Jika memarkir sepeda satu hari biayanya 100 yen.',
     exp: 'Pada baris お金 tertulis 1日 100円 = 百円 (ひゃくえん).',
+    level: 'medium',
   },
   {
     visualTag: 'Cara Naik Bus (バスの乗り方)',
@@ -586,5 +610,6 @@ export const VISUALS_NOUN_TRANSPORT_PART2: QuizVisualRaw[] = [
     fullJp: 'このバスに乗る時、後ろのドアから乗ります。',
     artiId: 'Saat naik bus ini, masuk dari pintu belakang.',
     exp: 'Baris 乗る ドア (pintu naik) tertulis 後ろの ドア (うしろのドア = pintu belakang).',
+    level: 'easy',
   },
 ];

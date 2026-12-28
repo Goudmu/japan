@@ -1,3 +1,5 @@
+import type { QuizDifficultyLevel } from '../quiz-types';
+
 export interface QuizListeningLine {
   speaker: 'A' | 'B';
   jp: string;
@@ -23,4 +25,6 @@ export interface QuizListeningRaw {
   answerIdx: number;
   /** Pembahasan jawaban dalam bahasa Indonesia */
   exp: string;
+  /** Tingkat kesulitan soal */
+  level: QuizDifficultyLevel;
 }

@@ -16,6 +16,7 @@ export const LISTENING_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Kopi panas', 'Es kopi', 'Es teh', 'Kue dan teh'],
     answerIdx: 2,
     exp: 'Awalnya menyebut kopi panas, tetapi karena panas berubah pikiran memesan es teh (アイスティー) tanpa kue.',
+    level: 'hard',
   },
   {
     title: 'Membeli Buah di Toko',
@@ -32,6 +33,7 @@ export const LISTENING_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['2 buah', '3 buah', '4 buah', '6 buah'],
     answerIdx: 2,
     exp: 'Apel dibeli 2 buah (二つ), sedangkan jeruk dibeli 4 buah (みかんを四つください).',
+    level: 'hard',
   },
   {
     title: 'Menu Makan Siang di Kantin',
@@ -48,6 +50,7 @@ export const LISTENING_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Ramen', 'Udon', 'Nasi kari dan salad', 'Roti dan salad'],
     answerIdx: 2,
     exp: 'Ramen sudah dimakan kemarin; hari ini ia memilih nasi kari dan salad (カレーライスとサラダにします).',
+    level: 'easy',
   },
   {
     title: 'Belanja Bahan Masakan',
@@ -64,6 +67,7 @@ export const LISTENING_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Telur dan susu', 'Susu dan daging ayam', 'Daging ayam dan ikan', 'Telur dan ikan'],
     answerIdx: 1,
     exp: 'Telur masih banyak dan ikan tidak perlu dibeli; yang dibeli adalah susu dan daging ayam (牛乳と鳥肉).',
+    level: 'medium',
   },
   {
     title: 'Makanan yang Tidak Bisa Dimakan',
@@ -80,6 +84,7 @@ export const LISTENING_NOUN_FOOD: QuizListeningRaw[] = [
     optionsId: ['Sushi', 'Ramen', 'Tempura', 'Steak'],
     answerIdx: 2,
     exp: 'Pembicara B tidak bisa makan ikan mentah (sushi), tetapi sangat suka tempura (天ぷらは大好きです).',
+    level: 'easy',
   },
 ];
 
@@ -99,6 +104,7 @@ export const LISTENING_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Hitam', 'Putih', 'Biru', 'Merah'],
     answerIdx: 2,
     exp: 'Pegawai mengatakan warna biru sudah habis terjual (青は売り切れました).',
+    level: 'easy',
   },
   {
     title: 'Mencari Kunci Kamar',
@@ -115,6 +121,7 @@ export const LISTENING_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Di atas meja', 'Di dalam tas', 'Di samping TV', 'Di dalam saku'],
     answerIdx: 2,
     exp: 'Di atas meja hanya ada dompet; kunci kamar ternyata berada di samping TV (テレビの横に置いてある).',
+    level: 'hard',
   },
   {
     title: 'Meminjam Alat Tulis',
@@ -131,6 +138,7 @@ export const LISTENING_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Pulpen', 'Pensil', 'Penghapus', 'Buku catatan'],
     answerIdx: 1,
     exp: 'Ia sudah membawa penghapus dan memilih meminjam pensil untuk ujian (鉛筆をお願いします).',
+    level: 'hard',
   },
   {
     title: 'Harga Payung di Toko',
@@ -147,6 +155,7 @@ export const LISTENING_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['500 yen', '800 yen', '1.000 yen', '1.200 yen'],
     answerIdx: 3,
     exp: 'Pelanggan memilih payung lipat kecil agar muat di tas, harganya 1.200 yen (千二百円).',
+    level: 'easy',
   },
   {
     title: 'Hadiah Ulang Tahun untuk Ibu',
@@ -163,6 +172,7 @@ export const LISTENING_NOUN_THINGS: QuizListeningRaw[] = [
     optionsId: ['Bunga', 'Saputangan', 'Cangkir', 'Tas'],
     answerIdx: 2,
     exp: 'Bunga sudah tahun lalu, dan karena ibu suka kopi mereka memutuskan memberi cangkir (カップにしよう).',
+    level: 'medium',
   },
 ];
 
@@ -182,6 +192,7 @@ export const LISTENING_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Kepala', 'Perut', 'Tenggorokan', 'Gigi'],
     answerIdx: 2,
     exp: 'Pasien tidak demam dan perutnya baik-baik saja; yang sakit adalah tenggorokannya sejak semalam (喉が痛いです).',
+    level: 'easy',
   },
   {
     title: 'Cara Minum Obat',
@@ -198,6 +209,7 @@ export const LISTENING_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['1 kali', '2 kali', '3 kali', '4 kali'],
     answerIdx: 1,
     exp: 'Obat diminum pagi dan malam setelah makan, siang tidak perlu — jadi sehari dua kali (一日二回です).',
+    level: 'hard',
   },
   {
     title: 'Sakit Kaki Setelah Olahraga',
@@ -214,6 +226,7 @@ export const LISTENING_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Tangan kanan', 'Tangan kiri', 'Kaki kanan', 'Kaki kiri'],
     answerIdx: 2,
     exp: 'Ia cedera pada kaki kanan saat bermain sepak bola kemarin (右の足を少しけがしました).',
+    level: 'medium',
   },
   {
     title: 'Mata Lelah Karena Komputer',
@@ -230,6 +243,7 @@ export const LISTENING_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Melanjutkan kerja', 'Pergi ke rumah sakit', 'Istirahat dan minum teh', 'Pulang ke rumah'],
     answerIdx: 2,
     exp: 'Ia menyetujui ajakan untuk beristirahat sekitar 15 menit dan minum teh hangat (休んで、温かいお茶を飲みましょう).',
+    level: 'easy',
   },
   {
     title: 'Menjaga Kesehatan Gigi',
@@ -246,5 +260,6 @@ export const LISTENING_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Mencuci tangan', 'Mencuci muka', 'Menggosok gigi', 'Mandi'],
     answerIdx: 2,
     exp: 'Tangan sudah dicuci, tetapi gigi belum digosok, jadi ayah menyuruhnya menggosok gigi dulu (先に歯を磨いてから寝なさい).',
+    level: 'hard',
   },
 ];

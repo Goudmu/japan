@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Kepala', 'Tenggorokan', 'Perut', 'Punggung'],
     answerIdx: 2,
     exp: 'Perutnya sakit karena tadi banyak minum minuman dingin (お腹が痛いんです).',
+    level: 'hard',
   },
   {
     title: 'Pemeriksaan Kesehatan di Sekolah',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['1 cm', '2 cm', '3 cm', '5 cm'],
     answerIdx: 1,
     exp: 'Tingginya sekarang 168 cm, bertambah 2 cm dari tahun lalu (去年より二センチ伸びました).',
+    level: 'medium',
   },
   {
     title: 'Punggung Pegal Karena Duduk Lama',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Karena angkat barang berat', 'Karena duduk bekerja seharian', 'Karena kemarin kebanyakan olahraga', 'Karena kurang tidur'],
     answerIdx: 1,
     exp: 'Karena duduk bekerja seharian (一日中座って仕事をしていたので).',
+    level: 'medium',
   },
   {
     title: 'Luka Kecil di Jari Tangan',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Kaki', 'Jari', 'Wajah', 'Bahu'],
     answerIdx: 1,
     exp: 'Jarinya sedikit teriris saat memasak (指を少し切ってしまいました).',
+    level: 'easy',
   },
   {
     title: 'Berobat ke Klinik Karena Demam',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Masuk kantor mulai siang', 'Libur kerja dan pergi ke rumah sakit', 'Bekerja dari rumah', 'Minum obat lalu masuk kerja'],
     answerIdx: 1,
     exp: 'Sato-san izin libur kerja dan pergi ke rumah sakit (会社を休んで病院へ行く).',
+    level: 'medium',
   },
   {
     title: 'Mengukur Suhu Tubuh Anak',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['36,5°C', '37,2°C', '38,2°C', '39,0°C'],
     answerIdx: 2,
     exp: 'Suhu demamnya 38,2 derajat (三十八度二分あるよ).',
+    level: 'easy',
   },
   {
     title: 'Kebiasaan Minum Air Putih',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Berlari setiap hari', 'Minum 2 liter air', 'Banyak minum jus', 'Bangun pagi'],
     answerIdx: 1,
     exp: 'Ia rutin minum sekitar 2 liter air putih setiap hari (毎日水を二リットルぐらい飲む).',
+    level: 'medium',
   },
   {
     title: 'Telinga Sakit di Pesawat',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Kepala', 'Mata', 'Telinga', 'Leher'],
     answerIdx: 2,
     exp: 'Telinganya sedikit sakit saat pesawat mendarat (少し耳が痛くなりました).',
+    level: 'easy',
   },
   {
     title: 'Mencuci Muka dengan Air Dingin',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Cuci muka dengan air dingin', 'Mandi air hangat', 'Lari di luar', 'Dengar musik'],
     answerIdx: 0,
     exp: 'Disarankan mencuci muka dengan air dingin agar langsung segar (冷たい水で顔を洗う).',
+    level: 'easy',
   },
   {
     title: 'Membeli Obat Batuk di Apotek',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Demam saja', 'Pilek saja', 'Batuk saja', 'Sakit kepala dan demam'],
     answerIdx: 2,
     exp: 'Pelanggan hanya mengalami batuk tanpa demam atau pilek (咳だけです).',
+    level: 'hard',
   },
   {
     title: 'Makan Banyak Sayur',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['5 jam', '6 jam', '7 jam', '8 jam'],
     answerIdx: 2,
     exp: 'Dokter menyarankan makan banyak sayur dan tidur 7 jam setiap hari (毎日七時間は寝るように).',
+    level: 'easy',
   },
   {
     title: 'Kaki Pegal Setelah Jalan Jauh',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Karena mendaki gunung', 'Karena banyak berjalan kaki', 'Karena naik sepeda', 'Karena berdiri terus'],
     answerIdx: 1,
     exp: 'Mereka banyak berjalan kaki hari ini sampai 20.000 langkah (今日はたくさん歩きましたね).',
+    level: 'easy',
   },
   {
     title: 'Alergi Serbuk Bunga di Musim Semi',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Karena masuk angin', 'Karena alergi serbuk bunga', 'Karena dingin', 'Karena ada debu'],
     answerIdx: 1,
     exp: 'Ia bukan masuk angin, melainkan alergi serbuk bunga (花粉症なんです).',
+    level: 'hard',
   },
   {
     title: 'Berhenti Minum Kopi Malam Hari',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Kopi', 'Teh hijau', 'Susu hangat', 'Air dingin'],
     answerIdx: 2,
     exp: 'Disarankan berhenti minum kopi sejak sore dan menggantinya dengan susu hangat (温かい牛乳にするといいですよ).',
+    level: 'hard',
   },
   {
     title: 'Periksa Mata di Toko Kacamata',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['5 menit', '10 menit', '30 menit', '1 jam'],
     answerIdx: 1,
     exp: 'Pemeriksaan mata selesai dalam sekitar 10 menit (十分ぐらいで終わります).',
+    level: 'easy',
   },
   {
     title: 'Luka Bakar Ringan di Tangan',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Mengoleskan obat', 'Mendinginkan dengan air dingin', 'Mengelap dengan handuk', 'Menghangatkan'],
     answerIdx: 1,
     exp: 'Segera dinginkan dengan air dingin selama sekitar 10 menit (すぐ冷たい水で冷やしてください).',
+    level: 'hard',
   },
   {
     title: 'Suara Serak Setelah Karaoke',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Karena masuk angin', 'Karena menyanyi 3 jam di karaoke', 'Karena makan makanan dingin', 'Karena berteriak keras'],
     answerIdx: 1,
     exp: 'Suaranya serak karena kemarin menyanyi 3 jam di karaoke (カラオケで三時間も歌った).',
+    level: 'medium',
   },
   {
     title: 'Olahraga Berenang di Akhir Pekan',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['100 meter', '300 meter', '500 meter', '1.000 meter'],
     answerIdx: 2,
     exp: 'Ia berenang sekitar 500 meter setiap Sabtu (五百メートルぐらい泳ぎます).',
+    level: 'medium',
   },
   {
     title: 'Membawa Obat Saat Perjalanan',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Setelah naik bus', '30 menit sebelum berangkat', '1 jam sebelum berangkat', 'Setelah merasa mual'],
     answerIdx: 1,
     exp: 'Disarankan diminum 30 menit sebelum berangkat (出発の三十分前に飲むといい).',
+    level: 'medium',
   },
   {
     title: 'Rambut Baru Setelah dari Salon',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_BODY: QuizListeningRaw[] = [
     optionsId: ['Hari ini', 'Kemarin', 'Minggu lalu', 'Bulan lalu'],
     answerIdx: 1,
     exp: 'Ia pergi ke salon dekat stasiun kemarin (昨日、駅の近くの美容院へ行きました).',
+    level: 'hard',
   },
 ];

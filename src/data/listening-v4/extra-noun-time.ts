@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 9:15', 'Jam 9:45', 'Jam 10:00', 'Jam 10:30'],
     answerIdx: 1,
     exp: 'Hari ini adalah Minggu, jadi bus terakhir berangkat pukul 9:45 (日曜日は九時四十五分が最後です).',
+    level: 'medium',
   },
   {
     title: 'Jam Kerja Paruh Waktu',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['2 jam', '3 jam', '4 jam', '5 jam'],
     answerIdx: 2,
     exp: 'Dari jam 5 sore sampai jam 9 malam = 4 jam (四時間ですね).',
+    level: 'easy',
   },
   {
     title: 'Tanggal Pengumpulan Laporan',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Selasa', 'Rabu', 'Kamis', 'Jumat'],
     answerIdx: 2,
     exp: 'Karena Rabu libur, dosen memperpanjangnya menjadi Kamis pukul 5 (木曜日の五時まで).',
+    level: 'medium',
   },
   {
     title: 'Jam Makan Malam di Rumah',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 7:00', 'Jam 8:00', 'Jam 9:00', 'Jam 9:30'],
     answerIdx: 3,
     exp: 'Biasanya jam 7, tetapi kemarin makan pukul 9:30 (九時半に食べました).',
+    level: 'easy',
   },
   {
     title: 'Kapan Mulai Libur Musim Dingin?',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['20 Desember', '23 Desember', '25 Desember', '7 Januari'],
     answerIdx: 1,
     exp: 'Libur musim dingin dimulai tanggal 23 Desember sampai 7 Januari (二十三日から).',
+    level: 'hard',
   },
   {
     title: 'Jam Buka Museum Seni',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 9:00 pagi', 'Jam 10:00 pagi', 'Jam 5:30 sore', 'Jam 6:00 sore'],
     answerIdx: 1,
     exp: 'Jam bukanya mulai pukul 10 pagi (開館時間は午前十時からです).',
+    level: 'easy',
   },
   {
     title: 'Lama Belajar Setiap Hari',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['30 menit', '1 jam', '2 jam', '3 jam'],
     answerIdx: 3,
     exp: 'Hari biasa 1 jam, sedangkan di hari libur belajar sekitar 3 jam (三時間ぐらい勉強します).',
+    level: 'medium',
   },
   {
     title: 'Kapan Janji Dokter Gigi?',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 1:00 siang', 'Jam 2:00 siang', 'Jam 3:00 sore', 'Jam 4:30 sore'],
     answerIdx: 3,
     exp: 'Jam 2 sudah penuh; jadwal yang kosong adalah pukul 4:30 sore (四時半なら空いています).',
+    level: 'easy',
   },
   {
     title: 'Hari Lahir Adik',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['3 April', '3 Mei', '13 Mei', '3 Juni'],
     answerIdx: 1,
     exp: 'Ulang tahun adiknya adalah tanggal 3 Mei (五月三日ですよ).',
+    level: 'hard',
   },
   {
     title: 'Waktu Istirahat Siang',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['30 menit', '45 menit', '1 jam', '1,5 jam'],
     answerIdx: 2,
     exp: 'Baik 12:00–13:00 maupun 12:30–13:30, durasinya adalah 1 jam (一時間なら).',
+    level: 'hard',
   },
   {
     title: 'Menunggu Teman di Kafe',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['5 menit', '10 menit', '15 menit', '30 menit'],
     answerIdx: 2,
     exp: 'Ia baru tiba 15 menit yang lalu (十五分前に着いたばかり).',
+    level: 'medium',
   },
   {
     title: 'Jadwal Pesta Perpisahan',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 5:30', 'Jam 6:00', 'Jam 6:30', 'Jam 7:00'],
     answerIdx: 2,
     exp: 'Jadwal berubah dari jam 6 menjadi jam 6:30 (六時半からになりました).',
+    level: 'medium',
   },
   {
     title: 'Kapan Pindah ke Apartemen Baru?',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Minggu ini', 'Minggu depan', 'Minggu pertama bulan depan', 'Minggu terakhir bulan depan'],
     answerIdx: 2,
     exp: 'Ia akan pindah pada hari Minggu pertama bulan depan (来月の最初の日曜日).',
+    level: 'hard',
   },
   {
     title: 'Lama Perjalanan ke Kampung Halaman',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['1,5 jam', '2 jam', '2,5 jam', '5 jam'],
     answerIdx: 2,
     exp: 'Naik mobil 5 jam, sedangkan naik Shinkansen 2,5 jam (二時間半で着きます).',
+    level: 'medium',
   },
   {
     title: 'Jam Berapa Tidur Setiap Malam?',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 10:30', 'Jam 11:00', 'Jam 11:30', 'Lewat jam 12'],
     answerIdx: 2,
     exp: 'Ia biasanya tidur sekitar jam 11:30 malam (だいたい十一時半ごろ寝ます).',
+    level: 'medium',
   },
   {
     title: 'Hari Promo di Supermarket',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Senin', 'Selasa', 'Kamis', 'Jumat'],
     answerIdx: 3,
     exp: 'Sayuran murah hari Selasa, sedangkan daging murah hari Jumat (お肉は金曜日が安いです).',
+    level: 'hard',
   },
   {
     title: 'Kapan Mengembalikan Buku?',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['5 April', '12 April', '19 April', '29 April'],
     answerIdx: 2,
     exp: 'Petugas menyebutkan batas pengembalian adalah 19 April (四月十九日までに).',
+    level: 'easy',
   },
   {
     title: 'Jadwal Rapat Pagi',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam 9:00', 'Jam 9:30', 'Jam 10:00', 'Jam 10:15'],
     answerIdx: 3,
     exp: 'Pukul 9:30–10:00 ada tamu, sedangkan rapat dimulai pukul 10:15 (十時十五分から).',
+    level: 'medium',
   },
   {
     title: 'Jam Pelajaran Olahraga',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['Jam ke-1', 'Jam ke-2', 'Jam ke-3', 'Jam ke-4'],
     answerIdx: 2,
     exp: 'Pelajaran olahraga berada di jam pelajaran ketiga (三時間目にあります).',
+    level: 'easy',
   },
   {
     title: 'Kapan Terakhir Bertemu Teman Lama?',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_TIME: QuizListeningRaw[] = [
     optionsId: ['1 tahun', '2 tahun', '3 tahun', '5 tahun'],
     answerIdx: 2,
     exp: 'Terakhir bertemu saat lulus kuliah, sudah 3 tahun yang lalu (もう三年になります).',
+    level: 'medium',
   },
 ];

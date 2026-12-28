@@ -16,6 +16,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Nomor 1', 'Nomor 3', 'Nomor 7', 'Nomor 10'],
     answerIdx: 2,
     exp: 'Nomor 3 dan 7 sama-sama lewat, tetapi nomor 7 lebih cepat (七番のほうが早いです).',
+    level: 'medium',
   },
   {
     title: 'Salah Naik Arah Kereta',
@@ -32,6 +33,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Tetap di kereta ini', 'Naik kereta di peron seberang', 'Keluar gerbang dan naik bus', 'Beli tiket ulang'],
     answerIdx: 1,
     exp: 'Ia harus turun di stasiun berikutnya dan naik kereta di peron seberang (向かいのホームの電車に乗ってください).',
+    level: 'easy',
   },
   {
     title: 'Membeli Tiket Shinkansen',
@@ -48,6 +50,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Kursi bebas', 'Kursi reservasi dekat jendela', 'Kursi reservasi dekat lorong', 'Kursi paling belakang'],
     answerIdx: 1,
     exp: 'Pelanggan memilih kursi reservasi dekat jendela agar bisa melihat Gunung Fuji (窓側をお願いします).',
+    level: 'easy',
   },
   {
     title: 'Jalan Pintas ke Stasiun',
@@ -64,6 +67,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['5 menit', '10 menit', '15 menit', '20 menit'],
     answerIdx: 1,
     exp: 'Lewat jalan besar 15 menit, sedangkan lewat taman hanya 10 menit (十分で着きます).',
+    level: 'hard',
   },
   {
     title: 'Mengisi Saldo Kartu IC',
@@ -80,6 +84,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Kartu kredit', 'Uang tunai', 'Uang elektronik', 'Tiket'],
     answerIdx: 1,
     exp: 'Mesin tersebut hanya menerima uang tunai mulai dari 1.000 yen (現金だけです).',
+    level: 'hard',
   },
   {
     title: 'Waktu Berangkat Pesawat',
@@ -96,6 +101,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Jam 9:15', 'Jam 10:15', 'Jam 11:10', 'Jam 11:20'],
     answerIdx: 1,
     exp: 'Pesawat jam 11:20, jadi mereka berkumpul sekitar jam 10:15 (十時十五分ごろ集合しましょう).',
+    level: 'easy',
   },
   {
     title: 'Menyewa Sepeda untuk Wisata',
@@ -112,6 +118,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['500 yen', '1.000 yen', '1.500 yen', '2.000 yen'],
     answerIdx: 2,
     exp: 'Sepeda biasa 1.000 yen, sedangkan sepeda listrik 1.500 yen sehari (電動自転車は千五百円).',
+    level: 'medium',
   },
   {
     title: 'Parkir Mobil di Supermarket',
@@ -128,6 +135,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['1 jam', '2 jam', '3 jam', 'Gratis selamanya'],
     answerIdx: 1,
     exp: 'Gratis parkir hingga 2 jam (二時間まで無料になります).',
+    level: 'easy',
   },
   {
     title: 'Naik Kapal Feri ke Pulau',
@@ -144,6 +152,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['15 menit', '20 menit', '25 menit', '40 menit'],
     answerIdx: 2,
     exp: 'Perjalanan kapal ke pulau memakan waktu 25 menit (島まで二十五分かかります).',
+    level: 'easy',
   },
   {
     title: 'Berangkat Lebih Awal Karena Macet',
@@ -160,6 +169,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Jam 7', 'Jam 8', 'Jam 9', 'Jam 10'],
     answerIdx: 1,
     exp: 'Dimajukan 1 jam dari jam 9 menjadi jam 8 pagi agar terhindar dari macet (八時に出発すれば安心).',
+    level: 'hard',
   },
   {
     title: 'Tarif Bus Kota',
@@ -176,6 +186,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Saat naik', 'Saat turun', 'Beli di stasiun', 'Gratis'],
     answerIdx: 0,
     exp: 'Naik dari pintu depan dan membayar di awal saat naik (乗って、最初にお金を払います).',
+    level: 'hard',
   },
   {
     title: 'Membawa Sepeda ke Dalam Kereta',
@@ -192,6 +203,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Membayar biaya tambahan', 'Memasukkan ke dalam tas khusus', 'Naik gerbong paling depan', 'Sama sekali tidak boleh'],
     answerIdx: 1,
     exp: 'Sepeda harus dimasukkan ke dalam tas khusus agar boleh dibawa gratis (専用の袋に入れてください).',
+    level: 'hard',
   },
   {
     title: 'Kereta Ekspres Tidak Berhenti',
@@ -208,6 +220,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Kereta ekspres', 'Kereta super ekspres', 'Kereta lokal (berhenti tiap stasiun)', 'Bus'],
     answerIdx: 2,
     exp: 'Karena kereta ekspres tidak berhenti di Stasiun Midori, mereka naik kereta lokal (各駅停車に乗りましょう).',
+    level: 'easy',
   },
   {
     title: 'Menyeberang di Zebra Cross',
@@ -224,6 +237,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Toko ke-1 di kanan', 'Toko ke-2 di kanan', 'Toko ke-1 di kiri', 'Toko ke-2 di kiri'],
     answerIdx: 3,
     exp: 'Toko kedua tepat di sebelah kiri setelah menyeberang (渡ってすぐ左の二軒目の店).',
+    level: 'medium',
   },
   {
     title: 'Berjalan Kaki ke Kantor',
@@ -240,6 +254,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Kereta', 'Bus', 'Sepeda', 'Jalan kaki'],
     answerIdx: 3,
     exp: 'Karena pindah dekat kantor, sekarang ia berjalan kaki 12 menit (今は歩いて通っています).',
+    level: 'hard',
   },
   {
     title: 'Membeli Tiket Kereta PP',
@@ -256,6 +271,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Lebih mahal 300 yen', 'Lebih murah 300 yen', 'Harganya sama', 'Lebih murah 500 yen'],
     answerIdx: 1,
     exp: 'Tiket seharian lebih murah 300 yen dibanding tiket pulang-pergi (往復より三百円安いです).',
+    level: 'hard',
   },
   {
     title: 'Menunggu Teman di Gerbang Tiket',
@@ -272,6 +288,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Di atas peron', 'Di bawah jam gerbang tiket tengah', 'Di halte bus luar stasiun', 'Di dalam kedai kopi'],
     answerIdx: 1,
     exp: 'Mereka bertemu di luar gerbang tiket tengah di bawah jam besar (中央改札…大きい時計の下).',
+    level: 'hard',
   },
   {
     title: 'Menuju Bandara dengan Bus Limosin',
@@ -288,6 +305,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['1 kali', '2 kali', '3 kali', '4 kali'],
     answerIdx: 1,
     exp: 'Berangkat dua kali per jam: menit ke-10 dan menit ke-40 (一時間に二本出ています).',
+    level: 'medium',
   },
   {
     title: 'Memperbaiki Ban Sepeda',
@@ -304,6 +322,7 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['10 menit', '20 menit', '40 menit', '1 jam'],
     answerIdx: 1,
     exp: 'Perbaikan selesai dalam sekitar 20 menit dengan biaya 800 yen (二十分ぐらいで直ります).',
+    level: 'easy',
   },
   {
     title: 'Membawa Koper di Eskalator',
@@ -320,5 +339,6 @@ export const EXTRA_LISTENING_V4_NOUN_TRANSPORT: QuizListeningRaw[] = [
     optionsId: ['Tangga', 'Eskalator', 'Lift', 'Jalan lewat luar'],
     answerIdx: 2,
     exp: 'Karena membawa koper besar, mereka memilih memakai lift (エレベーターを使ったほうが安全).',
+    level: 'medium',
   },
 ];

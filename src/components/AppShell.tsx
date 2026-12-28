@@ -210,11 +210,11 @@ export default function AppShell({
       </aside>
 
       {/* =====================================================================
-          LAPTOP / DESKTOP UI (>= xl): FULL STUDY WORKSPACE SIDEBAR
+          LAPTOP (xl) & LAYAR BESAR (>= 2xl): FULL STUDY WORKSPACE SIDEBAR
          ===================================================================== */}
       <aside
-        aria-label="Navigasi Laptop"
-        className="hidden xl:flex flex-col justify-between w-72 shrink-0 sticky top-0 h-screen bg-white border-r border-slate-200/90 p-5 z-40 overflow-y-auto"
+        aria-label="Navigasi Laptop dan Layar Besar"
+        className="hidden xl:flex flex-col justify-between w-72 2xl:w-80 shrink-0 sticky top-0 h-screen bg-white border-r border-slate-200/90 p-5 2xl:p-6 z-40 overflow-y-auto"
       >
         <div className="space-y-6">
           {/* Brand Header */}
@@ -303,11 +303,11 @@ export default function AppShell({
                       {tab.icon}
                     </span>
                     <div className="min-w-0">
-                      <div className="text-sm leading-tight truncate">
+                      <div className="text-sm 2xl:text-[15px] leading-tight truncate">
                         {tab.label}
                       </div>
                       {tab.progressLabel && (
-                        <div className="text-[11px] font-medium text-slate-400 truncate mt-0.5">
+                        <div className="text-[11px] 2xl:text-xs font-medium text-slate-400 truncate mt-0.5">
                           {tab.progressLabel}
                         </div>
                       )}
@@ -530,46 +530,46 @@ export default function AppShell({
           </div>
         </header>
 
-        {/* ---------- LAPTOP WORKSPACE TOP BAR (>= xl) ---------- */}
-        <header className="hidden xl:flex sticky top-0 z-30 bg-[#fafaf9]/90 backdrop-blur-md border-b border-slate-200/70 px-8 h-16 items-center justify-between gap-4">
+        {/* ---------- LAPTOP & LAYAR BESAR TOP BAR (>= xl) ---------- */}
+        <header className="hidden xl:flex sticky top-0 z-30 bg-[#fafaf9]/90 backdrop-blur-md border-b border-slate-200/70 px-7 2xl:px-10 h-16 2xl:h-18 items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-xs font-semibold text-slate-400">
+            <span className="text-xs 2xl:text-sm font-semibold text-slate-400">
               Nihongo N5
             </span>
             <span className="text-slate-300">/</span>
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
+            <span className="inline-flex items-center gap-2 text-sm 2xl:text-base font-bold text-slate-900">
               <span>{currentTab.icon}</span>
               <span>{currentTab.label}</span>
             </span>
-            <span className="text-xs text-slate-500 hidden 2xl:inline">
+            <span className="text-xs 2xl:text-sm text-slate-500 hidden 2xl:inline">
               — {currentTab.description}
             </span>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-2xs">
+            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs 2xl:text-sm font-semibold text-slate-600 shadow-2xs">
               🗺️ Roadmap {roadmapPercent}%
             </span>
-            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-2xs">
+            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs 2xl:text-sm font-semibold text-slate-600 shadow-2xs">
               漢 {stats.kanjiDone}/{stats.kanjiTotal}
             </span>
-            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-2xs">
+            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs 2xl:text-sm font-semibold text-slate-600 shadow-2xs">
               📖 {stats.vocabDone}/{stats.vocabTotal}
             </span>
-            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-2xs">
+            <span className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs 2xl:text-sm font-semibold text-slate-600 shadow-2xs">
               📘 {stats.bunpouDone}/{stats.bunpouTotal}
             </span>
           </div>
         </header>
 
         {/* ---------- MAIN WORKSPACE CONTENT ---------- */}
-        <main className="flex-1 w-full max-w-5xl xl:max-w-7xl mx-auto px-3.5 sm:px-5 md:px-6 xl:px-8 pt-4 sm:pt-6 xl:pt-7 pb-24 md:pb-8">
+        <main className="flex-1 w-full max-w-none md:max-w-[960px] lg:max-w-[1140px] xl:max-w-[1320px] 2xl:max-w-[1640px] mx-auto px-3.5 sm:px-5 md:px-6 lg:px-7 xl:px-8 2xl:px-10 pt-4 sm:pt-5 md:pt-6 xl:pt-7 pb-24 md:pb-10">
           {children}
         </main>
 
-        {/* ---------- FOOTER (TABLET & LAPTOP ONLY; MOBILE HAS BOTTOM NAV) ---------- */}
+        {/* ---------- FOOTER (TABLET, LAPTOP & LAYAR BESAR) ---------- */}
         <footer className="hidden md:block border-t border-slate-200/80 bg-white/80 py-4 mt-4">
-          <div className="max-w-5xl xl:max-w-7xl mx-auto px-6 xl:px-8 flex items-center justify-between text-xs text-slate-500">
+          <div className="w-full md:max-w-[960px] lg:max-w-[1140px] xl:max-w-[1320px] 2xl:max-w-[1640px] mx-auto px-6 lg:px-7 xl:px-8 2xl:px-10 flex items-center justify-between text-xs 2xl:text-sm text-slate-500">
             <span>
               Nihongo N5 • Belajar Bahasa Jepang Mandiri dengan Terstruktur
             </span>

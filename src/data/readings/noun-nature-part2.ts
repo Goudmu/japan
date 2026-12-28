@@ -77,6 +77,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「たくさん遊んだあとで、ミカンはわたしのひざの上でねます。」 (Setelah banyak bermain, Mikan tidur di atas pangkuan saya).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -155,6 +156,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「帰る前に、おみやげの店で小さいペンギンのキーホルダーを買いました。」 (Sebelum pulang, saya membeli gantungan kunci penguin kecil di toko suvenir).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -233,6 +235,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga tertulis 「明日は朝早く起きて、海べをさんぽしたいです。」 (Besok saya ingin bangun pagi-pagi dan berjalan-jalan di tepi pantai).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -311,6 +314,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「ベンチにすわって、母が作ってくれたおにぎりとあたたかいお茶をいただきました。」 (Duduk di bangku lalu menyantap onigiri buatan ibu dan teh hangat).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -389,6 +393,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「さいごに、金色の花火が何十ぱつもいっせいに上がって、空が昼のように明るくなりました。」 (Di akhir, puluhan kembang api emas meluncur serentak hingga langit terang seperti siang).',
       },
     ],
+    level: 'easy',
   },
 
   // =========================================================================
@@ -467,6 +472,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「土曜日と日曜日はきれいな晴れになりますが、朝と夜はすずしい風がふきます。」 (Sabtu dan Minggu cerah indah, tetapi pagi dan malam bertiup angin sejuk).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -545,6 +551,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「近くにいたおばあさんがわたしたちの写真をとってくれました。」 (Seorang nenek yang berada di dekat situ memotretkan kami).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -623,6 +630,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「しかたがないので、コンビニで五百円のとうめいなかさを買いました。」 (Karena tidak ada pilihan lain, saya membeli payung transparan seharga 500 yen di minimarket).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -701,6 +709,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「そのあとで、あたたかいへやにもどって、みんなでホットココアを飲みました。」 (Setelah itu, mereka kembali ke kamar yang hangat lalu minum cokelat panas bersama).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -779,6 +788,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga disebutkan 「わたしたちはリビングのゆかに大きいシートをしいて、家の中でピクニックをしました。」 (Mereka menggelar tikar besar di lantai ruang keluarga dan berpiknik di dalam rumah).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -857,6 +867,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「ボートをおりたあとで、近くの小さい店で熱いコーンスープを飲みました。」 (Setelah turun dari perahu, mereka minum sup jagung panas di kedai kecil terdekat).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -935,6 +946,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「六時半ごろになると、東の空に丸くて明るい月が出てきました。」 (Sekitar pukul 6.30, bulan yang bulat dan terang muncul di langit timur).',
       },
     ],
+    level: 'medium',
   },
 
   // =========================================================================
@@ -1013,6 +1025,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「白いあひるが五わ、すいすいおよいでわたしたちのほうへ来ました。」 (Lima ekor bebek putih berenang lincah menuju ke arah kami).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -1091,6 +1104,7 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「わたしは父といっしょにほうきで道のそうじをしました。」 (Saya membersihkan jalan depan rumah bersama ayah menggunakan sapu).',
       },
     ],
+    level: 'hard',
   },
 
   // =========================================================================
@@ -1169,5 +1183,6 @@ export const READINGS_NOUN_NATURE_PART2: QuizReadingRaw[] = [
         exp: 'Di paragraf ketiga dijelaskan 「あらってそのまま食べると、とてもあまくておいしかったです。」 (Ketika dicuci dan langsung dimakan, rasanya sangat manis dan lezat).',
       },
     ],
+    level: 'easy',
   },
 ];

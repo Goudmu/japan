@@ -22,6 +22,7 @@ export const VISUALS_NOUN_BODY: QuizVisualRaw[] = [
     fullJp: '②は耳です。',
     artiId: 'Nomor ② adalah telinga.',
     exp: 'Panah ① menunjuk mata (目/め), ② menunjuk telinga (耳/みみ), ③ menunjuk hidung (鼻/はな), dan ④ menunjuk mulut (口/くち).',
+    level: 'medium',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -44,6 +45,7 @@ export const VISUALS_NOUN_BODY: QuizVisualRaw[] = [
     fullJp: '昨日からお腹が痛いです。',
     artiId: 'Sejak kemarin perut saya sakit.',
     exp: 'Pada diagram tubuh, ① = 頭 (kepala), ② = 手 (tangan), ③ = お腹 (おなか = perut), dan ④ = 足 (kaki).',
+    level: 'medium',
   },
   {
     visualTag: 'Diagram Wajah (顔の図)',
@@ -65,6 +67,7 @@ export const VISUALS_NOUN_BODY: QuizVisualRaw[] = [
     fullJp: 'Bは鼻です。',
     artiId: 'B adalah hidung.',
     exp: 'Panah B menunjuk tepat ke hidung = 鼻 (はな). A menunjuk 目 (mata), C menunjuk 口 (mulut).',
+    level: 'medium',
   },
   {
     visualTag: 'Diagram Tubuh (体の図)',
@@ -86,6 +89,7 @@ export const VISUALS_NOUN_BODY: QuizVisualRaw[] = [
     fullJp: 'Aは頭です。',
     artiId: 'A adalah kepala.',
     exp: 'Huruf A menunjuk bagian kepala = 頭 (あたま). B menunjuk 手 (tangan) dan C menunjuk 足 (kaki).',
+    level: 'medium',
   },
   {
     visualTag: 'Kartu Klinik (病院の案内)',
@@ -108,5 +112,6 @@ export const VISUALS_NOUN_BODY: QuizVisualRaw[] = [
     fullJp: '歯が痛いですから、三階へ行きます。',
     artiId: 'Karena gigi sakit, saya pergi ke lantai tiga.',
     exp: 'Pada papan panduan klinik, 歯 (は = gigi / dokter gigi はいしゃ) berada di lantai 3かい = 三階 (さんがい).',
+    level: 'hard',
   },
 ];
