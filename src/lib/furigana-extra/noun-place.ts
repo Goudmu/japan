@@ -153,4 +153,6 @@ export const FURIGANA_NOUN_PLACE: Record<string, string> = {
   '過ぎました': 'すぎました',
   '二時過ぎ': 'にじすぎ',
   '選べます': 'えらべます',
+  '事務所': 'じむしょ',
+  '首都': 'しゅと',
 };

@@ -176,4 +176,6 @@ export const FURIGANA_NOUN_TIME: Record<string, string> = {
   '以下': 'いか',
   '過ぎると': 'すぎると',
   '追加': 'ついか',
+  '一昨日': 'おととい',
+  '明後日': 'あさって',
 };

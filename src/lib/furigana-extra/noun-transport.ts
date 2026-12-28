@@ -175,4 +175,7 @@ export const FURIGANA_NOUN_TRANSPORT: Record<string, string> = {
   '免許': 'めんきょ',
   '満タン': 'まんたん',
   '洗わなければ': 'あらわなければ',
+  '改札口': 'かいさつぐち',
+  '終点': 'しゅうてん',
+  '渋滞': 'じゅうたい',
 };

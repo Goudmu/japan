@@ -284,4 +284,6 @@ export const FURIGANA_NOUN_GENERAL: Record<string, string> = {
   '女性': 'じょせい',
   '聞き取り': 'ききとり',
   '挟みました': 'はさみました',
+  '成績': 'せいせき',
+  '規則': 'きそく',
 };

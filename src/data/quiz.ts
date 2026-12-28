@@ -1,7 +1,10 @@
 import {
   QUIZ_LEVEL_META,
+  type QuizArrangeTuple,
+  type QuizChoiceTuple,
   type QuizDifficultyLevel,
 } from './quiz-types';
+import { QUIZ_EXTRA_BY_TOPIC } from './quiz-extra';
 import {
   QUIZ_READINGS_BY_TOPIC,
   type QuizReadingParagraph,
@@ -27,6 +30,8 @@ import {
 
 export { QUIZ_LEVEL_META };
 export type {
+  QuizArrangeTuple,
+  QuizChoiceTuple,
   QuizDifficultyLevel,
   QuizDialogLine,
   QuizDialogRaw,
@@ -49,26 +54,6 @@ export type QuizQuestionType =
   | 'listening'
   | 'listening_v4';
 export type QuizTypeFilter = 'all' | QuizQuestionType;
-
-export type QuizChoiceTuple = [
-  promptHtml: string,
-  options: string[],
-  answerIdx: number,
-  fullJp: string,
-  artiId: string,
-  exp: string,
-  level: QuizDifficultyLevel,
-];
-
-export type QuizArrangeTuple =
-  | [artiId: string, tokens: string[], exp: string, level: QuizDifficultyLevel]
-  | [
-      artiId: string,
-      tokens: string[],
-      exp: string,
-      level: QuizDifficultyLevel,
-      altSentences: string[],
-    ];
 
 export interface QuizTopicGroupBase {
   id: string;
@@ -877,14 +862,20 @@ const RAW_QUIZ_TOPIC_GROUPS: QuizTopicGroupBase[] = [
 ];
 
 export const QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = RAW_QUIZ_TOPIC_GROUPS.map(
-  (group) => ({
-    ...group,
-    dialog: QUIZ_DIALOGS_BY_TOPIC[group.id] ?? [],
-    reading: QUIZ_READINGS_BY_TOPIC[group.id] ?? [],
-    image: QUIZ_VISUALS_BY_TOPIC[group.id] ?? [],
-    listening: QUIZ_LISTENING_BY_TOPIC[group.id] ?? [],
-    listeningV4: QUIZ_LISTENING_V4_BY_TOPIC[group.id] ?? [],
-  })
+  (group) => {
+    const extra = QUIZ_EXTRA_BY_TOPIC[group.id];
+    return {
+      ...group,
+      furigana: [...group.furigana, ...(extra?.furigana ?? [])],
+      grammar: [...group.grammar, ...(extra?.grammar ?? [])],
+      arrange: [...group.arrange, ...(extra?.arrange ?? [])],
+      dialog: QUIZ_DIALOGS_BY_TOPIC[group.id] ?? [],
+      reading: QUIZ_READINGS_BY_TOPIC[group.id] ?? [],
+      image: QUIZ_VISUALS_BY_TOPIC[group.id] ?? [],
+      listening: QUIZ_LISTENING_BY_TOPIC[group.id] ?? [],
+      listeningV4: QUIZ_LISTENING_V4_BY_TOPIC[group.id] ?? [],
+    };
+  }
 );
 
 export function buildQuestionsForTopic(

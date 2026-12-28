@@ -8,3 +8,29 @@ export const QUIZ_LEVEL_META: Record<
   medium: { label: 'Sedang (Medium)', short: 'Medium' },
   hard: { label: 'Sulit (Hard)', short: 'Hard' },
 };
+
+export type QuizChoiceTuple = [
+  promptHtml: string,
+  options: string[],
+  answerIdx: number,
+  fullJp: string,
+  artiId: string,
+  exp: string,
+  level: QuizDifficultyLevel,
+];
+
+export type QuizArrangeTuple =
+  | [artiId: string, tokens: string[], exp: string, level: QuizDifficultyLevel]
+  | [
+      artiId: string,
+      tokens: string[],
+      exp: string,
+      level: QuizDifficultyLevel,
+      altSentences: string[],
+    ];
+
+export interface QuizExtraGroupData {
+  furigana: QuizChoiceTuple[];
+  grammar: QuizChoiceTuple[];
+  arrange: QuizArrangeTuple[];
+}
