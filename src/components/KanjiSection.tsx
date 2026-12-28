@@ -30,11 +30,11 @@ interface KanjiSectionProps {
   speakJP: (text: string) => void;
 }
 
-function buildKanjiQuestion(pool: KanjiEntry[]): KanjiQuizState {
-  const safePool = pool.length > 0 ? pool : ALL_KANJI_LIST;
-  const target = safePool[Math.floor(Math.random() * safePool.length)];
+function buildKanjiQuestion(pool: KanjiEntry[]): KanjiQuizState | null {
+  if (pool.length === 0) return null;
+  const target = pool[Math.floor(Math.random() * pool.length)];
   const distractorPool = (
-    safePool.length >= 4 ? safePool : ALL_KANJI_LIST
+    pool.length >= 4 ? pool : ALL_KANJI_LIST
   ).filter((x) => x.k !== target.k);
   const options = shuffleArray([
     target,
@@ -62,6 +62,7 @@ export default function KanjiSection({
   const [cardFlipped, setCardFlipped] = useState(false);
 
   // Quiz state
+  const [excludeMastered, setExcludeMastered] = useState(false);
   const [quizType, setQuizType] = useState<KanjiQuizType>('meaning');
   const [quizScore, setQuizScore] = useState(0);
   const [quizTotal, setQuizTotal] = useState(0);
@@ -86,6 +87,19 @@ export default function KanjiSection({
     if (category === 'all') return ALL_KANJI_LIST;
     return ALL_KANJI_LIST.filter((item) => item.groupId === category);
   }, [category]);
+
+  const getPracticePool = useCallback(
+    (list: KanjiEntry[], hideMastered: boolean) => {
+      if (!hideMastered) return list;
+      return list.filter((item) => !kanjiMastered.has(item.k));
+    },
+    [kanjiMastered]
+  );
+
+  const practiceList = useMemo(
+    () => getPracticePool(filteredList, excludeMastered),
+    [getPracticePool, filteredList, excludeMastered]
+  );
 
   const speakKanji = useCallback(
     (kanjiObj: KanjiEntry) => {
@@ -132,13 +146,14 @@ export default function KanjiSection({
       nextCat === 'all'
         ? ALL_KANJI_LIST
         : ALL_KANJI_LIST.filter((item) => item.groupId === nextCat);
+    const nextPracticePool = getPracticePool(nextList, excludeMastered);
 
     if (viewMode === 'quiz') {
       clearQuizTimer();
-      setQuizQuestion(buildKanjiQuestion(nextList));
+      setQuizQuestion(buildKanjiQuestion(nextPracticePool));
     }
     if (viewMode === 'write') {
-      rebuildWritePool(nextList, writeOrder);
+      rebuildWritePool(nextPracticePool, writeOrder);
     }
   };
 
@@ -146,15 +161,62 @@ export default function KanjiSection({
     setViewMode(mode);
     if (mode === 'quiz') {
       clearQuizTimer();
-      setQuizQuestion(buildKanjiQuestion(filteredList));
+      setQuizQuestion(buildKanjiQuestion(practiceList));
     }
     if (mode === 'write') {
-      rebuildWritePool(filteredList, writeOrder);
+      rebuildWritePool(practiceList, writeOrder);
     }
   };
 
+  const handleToggleExcludeMastered = () => {
+    const next = !excludeMastered;
+    setExcludeMastered(next);
+    const nextPool = getPracticePool(filteredList, next);
+    if (viewMode === 'quiz') {
+      clearQuizTimer();
+      setQuizQuestion(buildKanjiQuestion(nextPool));
+    }
+    if (viewMode === 'write') {
+      rebuildWritePool(nextPool, writeOrder);
+    }
+  };
+
+  const navigateWrite = (direction: 'prev' | 'next' | 'random') => {
+    if (writePool.length === 0) return;
+    const currentItem = writePool[writePos];
+    if (excludeMastered && currentItem && kanjiMastered.has(currentItem.k)) {
+      const remaining = writePool.filter((item) => !kanjiMastered.has(item.k));
+      setWritePool(remaining);
+      if (remaining.length === 0) {
+        setWritePos(0);
+      } else if (direction === 'prev') {
+        setWritePos((writePos - 1 + remaining.length) % remaining.length);
+      } else if (direction === 'random') {
+        setWritePos(Math.floor(Math.random() * remaining.length));
+      } else {
+        setWritePos(writePos % remaining.length);
+      }
+      resetWritingItemState();
+      return;
+    }
+
+    if (direction === 'prev') {
+      setWritePos((p) => (p - 1 + writePool.length) % writePool.length);
+    } else if (direction === 'next') {
+      setWritePos((p) => (p + 1) % writePool.length);
+    } else {
+      if (writePool.length <= 1) return;
+      let nextPos = writePos;
+      while (nextPos === writePos) {
+        nextPos = Math.floor(Math.random() * writePool.length);
+      }
+      setWritePos(nextPos);
+    }
+    resetWritingItemState();
+  };
+
   // Current writing item
-  const currentWritingKanji = writePool[writePos] ?? ALL_KANJI_LIST[0];
+  const currentWritingKanji = writePool[writePos] ?? null;
 
   // Canvas drawing
   const redrawCanvas = useCallback(() => {
@@ -306,6 +368,7 @@ export default function KanjiSection({
   };
 
   const handleCheckWriting = () => {
+    if (!currentWritingKanji) return;
     setRevealed(true);
     setShowShadow(true);
     speakKanji(currentWritingKanji);
@@ -325,7 +388,7 @@ export default function KanjiSection({
     speakKanji(target);
     clearQuizTimer();
     quizTimerRef.current = setTimeout(() => {
-      setQuizQuestion(buildKanjiQuestion(filteredList));
+      setQuizQuestion(buildKanjiQuestion(practiceList));
     }, 1200);
   };
 
@@ -360,7 +423,9 @@ export default function KanjiSection({
     filteredList.length > 0 ? cardIdx % filteredList.length : 0;
   const currentCard = filteredList[safeCardIdx] ?? ALL_KANJI_LIST[0];
   const isCurrentCardMastered = kanjiMastered.has(currentCard.k);
-  const isCurrentWritingMastered = kanjiMastered.has(currentWritingKanji.k);
+  const isCurrentWritingMastered = currentWritingKanji
+    ? kanjiMastered.has(currentWritingKanji.k)
+    : false;
 
   const categoryPills = useMemo(
     () => [
@@ -710,39 +775,54 @@ export default function KanjiSection({
       )}
 
       {/* VIEW 3: QUICK KANJI QUIZ */}
-      {viewMode === 'quiz' && quizQuestion && (
+      {viewMode === 'quiz' && (
         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-xl mx-auto text-center">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-6">
-            <div className="inline-flex bg-slate-100 p-1 rounded-xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex bg-slate-100 p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuizType('meaning');
+                    clearQuizTimer();
+                    setQuizQuestion(buildKanjiQuestion(practiceList));
+                  }}
+                  className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
+                    quizType === 'meaning'
+                      ? 'bg-white text-sakura-600 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Tebak Arti
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuizType('reading');
+                    clearQuizTimer();
+                    setQuizQuestion(buildKanjiQuestion(practiceList));
+                  }}
+                  className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
+                    quizType === 'reading'
+                      ? 'bg-white text-sakura-600 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Tebak Bacaan
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => {
-                  setQuizType('meaning');
-                  clearQuizTimer();
-                  setQuizQuestion(buildKanjiQuestion(filteredList));
-                }}
-                className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
-                  quizType === 'meaning'
-                    ? 'bg-white text-sakura-600 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                onClick={handleToggleExcludeMastered}
+                title="Jangan munculkan kanji yang sudah ditandai hafal"
+                className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  excludeMastered
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                Tebak Arti
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuizType('reading');
-                  clearQuizTimer();
-                  setQuizQuestion(buildKanjiQuestion(filteredList));
-                }}
-                className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
-                  quizType === 'reading'
-                    ? 'bg-white text-sakura-600 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Tebak Bacaan
+                <span>{excludeMastered ? '✓' : '☆'}</span>
+                <span>Lewati Hafal: {excludeMastered ? 'ON' : 'OFF'}</span>
               </button>
             </div>
             <span className="font-bold text-slate-700 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
@@ -750,6 +830,30 @@ export default function KanjiSection({
               <span>{quizTotal}</span>
             </span>
           </div>
+
+          {!quizQuestion ? (
+            <div className="py-6 space-y-4">
+              <div className="text-5xl">🎉</div>
+              <div className="space-y-1.5">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  Semua Kanji Sudah Hafal!
+                </h3>
+                <p className="text-sm text-slate-600 max-w-md mx-auto">
+                  Seluruh {filteredList.length} kanji pada kelompok ini sudah
+                  ditandai hafal. Pilih kelompok lain atau matikan opsi
+                  &ldquo;Lewati Hafal&rdquo; jika ingin tetap berlatih.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleToggleExcludeMastered}
+                className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer"
+              >
+                Tampilkan Semua Kanji
+              </button>
+            </div>
+          ) : (
+            <>
 
           <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-semibold mb-2">
             {quizQuestion.target.groupTitle}
@@ -818,6 +922,8 @@ export default function KanjiSection({
             {quizQuestion.isCorrect === false &&
               `✗ Jawaban benar: ${quizQuestion.target.k} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})`}
           </div>
+            </>
+          )}
         </div>
       )}
 
@@ -850,13 +956,26 @@ export default function KanjiSection({
               </select>
             </div>
 
-            <div className="flex items-center gap-2 self-start sm:self-end">
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-end">
+              <button
+                type="button"
+                onClick={handleToggleExcludeMastered}
+                title="Jangan munculkan kanji yang sudah ditandai hafal"
+                className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  excludeMastered
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                <span>{excludeMastered ? '✓' : '☆'}</span>
+                <span>Lewati Hafal: {excludeMastered ? 'ON' : 'OFF'}</span>
+              </button>
               <div className="inline-flex bg-slate-100 p-1 rounded-xl">
                 <button
                   type="button"
                   onClick={() => {
                     setWriteOrder('random');
-                    rebuildWritePool(filteredList, 'random');
+                    rebuildWritePool(practiceList, 'random');
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     writeOrder === 'random'
@@ -870,7 +989,7 @@ export default function KanjiSection({
                   type="button"
                   onClick={() => {
                     setWriteOrder('sequential');
-                    rebuildWritePool(filteredList, 'sequential');
+                    rebuildWritePool(practiceList, 'sequential');
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     writeOrder === 'sequential'
@@ -882,11 +1001,34 @@ export default function KanjiSection({
                 </button>
               </div>
               <span className="text-xs font-bold text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
-                {writePos + 1} / {writePool.length}
+                {writePool.length > 0 ? writePos + 1 : 0} / {writePool.length}
               </span>
             </div>
           </div>
 
+          {!currentWritingKanji ? (
+            <div className="py-8 text-center space-y-4">
+              <div className="text-5xl">🎉</div>
+              <div className="space-y-1.5">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  Semua Kanji Sudah Hafal!
+                </h3>
+                <p className="text-sm text-slate-600 max-w-md mx-auto">
+                  Seluruh {filteredList.length} kanji pada kelompok ini sudah
+                  ditandai hafal. Pilih kelompok lain atau matikan opsi
+                  &ldquo;Lewati Hafal&rdquo; untuk tetap berlatih menulis.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleToggleExcludeMastered}
+                className="px-5 py-2.5 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer"
+              >
+                Tampilkan Semua Kanji
+              </button>
+            </div>
+          ) : (
+            <>
           {/* Prompt Clue Card */}
           <div className="rounded-2xl bg-indigojp-50/60 border border-indigojp-100 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
@@ -1041,42 +1183,28 @@ export default function KanjiSection({
           <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100">
             <button
               type="button"
-              onClick={() => {
-                setWritePos(
-                  (p) => (p - 1 + writePool.length) % writePool.length
-                );
-                resetWritingItemState();
-              }}
+              onClick={() => navigateWrite('prev')}
               className="py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
             >
               ← Sebelumnya
             </button>
             <button
               type="button"
-              onClick={() => {
-                if (writePool.length <= 1) return;
-                let nextPos = writePos;
-                while (nextPos === writePos) {
-                  nextPos = Math.floor(Math.random() * writePool.length);
-                }
-                setWritePos(nextPos);
-                resetWritingItemState();
-              }}
+              onClick={() => navigateWrite('random')}
               className="py-2.5 px-3 rounded-xl bg-indigojp-50 hover:bg-indigojp-100 border border-indigojp-200 text-indigojp-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
             >
               🔀 Kanji Acak
             </button>
             <button
               type="button"
-              onClick={() => {
-                setWritePos((p) => (p + 1) % writePool.length);
-                resetWritingItemState();
-              }}
+              onClick={() => navigateWrite('next')}
               className="py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
             >
               Berikutnya →
             </button>
           </div>
+            </>
+          )}
         </div>
       )}
     </section>
