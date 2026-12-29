@@ -271,8 +271,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
   grammar: [
     // --- MEDIUM (15) ---
     [
-      'あめ が ふって いる ので、ながぐつ を （　　） でかけます。',
-      ['はいて', 'きて', 'かぶって', 'かけて'],
+      '雨が降っているので、長靴を（　　）出かけます。',
+      ['履いて', '着て', 'かぶって', 'かけて'],
       0,
       '雨が降っているので、長靴を履いて出かけます。',
       'Karena sedang hujan, saya pergi keluar memakai sepatu bot hujan.',
@@ -280,8 +280,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この セーター は とても すてき です から、いちど （　　）。',
-      ['きてあります', 'きてみます', 'きておきます', 'きてしまいます'],
+      'このセーターはとても素敵ですから、一度（　　）。',
+      ['着てあります', '着てみます', '着ておきます', '着てしまいます'],
       1,
       'このセーターはとても素敵ですから、一度着てみます。',
       'Karena sweter ini sangat bagus, saya akan mencoba memakainya sekali.',
@@ -289,7 +289,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この ズボン は なが （　　） から、もう すこし みじかい の が ほしい です。',
+      'このズボンは長（　　）から、もう少し短いのがほしいです。',
       ['やすい', 'にくい', 'すぎる', 'みたい'],
       2,
       'このズボンは長すぎるから、もう少し短いのがほしいです。',
@@ -298,7 +298,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この そうじき は かるくて、とても つかい （　　） です。',
+      'この掃除機は軽くて、とても使い（　　）です。',
       ['かた', 'たい', 'ほしい', 'やすい'],
       3,
       'この掃除機は軽くて、とても使いやすいです。',
@@ -307,7 +307,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'へや が あかるい です から、でんき を （　　）。',
+      '部屋が明るいですから、電気を（　　）。',
       ['つけなくてもいいです', 'つけてはいけません', 'つけなければなりません', 'つけたほうがいいです'],
       0,
       '部屋が明るいですから、電気をつけなくてもいいです。',
@@ -316,8 +316,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'その ガラス の コップ に は あつい おゆ を （　　）。',
-      ['いれてもいいです', 'いれてはいけません', 'いれなくてもいいです', 'いれたことがあります'],
+      'そのガラスのコップには熱いお湯を（　　）。',
+      ['入れてもいいです', '入れてはいけません', '入れなくてもいいです', '入れたことがあります'],
       1,
       'そのガラスのコップには熱いお湯を入れてはいけません。',
       'Tidak boleh menuangkan air panas ke dalam gelas kaca itu.',
@@ -325,8 +325,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'らいしゅう の げつようび まで に、かりた ほん を （　　）。',
-      ['かえさなくてもいいです', 'かえしてはいけません', 'かえさなければなりません', 'かえしてもいいです'],
+      '来週の月曜日までに、借りた本を（　　）。',
+      ['返さなくてもいいです', '返してはいけません', '返さなければなりません', '返してもいいです'],
       2,
       '来週の月曜日までに、借りた本を返さなければなりません。',
       'Harus mengembalikan buku yang dipinjam paling lambat Senin depan.',
@@ -334,8 +334,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'ちょっと さむい の です が、まど を （　　）。',
-      ['しめなければなりません', 'しめてはいけません', 'しめなくてもいいですか', 'しめてもいいですか'],
+      'ちょっと寒いのですが、窓を（　　）。',
+      ['閉めなければなりません', '閉めてはいけません', '閉めなくてもいいですか', '閉めてもいいですか'],
       3,
       'ちょっと寒いのですが、窓を閉めてもいいですか。',
       'Agak dingin nih, bolehkah saya menutup jendelanya?',
@@ -343,8 +343,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'こんや は とても さむく なる そう です から、あつい コート を （　　）。',
-      ['きたほうがいいです', 'こないほうがいいです', 'きなくてもいいです', 'きてはいけません'],
+      '今夜はとても寒くなるそうですから、厚いコートを（　　）。',
+      ['着たほうがいいです', '着ないほうがいいです', '着なくてもいいです', '着てはいけません'],
       0,
       '今夜はとても寒くなるそうですから、厚いコートを着たほうがいいです。',
       'Katanya malam ini akan menjadi sangat dingin, jadi sebaiknya memakai mantel tebal.',
@@ -352,8 +352,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この みせ の とけい の なか で、これ が （　　） やすい です。',
-      ['もっと', 'いちばん', 'とても', 'すこし'],
+      'この店の時計の中で、これが（　　）安いです。',
+      ['もっと', '一番', 'とても', '少し'],
       1,
       'この店の時計の中で、これが一番安いです。',
       'Di antara jam di toko ini, ini yang paling murah.',
@@ -361,7 +361,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'にちようび は ふとん を ほしたり、へや を そうじ （　　） しました。',
+      '日曜日は布団を干したり、部屋を掃除（　　）しました。',
       ['して', 'する', 'したり', 'した'],
       2,
       '日曜日は布団を干したり、部屋を掃除したりしました。',
@@ -370,7 +370,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'リモコン の でんち が ない （　　）、テレビ が つきません。',
+      'リモコンの電池がない（　　）、テレビがつきません。',
       ['のに', 'けれど', 'まで', 'ので'],
       3,
       'リモコンの電池がないので、テレビがつきません。',
@@ -379,7 +379,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'あね は いつも おしゃれ な めがね を （　　） います。',
+      '姉はいつもおしゃれな眼鏡を（　　）います。',
       ['かけて', 'はいて', 'かぶって', 'きて'],
       0,
       '姉はいつもおしゃれな眼鏡をかけています。',
@@ -388,7 +388,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'あおい ぼうし を （　　） いる ひと が やまださん です。',
+      '青い帽子を（　　）いる人が山田さんです。',
       ['はいて', 'かぶって', 'かけて', 'きて'],
       1,
       '青い帽子をかぶっている人が山田さんです。',
@@ -397,7 +397,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この くつ は とても きれい な いろ です （　　）、ちょっと おもい です。',
+      'この靴はとてもきれいな色です（　　）、ちょっと重いです。',
       ['から', 'ので', 'けれど', 'ため'],
       2,
       'この靴はとてもきれいな色ですけれど、ちょっと重いです。',
@@ -408,7 +408,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
 
     // --- HARD (14) ---
     [
-      'おきゃくさま が くる ので、テーブル に おさら が きれいに ならべて （　　）。',
+      'お客様が来るので、テーブルにお皿がきれいに並べて（　　）。',
       ['います', 'おきます', 'みます', 'あります'],
       3,
       'お客様が来るので、テーブルにお皿がきれいに並べてあります。',
@@ -417,7 +417,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'あした はやく でかける ので、こんや の うち に にもつ を つめて （　　）。',
+      '明日早く出かけるので、今夜のうちに荷物を詰めて（　　）。',
       ['おきます', 'あります', 'しまいます', 'きます'],
       0,
       '明日早く出かけるので、今夜のうちに荷物を詰めておきます。',
@@ -426,7 +426,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'たいせつ な コーヒーカップ を おとして、わって （　　）。',
+      '大切なコーヒーカップを落として、割って（　　）。',
       ['おきました', 'しまいました', 'みました', 'ありました'],
       1,
       '大切なコーヒーカップを落として、割ってしまいました。',
@@ -435,7 +435,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'かぎ が みつかりません。かいしゃ の つくえ に わすれた （　　）。',
+      '鍵が見つかりません。会社の机に忘れた（　　）。',
       ['ことがあります', 'つもりです', 'かもしれません', 'ほうがいいです'],
       2,
       '鍵が見つかりません。会社の机に忘れたかもしれません。',
@@ -444,7 +444,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'おもい かぐ を はこぶ とき、ともだち が てつだって （　　）。',
+      '重い家具を運ぶとき、友達が手伝って（　　）。',
       ['あげました', 'もらいました', 'おきました', 'くれました'],
       3,
       '重い家具を運ぶとき、友達が手伝ってくれました。',
@@ -453,7 +453,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'きもの の きかた が わからなかった ので、はは に おしえて （　　）。',
+      '着物の着方がわからなかったので、母に教えて（　　）。',
       ['もらいました', 'くれました', 'あげました', 'しまいました'],
       0,
       '着物の着方がわからなかったので、母に教えてもらいました。',
@@ -462,7 +462,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'この ボールペン は ほそすぎて、ちょっと かき （　　） です。',
+      'このボールペンは細すぎて、ちょっと書き（　　）です。',
       ['やすい', 'にくい', 'たい', 'ほしい'],
       1,
       'このボールペンは細すぎて、ちょっと書きにくいです。',
@@ -471,7 +471,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'あかい かさ と あおい かさ と まよいました が、あおい ほう （　　） しました。',
+      '赤い傘と青い傘と迷いましたが、青い方（　　）しました。',
       ['を', 'で', 'に', 'が'],
       2,
       '赤い傘と青い傘と迷いましたが、青い方にしました。',
@@ -480,7 +480,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'あめ が やんだ ので、かさ を ささ （　　） うち へ かえりました。',
+      '雨がやんだので、傘をささ（　　）家へ帰りました。',
       ['なくて', 'ないて', 'ずにで', 'ないで'],
       3,
       '雨がやんだので、傘をささないで家へ帰りました。',
@@ -489,7 +489,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'たかい とけい を かった （　　）、すぐ に こわれて しまいました。',
+      '高い時計を買った（　　）、すぐに壊れてしまいました。',
       ['のに', 'ので', 'から', 'ため'],
       0,
       '高い時計を買ったのに、すぐに壊れてしまいました。',
@@ -498,8 +498,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'あ、まど が （　　） います よ。さむく ない です か。',
-      ['あけて', 'あいて', 'しめて', 'けして'],
+      'あ、窓が（　　）いますよ。寒くないですか。',
+      ['開けて', '開いて', '閉めて', '消して'],
       1,
       'あ、窓が開いていますよ。寒くないですか。',
       'Eh, jendelanya terbuka lho. Apakah tidak dingin?',
@@ -507,7 +507,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'ふゆ の ようふく を あらう （　　） は、とても たいへん です。',
+      '冬の洋服を洗う（　　）は、とても大変です。',
       ['とき', 'ところ', 'の', 'もの'],
       2,
       '冬の洋服を洗うのは、とても大変です。',
@@ -516,8 +516,8 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'その ふうとう に きって を （　　）、ゆうびんきょく へ もって いって ください。',
-      ['はると', 'はるなら', 'はるば', 'はったら'],
+      'その封筒に切手を（　　）、郵便局へ持って行ってください。',
+      ['貼ると', '貼るなら', '貼るば', '貼ったら'],
       3,
       'その封筒に切手を貼ったら、郵便局へ持って行ってください。',
       'Setelah menempelkan prangko di amplop itu, tolong bawa ke kantor pos.',
@@ -525,7 +525,7 @@ export const QUIZ_EXTRA_NOUN_THINGS: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'あめ が ふって きた とき、となり の ひと が かさ を かして （　　）。',
+      '雨が降ってきたとき、隣の人が傘を貸して（　　）。',
       ['くれました', 'もらいました', 'あげました', 'かりました'],
       0,
       '雨が降ってきたとき、隣の人が傘を貸してくれました。',

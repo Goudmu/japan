@@ -269,7 +269,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
   grammar: [
     // 15 medium
     [
-      'この みちを まっすぐ いく（　　）、えきが みえます。',
+      'この道を真っ直ぐ行く（　　）、駅が見えます。',
       ['と', 'を', 'に', 'で'],
       0,
       'この道を真っ直ぐ行くと、駅が見えます。',
@@ -278,8 +278,8 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'ちかてつに のる（　　）、きっぷを かわなければ なりません。',
-      ['あとで', 'まえに', 'ながら', 'から'],
+      '地下鉄に乗る（　　）、切符を買わなければなりません。',
+      ['後で', '前に', 'ながら', 'から'],
       1,
       '地下鉄に乗る前に、切符を買わなければなりません。',
       'Sebelum naik kereta bawah tanah, harus membeli tiket.',
@@ -287,7 +287,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'しんかんせんは ひこうき（　　）あんぜんだと おもいます。',
+      '新幹線は飛行機（　　）安全だと思います。',
       ['から', 'まで', 'より', 'ほど'],
       2,
       '新幹線は飛行機より安全だと思います。',
@@ -296,7 +296,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'のりもの（　　）なかで でんしゃが いちばん べんりです。',
+      '乗り物（　　）中で電車が一番便利です。',
       ['に', 'で', 'を', 'の'],
       3,
       '乗り物の中で電車が一番便利です。',
@@ -305,7 +305,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'ここで じてんしゃを とめて（　　）いいですか。',
+      'ここで自転車を止めて（　　）いいですか。',
       ['も', 'は', 'が', 'を'],
       0,
       'ここで自転車を止めてもいいですか。',
@@ -314,7 +314,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'でんしゃを おりた（　　）、ひがしぐちから でて ください。',
+      '電車を降りた（　　）、東口から出てください。',
       ['まえに', 'あとで', 'ながら', 'より'],
       1,
       '電車を降りたあとで、東口から出てください。',
@@ -323,7 +323,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'おんがくを きき（　　）、えきまで あるきます。',
+      '音楽を聞き（　　）、駅まで歩きます。',
       ['てから', 'まえに', 'ながら', 'あとで'],
       2,
       '音楽を聞きながら、駅まで歩きます。',
@@ -332,7 +332,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'ちずを みない（　　）えきへ いきました。',
+      '地図を見ない（　　）駅へ行きました。',
       ['に', 'を', 'へ', 'で'],
       3,
       '地図を見ないで駅へ行きました。',
@@ -341,7 +341,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'あしたは ひこうきが はやい（　　）、ろくじに おきます。',
+      '明日は飛行機が早い（　　）、六時に起きます。',
       ['ので', 'のに', 'より', 'まで'],
       0,
       '明日は飛行機が早いので、六時に起きます。',
@@ -350,7 +350,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この バスは やすい（　　）、じかんが かかります。',
+      'このバスは安い（　　）、時間がかかります。',
       ['から', 'けれど', 'まで', 'より'],
       1,
       'このバスは安いけれど、時間がかかります。',
@@ -359,7 +359,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'いえから かいしゃ（　　）じてんしゃで にじゅっぷんです。',
+      '家から会社（　　）自転車で二十分です。',
       ['から', 'より', 'まで', 'ほど'],
       2,
       '家から会社まで自転車で二十分です。',
@@ -368,7 +368,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'しんかんせんに のった（　　）が あります。',
+      '新幹線に乗った（　　）があります。',
       ['もの', 'とき', 'ほう', 'こと'],
       3,
       '新幹線に乗ったことがあります。',
@@ -377,7 +377,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'みちが こんで いるから、ちかてつで いった（　　）いいです。',
+      '道が込んでいるから、地下鉄で行った（　　）いいです。',
       ['ほうが', 'ことが', 'のが', 'ときが'],
       0,
       '道が込んでいるから、地下鉄で行ったほうがいいです。',
@@ -386,7 +386,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この えきは あたらしくて、とても つかい（　　）です。',
+      'この駅は新しくて、とても使い（　　）です。',
       ['たく', 'やすい', 'ながら', 'すぎる'],
       1,
       'この駅は新しくて、とても使いやすいです。',
@@ -395,7 +395,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この ちずは じが ちいさくて、とても み（　　）です。',
+      'この地図は字が小さくて、とても見（　　）です。',
       ['ながら', 'やすい', 'にくい', 'すぎる'],
       2,
       'この地図は字が小さくて、とても見にくいです。',
@@ -405,7 +405,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
     ],
     // 14 hard
     [
-      'あかい しんごうの とき、みちを わたって（　　）。',
+      '赤い信号の時、道を渡って（　　）。',
       ['もいいです', 'ください', 'います', 'はいけません'],
       3,
       '赤い信号の時、道を渡ってはいけません。',
@@ -414,7 +414,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'くるまを うんてんする まえに、めんきょを もた（　　）なりません。',
+      '車を運転する前に、免許を持た（　　）なりません。',
       ['なければ', 'なくても', 'ないで', 'ては'],
       0,
       '車を運転する前に、免許を持たなければなりません。',
@@ -423,7 +423,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'ていきけんが ありますから、まいにち きっぷを かわ（　　）いいです。',
+      '定期券がありますから、毎日切符を買わ（　　）いいです。',
       ['なければ', 'なくても', 'ては', 'ないで'],
       1,
       '定期券がありますから、毎日切符を買わなくてもいいです。',
@@ -432,7 +432,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'きょうは たいふうが くるので、ひこうきが おくれる（　　）。',
+      '今日は台風が来るので、飛行機が遅れる（　　）。',
       ['ことが できます', 'ほうが いいです', 'かもしれません', 'ては いけません'],
       2,
       '今日は台風が来るので、飛行機が遅れるかもしれません。',
@@ -441,7 +441,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'つぎの えきで きゅうこうに のりかえて（　　）、しゅうてんまで いきます。',
+      '次の駅で急行に乗り換えて（　　）、終点まで行きます。',
       ['まえに', 'ながら', 'あとで', 'から'],
       3,
       '次の駅で急行に乗り換えてから、終点まで行きます。',
@@ -450,7 +450,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'うしろを みないで うんてんして（　　）いけません。',
+      '後ろを見ないで運転して（　　）いけません。',
       ['は', 'も', 'が', 'を'],
       0,
       '後ろを見ないで運転してはいけません。',
@@ -459,7 +459,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'にほんの ちかてつは じかんに せいかくだ（　　）おもいます。',
+      '日本の地下鉄は時間に正確だ（　　）思います。',
       ['を', 'と', 'に', 'で'],
       1,
       '日本の地下鉄は時間に正確だと思います。',
@@ -468,7 +468,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'ふたつめの かどを ひだりへ まがる（　　）、みぎがわに こうばんが あります。',
+      '二つ目の角を左へ曲がる（　　）、右側に交番があります。',
       ['に', 'を', 'と', 'で'],
       2,
       '二つ目の角を左へ曲がると、右側に交番があります。',
@@ -477,7 +477,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'にほんごで えきいんさんに みちを きく（　　）できます。',
+      '日本語で駅員さんに道を聞く（　　）できます。',
       ['ものが', 'ほうが', 'ときが', 'ことが'],
       3,
       '日本語で駅員さんに道を聞くことができます。',
@@ -486,7 +486,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'じゅうたいが ひどい（　　）、よていの じかんに まにあいませんでした。',
+      '渋滞がひどい（　　）、予定の時間に間に合いませんでした。',
       ['ので', 'のに', 'けれど', 'ながら'],
       0,
       '渋滞がひどいので、予定の時間に間に合いませんでした。',
@@ -495,7 +495,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'しゅうまつは でんしゃに のったり、ふねに のったり（　　）。',
+      '週末は電車に乗ったり、船に乗ったり（　　）。',
       ['あります', 'します', 'います', 'なります'],
       1,
       '週末は電車に乗ったり、船に乗ったりします。',
@@ -504,7 +504,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'らいねん、しんかんせんで きょうとへ りょこうする（　　）です。',
+      '来年、新幹線で京都へ旅行する（　　）です。',
       ['ほう', 'こと', 'つもり', 'あと'],
       2,
       '来年、新幹線で京都へ旅行するつもりです。',
@@ -513,7 +513,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'いそいで いた（　　）、かいさつぐちに かさを わすれて しまいました。',
+      '急いでいた（　　）、改札口に傘を忘れてしまいました。',
       ['より', 'まで', 'ながら', 'から'],
       3,
       '急いでいたから、改札口に傘を忘れてしまいました。',
@@ -522,7 +522,7 @@ export const QUIZ_EXTRA_NOUN_TRANSPORT: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'にもつが おもい とき、タクシーを よんだ（　　）らくです。',
+      '荷物が重い時、タクシーを呼んだ（　　）楽です。',
       ['ほうが', 'ことが', 'のが', 'ものが'],
       0,
       '荷物が重い時、タクシーを呼んだほうが楽です。',

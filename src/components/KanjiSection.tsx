@@ -33,13 +33,23 @@ interface KanjiSectionProps {
 function buildKanjiQuestion(pool: KanjiEntry[]): KanjiQuizState | null {
   if (pool.length === 0) return null;
   const target = pool[Math.floor(Math.random() * pool.length)];
-  const distractorPool = (
-    pool.length >= 4 ? pool : ALL_KANJI_LIST
-  ).filter((x) => x.k !== target.k);
-  const options = shuffleArray([
-    target,
-    ...shuffleArray(distractorPool).slice(0, 3),
-  ]);
+  const source = pool.length >= 4 ? pool : ALL_KANJI_LIST;
+  const usedReadings = new Set<string>([target.reading]);
+  const usedArtis = new Set<string>([target.arti]);
+  const distractors: KanjiEntry[] = [];
+
+  for (const candidate of shuffleArray(source)) {
+    if (candidate.k === target.k) continue;
+    if (usedReadings.has(candidate.reading) || usedArtis.has(candidate.arti)) {
+      continue;
+    }
+    usedReadings.add(candidate.reading);
+    usedArtis.add(candidate.arti);
+    distractors.push(candidate);
+    if (distractors.length === 3) break;
+  }
+
+  const options = shuffleArray([target, ...distractors]);
   return {
     target,
     options,
@@ -231,27 +241,38 @@ export default function KanjiSection({
 
     ctx.clearRect(0, 0, w, h);
 
-    // Guide crosshair
+    // Guide lines (4-column + horizontal midline for full words)
     ctx.save();
     ctx.strokeStyle = '#cbd5e1';
     ctx.lineWidth = Math.max(1, dpr);
     ctx.setLineDash([6 * dpr, 6 * dpr]);
     ctx.beginPath();
-    ctx.moveTo(w / 2, 0);
-    ctx.lineTo(w / 2, h);
     ctx.moveTo(0, h / 2);
     ctx.lineTo(w, h / 2);
+    for (let i = 1; i <= 3; i++) {
+      const x = (w * i) / 4;
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+    }
     ctx.stroke();
     ctx.restore();
 
-    // Reference shadow
+    // Auto-sized reference shadow for full kanji / word
     if (showShadow && currentWritingKanji) {
+      const shadowText = currentWritingKanji.word;
       ctx.save();
       ctx.fillStyle = 'rgba(225, 29, 72, 0.24)';
-      ctx.font = `700 ${Math.round(w * 0.72)}px "Noto Sans JP", sans-serif`;
+      let fontSize = Math.round(h * 0.62);
+      ctx.font = `700 ${fontSize}px "Noto Sans JP", sans-serif`;
+      const maxWidth = w * 0.88;
+      const measured = ctx.measureText(shadowText).width;
+      if (measured > maxWidth && measured > 0) {
+        fontSize = Math.max(24, Math.floor(fontSize * (maxWidth / measured)));
+        ctx.font = `700 ${fontSize}px "Noto Sans JP", sans-serif`;
+      }
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(currentWritingKanji.k, w / 2, h / 2 + h * 0.03);
+      ctx.fillText(shadowText, w / 2, h / 2 + h * 0.03);
       ctx.restore();
     }
 
@@ -264,7 +285,7 @@ export default function KanjiSection({
     ctx.strokeStyle = '#0f172a';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(5, w * 0.028);
+    ctx.lineWidth = Math.max(4, Math.min(w, h) * 0.024);
 
     allStrokes.forEach((stroke) => {
       if (!stroke || stroke.length === 0) return;
@@ -406,6 +427,8 @@ export default function KanjiSection({
         filteredItems: group.items.filter((item) => {
           if (!q) return true;
           return (
+            item.word.includes(q) ||
+            item.reading.toLowerCase().includes(q) ||
             item.k.includes(q) ||
             item.on.toLowerCase().includes(q) ||
             item.kun.toLowerCase().includes(q) ||
@@ -453,8 +476,8 @@ export default function KanjiSection({
               Daftar &amp; Latihan Kanji JLPT N5
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
-              Pelajari bacaan Onyomi, Kunyomi, arti, dan tandai kanji yang sudah
-              kamu kuasai.
+              Pelajari kata utuh berkanji, cara baca, Onyomi, Kunyomi, arti, dan
+              tandai yang sudah kamu kuasai.
             </p>
           </div>
 
@@ -507,7 +530,7 @@ export default function KanjiSection({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari kanji, onyomi, kunyomi, arti..."
+                placeholder="Cari kata, kanji, bacaan, arti..."
                 className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sakura-500/30 focus:border-sakura-500"
               />
               <span className="absolute left-3 top-2.5 text-slate-400 text-sm">
@@ -575,6 +598,15 @@ export default function KanjiSection({
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
                     {group.filteredItems.map((item) => {
                       const mastered = kanjiMastered.has(item.k);
+                      const wordLen = item.word.length;
+                      const wordSizeClass =
+                        wordLen === 1
+                          ? 'text-3xl'
+                          : wordLen === 2
+                            ? 'text-2xl'
+                            : wordLen === 3
+                              ? 'text-lg'
+                              : 'text-base';
                       return (
                         <div
                           key={item.k}
@@ -594,9 +626,9 @@ export default function KanjiSection({
                               })
                             }
                             title="Dengar pelafalan"
-                            className="w-14 h-14 shrink-0 rounded-xl bg-white border border-slate-200 hover:border-sakura-300 flex items-center justify-center font-jp text-3xl font-bold text-slate-900 shadow-2xs transition-colors cursor-pointer"
+                            className={`min-w-16 h-14 px-2.5 shrink-0 rounded-xl bg-white border border-slate-200 hover:border-sakura-300 flex items-center justify-center font-jp ${wordSizeClass} font-bold text-slate-900 shadow-2xs transition-colors cursor-pointer whitespace-nowrap`}
                           >
-                            {item.k}
+                            {item.word}
                           </button>
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex items-start justify-between gap-2">
@@ -614,6 +646,14 @@ export default function KanjiSection({
                               >
                                 {mastered ? '✓ Hafal' : '☆ Hafal'}
                               </button>
+                            </div>
+                            <div className="text-xs text-slate-700 flex items-center gap-1.5">
+                              <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">
+                                BACA
+                              </span>
+                              <span className="font-jp font-semibold truncate">
+                                {item.reading}
+                              </span>
                             </div>
                             <div className="text-xs text-slate-600 flex items-center gap-1.5">
                               <span className="px-1.5 py-0.5 rounded bg-indigojp-100 text-indigojp-700 font-bold text-[10px]">
@@ -669,8 +709,18 @@ export default function KanjiSection({
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                   {currentCard.groupTitle}
                 </span>
-                <h3 className="font-jp text-7xl sm:text-8xl font-bold text-slate-900 mb-6">
-                  {currentCard.k}
+                <h3
+                  className={`font-jp font-bold text-slate-900 mb-6 ${
+                    currentCard.word.length <= 1
+                      ? 'text-7xl sm:text-8xl'
+                      : currentCard.word.length === 2
+                        ? 'text-6xl sm:text-7xl'
+                        : currentCard.word.length === 3
+                          ? 'text-5xl sm:text-6xl'
+                          : 'text-4xl sm:text-5xl'
+                  }`}
+                >
+                  {currentCard.word}
                 </h3>
                 <button
                   type="button"
@@ -689,27 +739,30 @@ export default function KanjiSection({
 
               {/* Back Face */}
               <div className="absolute inset-0 backface-hidden rotate-y-180 bg-indigojp-900 text-white rounded-3xl border-2 border-indigojp-800 shadow-md p-6 flex flex-col items-center justify-center text-center">
-                <div className="font-jp text-3xl font-bold text-sakura-300 mb-1">
-                  {currentCard.k}
+                <div className="font-jp text-3xl font-bold text-sakura-300 mb-0.5">
+                  {currentCard.word}
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-5">
+                <div className="font-jp text-base sm:text-lg font-semibold text-indigojp-200 mb-1.5">
+                  {currentCard.reading}
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
                   {currentCard.arti}
                 </h3>
 
                 <div className="w-full grid grid-cols-2 gap-3 text-left">
-                  <div className="bg-white/10 rounded-2xl p-3.5">
+                  <div className="bg-white/10 rounded-2xl p-3">
                     <span className="block text-[11px] uppercase tracking-wider text-indigojp-200 font-semibold mb-1">
-                      Onyomi (音読み)
+                      Onyomi ({currentCard.k})
                     </span>
-                    <p className="font-jp text-base sm:text-lg font-bold text-white">
+                    <p className="font-jp text-sm sm:text-base font-bold text-white">
                       {currentCard.on}
                     </p>
                   </div>
-                  <div className="bg-white/10 rounded-2xl p-3.5">
+                  <div className="bg-white/10 rounded-2xl p-3">
                     <span className="block text-[11px] uppercase tracking-wider text-indigojp-200 font-semibold mb-1">
-                      Kunyomi (訓読み)
+                      Kunyomi ({currentCard.k})
                     </span>
-                    <p className="font-jp text-base sm:text-lg font-bold text-sakura-200">
+                    <p className="font-jp text-sm sm:text-base font-bold text-sakura-200">
                       {currentCard.kun}
                     </p>
                   </div>
@@ -860,13 +913,21 @@ export default function KanjiSection({
           </span>
           <p className="text-sm text-slate-500 mb-3">
             {quizType === 'meaning'
-              ? 'Apa arti dari Kanji berikut?'
-              : 'Bagaimana bacaan (Kunyomi / Onyomi) Kanji berikut?'}
+              ? 'Apa arti dari Kanji / Kata berikut?'
+              : 'Bagaimana cara baca dari Kanji / Kata berikut?'}
           </p>
 
-          <div className="inline-flex flex-col items-center justify-center w-36 h-36 rounded-3xl bg-slate-50 border-2 border-slate-200 mb-6">
-            <span className="font-jp text-6xl font-bold text-slate-900">
-              {quizQuestion.target.k}
+          <div className="inline-flex flex-col items-center justify-center min-w-44 px-6 h-36 rounded-3xl bg-slate-50 border-2 border-slate-200 mb-6">
+            <span
+              className={`font-jp font-bold text-slate-900 ${
+                quizQuestion.target.word.length <= 2
+                  ? 'text-5xl sm:text-6xl'
+                  : quizQuestion.target.word.length === 3
+                    ? 'text-4xl sm:text-5xl'
+                    : 'text-3xl sm:text-4xl'
+              }`}
+            >
+              {quizQuestion.target.word}
             </span>
             <button
               type="button"
@@ -918,9 +979,9 @@ export default function KanjiSection({
             }`}
           >
             {quizQuestion.isCorrect === true &&
-              `✓ Benar! ${quizQuestion.target.k} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})`}
+              `✓ Benar! ${quizQuestion.target.word} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})`}
             {quizQuestion.isCorrect === false &&
-              `✗ Jawaban benar: ${quizQuestion.target.k} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})`}
+              `✗ Jawaban benar: ${quizQuestion.target.word} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})`}
           </div>
             </>
           )}
@@ -1045,10 +1106,18 @@ export default function KanjiSection({
               </h3>
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm">
                 <div className="flex items-center gap-1.5">
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">
+                    BACA
+                  </span>
+                  <span className="font-jp font-bold text-slate-900">
+                    {currentWritingKanji.reading}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
                   <span className="px-1.5 py-0.5 rounded bg-sakura-100 text-sakura-700 font-bold text-[10px]">
                     KUN
                   </span>
-                  <span className="font-jp font-bold text-slate-800">
+                  <span className="font-jp font-bold text-slate-700">
                     {currentWritingKanji.kun}
                   </span>
                 </div>
@@ -1056,7 +1125,7 @@ export default function KanjiSection({
                   <span className="px-1.5 py-0.5 rounded bg-indigojp-100 text-indigojp-700 font-bold text-[10px]">
                     ON
                   </span>
-                  <span className="font-jp font-bold text-slate-800">
+                  <span className="font-jp font-bold text-slate-700">
                     {currentWritingKanji.on}
                   </span>
                 </div>
@@ -1071,16 +1140,20 @@ export default function KanjiSection({
             </div>
 
             {/* Mystery / Revealed Kanji Preview Box */}
-            <div className="flex sm:flex-col items-center justify-between sm:justify-center gap-2 bg-white rounded-2xl border border-indigojp-100 px-4 py-3 min-w-[104px] text-center shadow-2xs">
+            <div className="flex sm:flex-col items-center justify-between sm:justify-center gap-2 bg-white rounded-2xl border border-indigojp-100 px-4 py-3 min-w-[120px] sm:max-w-[180px] text-center shadow-2xs shrink-0">
               <span className="text-[11px] font-semibold text-slate-400">
                 Jawaban
               </span>
               <div
-                className={`font-jp text-4xl font-bold select-none ${
-                  revealed ? 'text-sakura-600' : 'text-slate-300'
+                className={`font-jp font-bold select-none whitespace-nowrap ${
+                  revealed
+                    ? currentWritingKanji.word.length <= 2
+                      ? 'text-3xl sm:text-4xl text-sakura-600'
+                      : 'text-2xl sm:text-3xl text-sakura-600'
+                    : 'text-4xl text-slate-300'
                 }`}
               >
-                {revealed ? currentWritingKanji.k : '？'}
+                {revealed ? currentWritingKanji.word : '？'}
               </div>
               {revealed && (
                 <button
@@ -1102,7 +1175,7 @@ export default function KanjiSection({
           <div className="space-y-3">
             <div
               ref={containerRef}
-              className="relative w-full max-w-[320px] aspect-square mx-auto rounded-2xl border-2 border-slate-300 bg-white shadow-inner overflow-hidden touch-none select-none"
+              className="relative w-full max-w-[520px] aspect-[16/9] mx-auto rounded-2xl border-2 border-slate-300 bg-white shadow-inner overflow-hidden touch-none select-none"
             >
               <canvas
                 ref={canvasRef}
@@ -1128,15 +1201,15 @@ export default function KanjiSection({
             <p className="text-center text-xs sm:text-sm font-medium text-slate-500 min-h-5">
               {revealed ? (
                 <>
-                  Bayangan kanji{' '}
+                  Bayangan{' '}
                   <strong className="font-jp text-sakura-600 text-base">
-                    {currentWritingKanji.k}
+                    {currentWritingKanji.word}
                   </strong>{' '}
                   ditampilkan! Cocokkan bentuk &amp; proporsi goresanmu.
                 </>
               ) : (
                 <>
-                  Goreskan kanji di atas kotak panduan, lalu klik{' '}
+                  Goreskan kata/kanji di atas kotak panduan, lalu klik{' '}
                   <strong>Cek Jawaban</strong> untuk memunculkan bayangannya.
                 </>
               )}

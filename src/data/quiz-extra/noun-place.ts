@@ -271,8 +271,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
   grammar: [
     // ── Medium (15) ──────────────────────────────────────────────────────────
     [
-      'びじゅつかん の なか で しゃしん を （　　）。',
-      ['とって は いけません', 'とる は いけません', 'とった は いけません', 'とらない は いけません'],
+      '美術館の中で写真を（　　）。',
+      ['撮ってはいけません', '撮るはいけません', '撮ったはいけません', '撮らないはいけません'],
       0,
       '美術館の中で写真を撮ってはいけません。',
       'Tidak boleh mengambil foto di dalam museum seni.',
@@ -280,8 +280,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この へや の まど を （　　） も いい です か。',
-      ['あける', 'あけて', 'あけた', 'あけない'],
+      'この部屋の窓を（　　）もいいですか。',
+      ['開ける', '開けて', '開けた', '開けない'],
       1,
       'この部屋の窓を開けてもいいですか。',
       'Bolehkah saya membuka jendela kamar ini?',
@@ -289,8 +289,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'ぎんこう へ おかね を （　　） に いきます。',
-      ['おろす', 'おろして', 'おろし', 'おろした'],
+      '銀行へお金を（　　）に行きます。',
+      ['下ろす', '下ろして', '下ろし', '下ろした'],
       2,
       '銀行へお金を下ろしに行きます。',
       'Saya pergi ke bank untuk mengambil uang.',
@@ -298,8 +298,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'きっさてん で コーヒー を （　　）、ほん を よみます。',
-      ['のむ ながら', 'のんで ながら', 'のんだ ながら', 'のみ ながら'],
+      '喫茶店でコーヒーを（　　）、本を読みます。',
+      ['飲むながら', '飲んでながら', '飲んだながら', '飲みながら'],
       3,
       '喫茶店でコーヒーを飲みながら、本を読みます。',
       'Saya membaca buku sambil minum kopi di kafe.',
@@ -307,8 +307,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'いえ を （　　） まえ に、でんき を けして ください。',
-      ['でる', 'でて', 'でた', 'でない'],
+      '家を（　　）まえに、電気を消してください。',
+      ['出る', '出て', '出た', '出ない'],
       0,
       '家を出るまえに、電気を消してください。',
       'Sebelum keluar rumah, tolong matikan lampu.',
@@ -316,8 +316,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'としょかん で べんきょう した （　　）、ともだち と あいます。',
-      ['まえ に', 'あと で', 'ながら', 'から で'],
+      '図書館で勉強した（　　）、友達と会います。',
+      ['まえに', 'あとで', 'ながら', 'からで'],
       1,
       '図書館で勉強したあとで、友達と会います。',
       'Setelah belajar di perpustakaan, saya bertemu teman.',
@@ -325,8 +325,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'きょうと の おてら へ （　　） こと が あります。',
-      ['いく', 'いって', 'いった', 'いかない'],
+      '京都のお寺へ（　　）ことがあります。',
+      ['行く', '行って', '行った', '行かない'],
       2,
       '京都のお寺へ行ったことがあります。',
       'Saya pernah pergi ke kuil di Kyoto.',
@@ -334,8 +334,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この としょかん で パソコン を （　　） こと が できます。',
-      ['つかって', 'つかった', 'つかい', 'つかう'],
+      'この図書館でパソコンを（　　）ことができます。',
+      ['使って', '使った', '使い', '使う'],
       3,
       'この図書館でパソコンを使うことができます。',
       'Di perpustakaan ini bisa menggunakan komputer.',
@@ -343,8 +343,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この まち の なか で、えき の まえ が （　　） にぎやか です。',
-      ['いちばん', 'もっと', 'とても', 'よく'],
+      'この町の中で、駅の前が（　　）賑やかです。',
+      ['一番', 'もっと', 'とても', 'よく'],
       0,
       'この町の中で、駅の前が一番賑やかです。',
       'Di dalam kota ini, depan stasiun adalah yang paling ramai.',
@@ -352,7 +352,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'くうこう は えき （　　） ずっと ひろい です。',
+      '空港は駅（　　）ずっと広いです。',
       ['から', 'より', 'まで', 'ほど'],
       1,
       '空港は駅よりずっと広いです。',
@@ -361,7 +361,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'あめ が ふって いる （　　）、たいいくかん で れんしゅう します。',
+      '雨が降っている（　　）、体育館で練習します。',
       ['けれど', 'のに', 'ので', 'ても'],
       2,
       '雨が降っているので、体育館で練習します。',
@@ -370,7 +370,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この アパート は ふるい （　　）、とても すみやすい です。',
+      'このアパートは古い（　　）、とても住みやすいです。',
       ['ので', 'から', 'ため に', 'けれど'],
       3,
       'このアパートは古いけれど、とても住みやすいです。',
@@ -379,8 +379,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'うけつけ で なまえ を （　　） から、まちあいしつ で まって ください。',
-      ['かいて', 'かく', 'かいた', 'かかない'],
+      '受付で名前を（　　）から、待合室で待ってください。',
+      ['書いて', '書く', '書いた', '書かない'],
       0,
       '受付で名前を書いてから、待合室で待ってください。',
       'Setelah menulis nama di resepsionis, silakan tunggu di ruang tunggu.',
@@ -388,8 +388,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'どようび は がっこう へ （　　） も いい です。',
-      ['いかないで', 'いかなくて', 'いかない', 'いくなくて'],
+      '土曜日は学校へ（　　）もいいです。',
+      ['行かないで', '行かなくて', '行かない', '行くなくて'],
       1,
       '土曜日は学校へ行かなくてもいいです。',
       'Hari Sabtu tidak perlu pergi ke sekolah.',
@@ -397,8 +397,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'テーブル の うえ に ちず が （　　） あります。',
-      ['おく', 'おいた', 'おいて', 'おき'],
+      'テーブルの上に地図が（　　）あります。',
+      ['置く', '置いた', '置いて', '置き'],
       2,
       'テーブルの上に地図が置いてあります。',
       'Di atas meja diletakkan sebuah peta.',
@@ -408,7 +408,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
 
     // ── Hard (14) ────────────────────────────────────────────────────────────
     [
-      'あたらしい レストラン が できた ので、こんど いって （　　） たい です。',
+      '新しいレストランができたので、今度行って（　　）たいです。',
       ['ある', 'おく', 'しまう', 'み'],
       3,
       '新しいレストランができたので、今度行ってみたいです。',
@@ -417,8 +417,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'ゆうびんきょく は ごご ごじ に しまる ので、はやく （　　） なりません。',
-      ['いかなければ', 'いくなければ', 'いかないとて', 'いかないければ'],
+      '郵便局は午後五時に閉まるので、早く（　　）なりません。',
+      ['行かなければ', '行くなければ', '行かないとて', '行かないければ'],
       0,
       '郵便局は午後五時に閉まるので、早く行かなければなりません。',
       'Karena kantor pos tutup jam lima sore, saya harus cepat pergi.',
@@ -426,8 +426,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'こうさてん を わたる とき、くるま に （　　） ください。',
-      ['き を つける', 'き を つけて', 'き が つけて', 'き に つけて'],
+      '交差点を渡るとき、車に（　　）ください。',
+      ['気をつける', '気をつけて', '気がつけて', '気につけて'],
       1,
       '交差点を渡るとき、車に気をつけてください。',
       'Ketika menyeberang persimpangan, tolong berhati-hati terhadap mobil.',
@@ -435,7 +435,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'きょうしつ の でんき が （　　） います よ。',
+      '教室の電気が（　　）いますよ。',
       ['つけて', 'つく', 'ついて', 'つけた'],
       2,
       '教室の電気がついていますよ。',
@@ -444,8 +444,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'ちかてつ の ほう が バス より えき まで （　　） です。',
-      ['はやく', 'はやくて', 'はやい に', 'はやい'],
+      '地下鉄のほうがバスより駅まで（　　）です。',
+      ['早く', '早くて', '早いに', '早い'],
       3,
       '地下鉄のほうがバスより駅まで早いです。',
       'Kereta bawah tanah lebih cepat sampai stasiun daripada bus.',
@@ -453,8 +453,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'この たてもの の おくじょう に （　　） こと が できます か。',
-      ['のぼる', 'のぼって', 'のぼった', 'のぼり'],
+      'この建物の屋上に（　　）ことができますか。',
+      ['上る', '上って', '上った', '上り'],
       0,
       'この建物の屋上に上ることができますか。',
       'Apakah boleh/bisa naik ke atap gedung ini?',
@@ -462,7 +462,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'へや の かぎ を わすれて （　　）、なか に はいれません。',
+      '部屋の鍵を忘れて（　　）、中に入れません。',
       ['いて', 'しまって', 'みて', 'あって'],
       1,
       '部屋の鍵を忘れてしまって、中に入れません。',
@@ -471,8 +471,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'びょういん の なか では、おおきい こえ で （　　） ように して ください。',
-      ['はなす', 'はなして', 'はなさない', 'はなし'],
+      '病院の中では、大きい声で（　　）ようにしてください。',
+      ['話す', '話して', '話さない', '話し'],
       2,
       '病院の中では、大きい声で話さないようにしてください。',
       'Di dalam rumah sakit, tolong usahakan untuk tidak berbicara dengan suara keras.',
@@ -480,8 +480,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'にほん の りょかん に （　　） とき、ゆかた を きました。',
-      ['とまって', 'とまり', 'とまる の', 'とまった'],
+      '日本の旅館に（　　）とき、浴衣を着ました。',
+      ['泊まって', '泊まり', '泊まるの', '泊まった'],
       3,
       '日本の旅館に泊まったとき、浴衣を着ました。',
       'Ketika menginap di penginapan tradisional Jepang, saya memakai yukata.',
@@ -489,8 +489,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'えき の まどぐち で きっぷ を （　　） ながら、じこく を ききました。',
-      ['かい', 'かう', 'かって', 'かった'],
+      '駅の窓口で切符を（　　）ながら、時刻を聞きました。',
+      ['買い', '買う', '買って', '買った'],
       0,
       '駅の窓口で切符を買いながら、時刻を聞きました。',
       'Sambil membeli tiket di loket stasiun, saya menanyakan jadwal.',
@@ -498,7 +498,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'ちゅうしゃじょう が いっぱい だった （　　）、べつ の ばしょ に とめました。',
+      '駐車場がいっぱいだった（　　）、別の場所に止めました。',
       ['けれど', 'ので', 'のに', 'ても'],
       1,
       '駐車場がいっぱいだったので、別の場所に止めました。',
@@ -507,8 +507,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'この みち を まっすぐ （　　） と、みぎ がわ に じんじゃ が あります。',
-      ['いって', 'いった', 'いく', 'いき'],
+      'この道を真っ直ぐ（　　）と、右側に神社があります。',
+      ['行って', '行った', '行く', '行き'],
       2,
       'この道を真っ直ぐ行くと、右側に神社があります。',
       'Jika jalan lurus di jalan ini, di sebelah kanan ada kuil Shinto.',
@@ -516,8 +516,8 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'だいがく の りょう は しずか で、（　　） やすい です。',
-      ['すむ', 'すんで', 'すんだ', 'すみ'],
+      '大学の寮は静かで、（　　）やすいです。',
+      ['住む', '住んで', '住んだ', '住み'],
       3,
       '大学の寮は静かで、住みやすいです。',
       'Asrama universitas tenang dan nyaman ditinggali.',
@@ -525,7 +525,7 @@ export const QUIZ_EXTRA_NOUN_PLACE: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'あした しょくどう は やすみ だ （　　）、おべんとう を もって きて ください。',
+      '明日食堂は休みだ（　　）、お弁当を持ってきてください。',
       ['から', 'ので', 'けれど', 'のに'],
       0,
       '明日食堂は休みだから、お弁当を持ってきてください。',

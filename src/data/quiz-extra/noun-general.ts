@@ -269,7 +269,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
   grammar: [
     // Medium (15)
     [
-      'わたしは ひらがなを かく（　　）が できます。',
+      '私はひらがなを書く（　　）ができます。',
       ['こと', 'もの', 'とき', 'ところ'],
       0,
       '私はひらがなを書くことができます。',
@@ -278,7 +278,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'にほんの まんがを よんだ（　　）が あります。',
+      '日本の漫画を読んだ（　　）があります。',
       ['もの', 'こと', 'ほう', 'つもり'],
       1,
       '日本の漫画を読んだことがあります。',
@@ -287,7 +287,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'じゅぎょうの まえ（　　）、きょうかしょを よみます。',
+      '授業の前（　　）、教科書を読みます。',
       ['で', 'を', 'に', 'へ'],
       2,
       '授業の前に、教科書を読みます。',
@@ -296,7 +296,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'テストが おわった（　　）、ともだちと ごはんを たべました。',
+      'テストが終わった（　　）、友達とご飯を食べました。',
       ['まえに', 'ながら', 'つもりで', 'あとで'],
       3,
       'テストが終わったあとで、友達とご飯を食べました。',
@@ -305,8 +305,8 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'おんがくを（　　）ながら、しゅくだいを します。',
-      ['きき', 'きく', 'きいて', 'きいた'],
+      '音楽を（　　）ながら、宿題をします。',
+      ['聞き', '聞く', '聞いて', '聞いた'],
       0,
       '音楽を聞きながら、宿題をします。',
       'Saya mengerjakan PR sambil mendengarkan musik.',
@@ -314,7 +314,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'にちようびは にほんごを べんきょう（　　）、えいがを みたり します。',
+      '日曜日は日本語を勉強（　　）、映画を見たりします。',
       ['して', 'したり', 'したら', 'しに'],
       1,
       '日曜日は日本語を勉強したり、映画を見たりします。',
@@ -323,7 +323,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この じしょは とても つかい（　　）です。',
+      'この辞書はとても使い（　　）です。',
       ['にくい', 'すぎる', 'やすい', 'ほしい'],
       2,
       'この辞書はとても使いやすいです。',
@@ -332,7 +332,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'らいねん にほんの だいがくへ いく（　　）です。',
+      '来年日本の大学へ行く（　　）です。',
       ['こと', 'ほう', 'はず', 'つもり'],
       3,
       '来年日本の大学へ行くつもりです。',
@@ -341,7 +341,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'きょうしつで しゃしんを とって（　　）いいですか。',
+      '教室で写真を撮って（　　）いいですか。',
       ['も', 'は', 'が', 'を'],
       0,
       '教室で写真を撮ってもいいですか。',
@@ -350,7 +350,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'まいにち かんじを ふくしゅうした（　　）いいです。',
+      '毎日漢字を復習した（　　）いいです。',
       ['ことが', 'ほうが', 'のが', 'ときが'],
       1,
       '毎日漢字を復習したほうがいいです。',
@@ -359,7 +359,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'しけんの じかんですから、はなして（　　）。',
+      '試験の時間ですから、話して（　　）。',
       ['もいいです', 'ください', 'はいけません', 'みます'],
       2,
       '試験の時間ですから、話してはいけません。',
@@ -368,7 +368,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'この ほんは むずかしい（　　）、おもしろいです。',
+      'この本は難しい（　　）、面白いです。',
       ['から', 'ので', 'ために', 'けれど'],
       3,
       'この本は難しいけれど、面白いです。',
@@ -377,7 +377,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'あしたの テストは かんたんだ（　　）おもいます。',
+      '明日のテストは簡単だ（　　）思います。',
       ['と', 'を', 'に', 'が'],
       0,
       '明日のテストは簡単だと思います。',
@@ -386,7 +386,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'しゅくだいを だす まえに、もういちど みて（　　）。',
+      '宿題を出す前に、もう一度見て（　　）。',
       ['います', 'みます', 'あります', 'きます'],
       1,
       '宿題を出す前に、もう一度見てみます。',
@@ -395,7 +395,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'medium',
     ],
     [
-      'じゅぎょうが はじまる まえに、ノートを だして（　　）。',
+      '授業が始まる前に、ノートを出して（　　）。',
       ['みます', 'います', 'おきます', 'しまいます'],
       2,
       '授業が始まる前に、ノートを出しておきます。',
@@ -405,7 +405,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
     ],
     // Hard (14)
     [
-      'きょうの もんだいは なが（　　）、ぜんぶ よめませんでした。',
+      '今日の問題は長（　　）、全部読めませんでした。',
       ['やすくて', 'にくくて', 'たくて', 'すぎて'],
       3,
       '今日の問題は長すぎて、全部読めませんでした。',
@@ -414,7 +414,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'この かんじは かくのが むずかしくて、おぼえ（　　）です。',
+      'この漢字は書くのが難しくて、覚え（　　）です。',
       ['にくい', 'やすい', 'すぎる', 'たい'],
       0,
       'この漢字は書くのが難しくて、覚えにくいです。',
@@ -423,7 +423,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'まいにち れんしゅうしたので、にほんごが はなせる（　　）なりました。',
+      '毎日練習したので、日本語が話せる（　　）なりました。',
       ['ことに', 'ように', 'そうに', 'みたいに'],
       1,
       '毎日練習したので、日本語が話せるようになりました。',
@@ -432,7 +432,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'せんせいは らいしゅう しけんが ある（　　）いいました。',
+      '先生は来週試験がある（　　）言いました。',
       ['を', 'に', 'と', 'で'],
       2,
       '先生は来週試験があると言いました。',
@@ -441,7 +441,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'かぜを ひいた（　　）、あした がっこうを やすむ かもしれません。',
+      '風邪をひいた（　　）、明日学校を休むかもしれません。',
       ['けれど', 'のに', 'ながら', 'ので'],
       3,
       '風邪をひいたので、明日学校を休むかもしれません。',
@@ -450,7 +450,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'きのう べんきょうしなかったので、テストに ごうかくできない（　　）。',
+      '昨日勉強しなかったので、テストに合格できない（　　）。',
       ['かもしれません', 'つもりです', 'ほうがいいです', 'ことがあります'],
       0,
       '昨日勉強しなかったので、テストに合格できないかもしれません。',
@@ -459,7 +459,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'この さくぶんは げつようびまでに ださ（　　）なりません。',
+      'この作文は月曜日までに出さ（　　）なりません。',
       ['なくても', 'なければ', 'ないで', 'ては'],
       1,
       'この作文は月曜日までに出さなければなりません。',
@@ -468,7 +468,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'せんせいに わからない もんだいを おしえて（　　）。',
+      '先生に分からない問題を教えて（　　）。',
       ['あげました', 'やりました', 'もらいました', 'おきました'],
       2,
       '先生に分からない問題を教えてもらいました。',
@@ -477,7 +477,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'じしょを わすれたので、ともだちに かして（　　）。',
+      '辞書を忘れたので、友達に貸して（　　）。',
       ['あげました', 'おきました', 'みました', 'もらいました'],
       3,
       '辞書を忘れたので、友達に貸してもらいました。',
@@ -486,7 +486,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'あしたは じゅぎょうが ないので、はやく おき（　　）いいです。',
+      '明日は授業がないので、早く起き（　　）いいです。',
       ['なくても', 'なければ', 'ては', 'ないで'],
       0,
       '明日は授業がないので、早く起きなくてもいいです。',
@@ -495,7 +495,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'にほんの れきしを べんきょうする（　　）、としょかんで ほんを かりました。',
+      '日本の歴史を勉強する（　　）、図書館で本を借りました。',
       ['ように', 'ために', 'ので', 'から'],
       1,
       '日本の歴史を勉強するために、図書館で本を借りました。',
@@ -504,7 +504,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'まいにち じゅっぷん にほんごの ニュースを きく（　　）しました。',
+      '毎日十分日本語のニュースを聞く（　　）しました。',
       ['ように', 'ために', 'ことに', 'そうに'],
       2,
       '毎日十分日本語のニュースを聞くことにしました。',
@@ -513,7 +513,7 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'うっかり じしょを いえに わすれて（　　）。',
+      'うっかり辞書を家に忘れて（　　）。',
       ['おきました', 'みました', 'ありました', 'しまいました'],
       3,
       'うっかり辞書を家に忘れてしまいました。',
@@ -522,8 +522,8 @@ export const QUIZ_EXTRA_NOUN_GENERAL: QuizExtraGroupData = {
       'hard',
     ],
     [
-      'この ことばの つかいかたが わからなくて、（　　）います。',
-      ['こまって', 'こまる', 'こまり', 'こまった'],
+      'この言葉の使い方が分からなくて、（　　）います。',
+      ['困って', '困る', '困り', '困った'],
       0,
       'この言葉の使い方が分からなくて、困っています。',
       'Saya kesulitan karena tidak tahu cara memakai kata ini.',

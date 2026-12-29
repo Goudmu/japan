@@ -18,10 +18,17 @@ import {
   type SpeakDialogPayload,
 } from '@/lib/tts-voices';
 import { hasKanji, shuffleArray } from '@/lib/utils';
+import {
+  DICTATION_CATEGORY_META,
+  DICTATION_VIDEO_LESSONS,
+  type DictationVideoCategory,
+  type DictationVideoLesson,
+} from '@/data/dictation';
+import DictationQuizRunner from './DictationQuizRunner';
 import FuriganaText from './FuriganaText';
 import QuizVisualDiagram from './QuizVisualDiagram';
 
-type QuizScreen = 'lobby' | 'active' | 'result';
+type QuizScreen = 'lobby' | 'active' | 'result' | 'dictation';
 type QuizLengthMode = '10' | 'all';
 
 interface TokenItem {
@@ -98,6 +105,21 @@ export default function QuizSection({
   const [typeFilter, setTypeFilter] = useState<QuizTypeFilter>('all');
   const [lengthMode, setLengthMode] = useState<QuizLengthMode>('10');
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
+  const [activeDictationLesson, setActiveDictationLesson] =
+    useState<DictationVideoLesson | null>(null);
+  const [dictationCatFilter, setDictationCatFilter] = useState<
+    'all' | DictationVideoCategory
+  >('all');
+  const [dictationDurationFilter, setDictationDurationFilter] = useState<
+    'all' | 'short' | 'long'
+  >('all');
+
+  const parseDurationSec = (label: string): number => {
+    const parts = label.split(':').map((n) => Number(n) || 0);
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    return parts[0] ?? 0;
+  };
 
   // Active session state
   const [queue, setQueue] = useState<QuizQuestion[]>([]);
@@ -174,6 +196,11 @@ export default function QuizSection({
     } else if (q.type === 'listening' || q.type === 'listening_v4') {
       setListeningShowTranscript(false);
     }
+  };
+
+  const startDictationLesson = (lesson: DictationVideoLesson) => {
+    setActiveDictationLesson(lesson);
+    setScreen('dictation');
   };
 
   const startTopicQuiz = (topicId: string) => {
@@ -408,7 +435,7 @@ export default function QuizSection({
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold">
-                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik • 6 Tipe Soal
+                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik + 1 Kelompok Video Dictation
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -574,7 +601,179 @@ export default function QuizSection({
               );
             })}
           </div>
+
+          {/* DEDICATED NEW GROUP: YOUTUBE VIDEO DICTATION */}
+          <div className="bg-gradient-to-br from-slate-900 via-indigojp-900 to-indigojp-800 rounded-2xl md:rounded-3xl border border-indigojp-700/80 p-5 sm:p-6 md:p-7 shadow-sm space-y-5 text-white">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-sakura-500/20 border border-sakura-400/40 text-sakura-200 text-xs font-bold">
+                    ✨ Kelompok Baru • Khusus Audio/Video Asli
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-indigojp-100 text-xs font-bold">
+                    {DICTATION_VIDEO_LESSONS.length} Video Tersedia
+                  </span>
+                </div>
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold flex items-center gap-2">
+                  <span>🎬</span>
+                  <span>Video Dictation (YouTube N5)</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-indigojp-200 max-w-3xl">
+                  Latihan menyimak dari video YouTube bahasa Jepang level N5
+                  (vlog, podcast, listening). Video akan otomatis jeda di setiap
+                  kalimat, lalu kamu menyusun opsi kata yang diucapkan!
+                </p>
+              </div>
+
+              {/* Category & Duration Filter Pills for Dictation Videos */}
+              <div className="flex flex-col sm:items-end gap-2 shrink-0">
+                <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-1.5 pb-0.5 md:pb-0">
+                  {(
+                    [
+                      ['all', '✨ Semua'],
+                      ['listening', '🎧 Listening'],
+                      ['vlog', '📹 Vlog'],
+                      ['podcast', '🎙️ Podcast'],
+                      ['conversation', '💬 Percakapan'],
+                    ] as const
+                  ).map(([catKey, label]) => {
+                    const active = dictationCatFilter === catKey;
+                    const count =
+                      catKey === 'all'
+                        ? DICTATION_VIDEO_LESSONS.length
+                        : DICTATION_VIDEO_LESSONS.filter(
+                            (v) => v.category === catKey
+                          ).length;
+                    return (
+                      <button
+                        key={catKey}
+                        type="button"
+                        onClick={() => setDictationCatFilter(catKey)}
+                        className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                          active
+                            ? 'bg-sakura-600 text-white border-sakura-500 shadow-2xs'
+                            : 'bg-white/10 text-indigojp-100 border-white/15 hover:bg-white/20'
+                        }`}
+                      >
+                        {label} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="inline-flex bg-white/10 border border-white/15 p-0.5 rounded-xl self-start sm:self-end text-[11px] font-semibold">
+                  {(
+                    [
+                      ['all', '⏱️ Semua Durasi'],
+                      ['short', '⚡ < 30 Menit'],
+                      ['long', '🔥 30+ Menit'],
+                    ] as const
+                  ).map(([durKey, label]) => {
+                    const active = dictationDurationFilter === durKey;
+                    const count =
+                      durKey === 'all'
+                        ? DICTATION_VIDEO_LESSONS.length
+                        : DICTATION_VIDEO_LESSONS.filter((v) => {
+                            const sec = parseDurationSec(v.durationLabel);
+                            return durKey === 'long' ? sec >= 1800 : sec < 1800;
+                          }).length;
+                    return (
+                      <button
+                        key={durKey}
+                        type="button"
+                        onClick={() => setDictationDurationFilter(durKey)}
+                        className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-white text-indigojp-900 shadow-2xs'
+                            : 'text-indigojp-100 hover:bg-white/10'
+                        }`}
+                      >
+                        {label} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {DICTATION_VIDEO_LESSONS.filter((lesson) => {
+                const matchCat =
+                  dictationCatFilter === 'all' ||
+                  lesson.category === dictationCatFilter;
+                const sec = parseDurationSec(lesson.durationLabel);
+                const matchDur =
+                  dictationDurationFilter === 'all' ||
+                  (dictationDurationFilter === 'long'
+                    ? sec >= 1800
+                    : sec < 1800);
+                return matchCat && matchDur;
+              }).map((lesson) => {
+                const cat = DICTATION_CATEGORY_META[lesson.category];
+                return (
+                  <div
+                    key={lesson.id}
+                    className="bg-white text-slate-900 rounded-2xl overflow-hidden border border-white/15 shadow-sm flex flex-col justify-between transition-transform hover:-translate-y-0.5"
+                  >
+                    <div>
+                      <div className="relative aspect-video bg-slate-900 overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={`https://i.ytimg.com/vi/${lesson.youtubeId}/hqdefault.jpg`}
+                          alt={lesson.title}
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white text-[11px] font-bold backdrop-blur-xs">
+                          {cat.icon} {cat.label}
+                        </span>
+                        <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/85 text-white text-[11px] font-mono font-bold">
+                          {lesson.durationLabel}
+                        </span>
+                      </div>
+
+                      <div className="p-4 sm:p-5 space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-semibold text-indigojp-700 truncate">
+                            📺 {lesson.channel}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full bg-sakura-50 text-sakura-700 font-bold shrink-0">
+                            {lesson.sentences.length} Kalimat
+                          </span>
+                        </div>
+                        <h4 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                          {lesson.title}
+                        </h4>
+                        <p className="text-xs text-slate-600 line-clamp-3">
+                          {lesson.descriptionId}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5">
+                      <button
+                        type="button"
+                        onClick={() => startDictationLesson(lesson)}
+                        className="w-full py-2.5 px-4 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-2xs cursor-pointer"
+                      >
+                        ▶ Mulai Dictation ({lesson.sentences.length} Kalimat)
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
+      )}
+
+      {/* YOUTUBE DICTATION RUNNER */}
+      {screen === 'dictation' && activeDictationLesson && (
+        <DictationQuizRunner
+          key={activeDictationLesson.id}
+          lesson={activeDictationLesson}
+          onExit={() => setScreen('lobby')}
+          speakJP={speakJP}
+        />
       )}
 
       {/* ACTIVE QUIZ RUNNER */}
@@ -667,7 +866,13 @@ export default function QuizSection({
                         <span className="w-8 h-8 md:w-9 md:h-9 xl:w-10 xl:h-10 rounded-xl bg-slate-100 text-slate-600 text-sm md:text-base font-sans font-bold flex items-center justify-center shrink-0">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
-                        <span>{opt}</span>
+                        <span>
+                          {currentQuestion.type === 'grammar' ? (
+                            <FuriganaText text={opt} />
+                          ) : (
+                            opt
+                          )}
+                        </span>
                       </button>
                     );
                   })}

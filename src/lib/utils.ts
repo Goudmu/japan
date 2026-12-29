@@ -31,16 +31,22 @@ export function normalizeIdentifier(id: string): string {
 }
 
 export function getKanjiSpeechText(kanjiObj: KanjiEntry): string {
+  if (kanjiObj.reading) {
+    return kanjiObj.reading;
+  }
   if (kanjiObj.kun && kanjiObj.kun !== '—') {
     return kanjiObj.kun.split('・')[0].replace(/[()]/g, '');
   }
   if (kanjiObj.on && kanjiObj.on !== '—') {
     return kanjiObj.on.split('・')[0];
   }
-  return kanjiObj.k;
+  return kanjiObj.word || kanjiObj.k;
 }
 
 export function getKanjiReadingLabel(kanjiObj: KanjiEntry): string {
+  if (kanjiObj.reading) {
+    return kanjiObj.reading;
+  }
   const parts: string[] = [];
   if (kanjiObj.kun && kanjiObj.kun !== '—') parts.push(kanjiObj.kun);
   if (kanjiObj.on && kanjiObj.on !== '—') parts.push(kanjiObj.on);
