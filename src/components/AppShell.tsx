@@ -1,8 +1,11 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import type { AccountProfile, SyncState } from '@/components/AccountModal';
 import { TTS_VOICES, type TTSVoiceMode } from '@/lib/tts-voices';
+
+export type JlptLevel = 'n5' | 'n4';
 
 export type TabKey =
   | 'roadmap'
@@ -24,6 +27,7 @@ export interface NavTabItem {
 }
 
 interface AppShellProps {
+  level?: JlptLevel;
   activeTab: TabKey;
   onSelectTab: (tab: TabKey) => void;
   navTabs: NavTabItem[];
@@ -53,6 +57,7 @@ interface AppShellProps {
 }
 
 export default function AppShell({
+  level = 'n5',
   activeTab,
   onSelectTab,
   navTabs,
@@ -72,6 +77,11 @@ export default function AppShell({
   children,
 }: AppShellProps) {
   const currentTab = navTabs.find((t) => t.key === activeTab) ?? navTabs[0];
+  const levelLabel = level === 'n4' ? 'N4' : 'N5';
+  const otherLevel: JlptLevel = level === 'n4' ? 'n5' : 'n4';
+  const otherLevelLabel = otherLevel.toUpperCase();
+  const mobileGridClass =
+    navTabs.length === 5 ? 'grid-cols-5' : 'grid-cols-6';
 
   const statusDotClass = (() => {
     if (!account) return cloudEnabled ? 'bg-amber-400' : 'bg-slate-400';
@@ -135,15 +145,22 @@ export default function AppShell({
         className="hidden md:flex xl:hidden flex-col items-center justify-between w-22 shrink-0 sticky top-0 h-screen bg-white border-r border-slate-200/90 py-4 px-2 z-40 shadow-2xs"
       >
         {/* Top Brand + Nav Rail */}
-        <div className="flex flex-col items-center gap-4 w-full">
-          <button
-            type="button"
-            onClick={() => onSelectTab('roadmap')}
-            title="Nihongo N5"
-            className="w-11 h-11 rounded-2xl bg-sakura-600 text-white flex items-center justify-center font-jp font-bold text-xl shadow-sm hover:bg-sakura-700 transition-colors cursor-pointer"
+        <div className="flex flex-col items-center gap-3 w-full">
+          <Link
+            href="/"
+            title="Kembali ke Menu Utama"
+            className="w-11 h-11 rounded-2xl bg-sakura-600 text-white flex items-center justify-center font-jp font-bold text-xl shadow-sm hover:bg-sakura-700 transition-colors"
           >
             日
-          </button>
+          </Link>
+
+          <Link
+            href={`/${otherLevel}`}
+            title={`Pindah ke JLPT ${otherLevelLabel}`}
+            className="w-full py-1.5 px-1 rounded-xl bg-indigojp-50 hover:bg-indigojp-100 text-indigojp-700 border border-indigojp-200/80 text-[10px] font-bold text-center transition-colors"
+          >
+            {levelLabel} → {otherLevelLabel}
+          </Link>
 
           <nav className="flex flex-col items-center gap-1.5 w-full">
             {navTabs.map((tab) => {
@@ -218,17 +235,56 @@ export default function AppShell({
       >
         <div className="space-y-6">
           {/* Brand Header */}
-          <div className="flex items-center gap-3 px-1">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sakura-500 to-sakura-700 text-white flex items-center justify-center font-jp font-bold text-2xl shadow-sm shrink-0">
-              日
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <Link
+                href="/"
+                className="flex items-center gap-3 min-w-0 group"
+                title="Kembali ke Menu Utama"
+              >
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sakura-500 to-sakura-700 text-white flex items-center justify-center font-jp font-bold text-2xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  日
+                </div>
+                <div className="min-w-0">
+                  <h1 className="font-bold text-slate-900 text-lg leading-tight tracking-tight">
+                    Nihongo <span className="text-sakura-600">{levelLabel}</span>
+                  </h1>
+                  <p className="text-xs text-slate-500 font-medium truncate">
+                    Studio Belajar JLPT {levelLabel}
+                  </p>
+                </div>
+              </Link>
+              <Link
+                href="/"
+                title="Menu Utama"
+                className="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 hover:text-slate-900 text-[11px] font-bold transition-colors"
+              >
+                🏠 Menu
+              </Link>
             </div>
-            <div className="min-w-0">
-              <h1 className="font-bold text-slate-900 text-lg leading-tight tracking-tight">
-                Nihongo <span className="text-sakura-600">N5</span>
-              </h1>
-              <p className="text-xs text-slate-500 font-medium truncate">
-                Studio Belajar JLPT N5
-              </p>
+
+            {/* Level Switcher Pill (N5 <-> N4) */}
+            <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+              <Link
+                href="/n5"
+                className={`py-1.5 px-2 rounded-lg text-xs font-bold text-center transition-all ${
+                  level === 'n5'
+                    ? 'bg-white text-sakura-600 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                🌸 JLPT N5
+              </Link>
+              <Link
+                href="/n4"
+                className={`py-1.5 px-2 rounded-lg text-xs font-bold text-center transition-all ${
+                  level === 'n4'
+                    ? 'bg-white text-indigojp-700 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                ⛩️ JLPT N4
+              </Link>
             </div>
           </div>
 
@@ -236,7 +292,7 @@ export default function AppShell({
           <div className="rounded-2xl bg-gradient-to-br from-indigojp-900 via-indigojp-800 to-slate-900 text-white p-4 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-indigojp-200">
-                Penguasaan JLPT N5
+                Penguasaan JLPT {levelLabel}
               </span>
               <span className="px-2 py-0.5 rounded-full bg-white/15 text-xs font-bold">
                 {overallPct}%
@@ -410,19 +466,28 @@ export default function AppShell({
          ===================================================================== */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* ---------- MOBILE TOP APP BAR (< md) ---------- */}
-        <header className="md:hidden sticky top-0 z-30 bg-white/92 backdrop-blur-md border-b border-slate-200/80 px-4 h-14 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-sakura-600 text-white flex items-center justify-center font-jp font-bold text-lg shadow-2xs shrink-0">
+        <header className="md:hidden sticky top-0 z-30 bg-white/92 backdrop-blur-md border-b border-slate-200/80 px-3.5 h-14 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Link
+              href="/"
+              aria-label="Kembali ke Menu Utama"
+              title="Menu Utama"
+              className="w-9 h-9 rounded-xl bg-sakura-600 text-white flex items-center justify-center font-jp font-bold text-lg shadow-2xs shrink-0"
+            >
               日
-            </div>
+            </Link>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-slate-900 text-sm truncate">
                   {currentTab.label}
                 </span>
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-sakura-50 text-sakura-600">
-                  N5
-                </span>
+                <Link
+                  href={`/${otherLevel}`}
+                  title={`Ganti ke JLPT ${otherLevelLabel}`}
+                  className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-sakura-50 text-sakura-600 border border-sakura-200/70 shrink-0"
+                >
+                  {levelLabel} ⇄
+                </Link>
               </div>
               <div className="flex items-center gap-1.5">
                 <div className="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -533,8 +598,15 @@ export default function AppShell({
         {/* ---------- LAPTOP & LAYAR BESAR TOP BAR (>= xl) ---------- */}
         <header className="hidden xl:flex sticky top-0 z-30 bg-[#fafaf9]/90 backdrop-blur-md border-b border-slate-200/70 px-7 2xl:px-10 h-16 2xl:h-18 items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-xs 2xl:text-sm font-semibold text-slate-400">
-              Nihongo N5
+            <Link
+              href="/"
+              className="text-xs 2xl:text-sm font-semibold text-slate-400 hover:text-indigojp-700 transition-colors"
+            >
+              Menu Utama
+            </Link>
+            <span className="text-slate-300">/</span>
+            <span className="text-xs 2xl:text-sm font-bold text-sakura-600">
+              JLPT {levelLabel}
             </span>
             <span className="text-slate-300">/</span>
             <span className="inline-flex items-center gap-2 text-sm 2xl:text-base font-bold text-slate-900">
@@ -571,7 +643,7 @@ export default function AppShell({
         <footer className="hidden md:block border-t border-slate-200/80 bg-white/80 py-4 mt-4">
           <div className="w-full md:max-w-[960px] lg:max-w-[1140px] xl:max-w-[1320px] 2xl:max-w-[1640px] mx-auto px-6 lg:px-7 xl:px-8 2xl:px-10 flex items-center justify-between text-xs 2xl:text-sm text-slate-500">
             <span>
-              Nihongo N5 • Belajar Bahasa Jepang Mandiri dengan Terstruktur
+              Nihongo {levelLabel} • Belajar Bahasa Jepang Mandiri dengan Terstruktur
             </span>
             <span className="font-jp font-medium text-slate-600">
               頑張ってね！(Ganbatte ne!)
@@ -587,7 +659,7 @@ export default function AppShell({
         aria-label="Navigasi Bawah HP"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-6 px-1 py-1.5">
+        <div className={`grid ${mobileGridClass} px-1 py-1.5`}>
           {navTabs.map((tab) => {
             const active = activeTab === tab.key;
             return (

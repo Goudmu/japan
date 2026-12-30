@@ -1,28 +1,38 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ROADMAP_DATA, TOTAL_ROADMAP_ITEMS } from '@/data/roadmap';
+import { ROADMAP_DATA, type RoadmapPhase } from '@/data/roadmap';
 
 interface RoadmapSectionProps {
   roadmapDone: Set<string>;
   onToggleItem: (id: string) => void;
   onResetRoadmap: () => void;
+  levelLabel?: string;
+  targetLabel?: string;
+  roadmapData?: RoadmapPhase[];
 }
 
 export default function RoadmapSection({
   roadmapDone,
   onToggleItem,
   onResetRoadmap,
+  levelLabel = 'N5',
+  targetLabel = 'Target 12 Minggu • 4 Fase',
+  roadmapData = ROADMAP_DATA,
 }: RoadmapSectionProps) {
   const [showResetModal, setShowResetModal] = useState(false);
 
-  const doneCount = ROADMAP_DATA.reduce(
+  const totalItems = roadmapData.reduce(
+    (sum, phase) => sum + phase.items.length,
+    0
+  );
+  const doneCount = roadmapData.reduce(
     (sum, phase) =>
       sum + phase.items.filter((item) => roadmapDone.has(item.id)).length,
     0
   );
-  const percent = TOTAL_ROADMAP_ITEMS
-    ? Math.round((doneCount / TOTAL_ROADMAP_ITEMS) * 100)
+  const percent = totalItems
+    ? Math.round((doneCount / totalItems) * 100)
     : 0;
 
   return (
@@ -32,10 +42,10 @@ export default function RoadmapSection({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4">
           <div>
             <span className="inline-block px-2.5 py-1 rounded-full bg-sakura-50 text-sakura-700 text-xs font-semibold mb-2">
-              Target 12 Minggu • 4 Fase
+              {targetLabel}
             </span>
             <h2 className="text-lg sm:text-xl xl:text-2xl font-bold text-slate-900">
-              Roadmap Belajar JLPT N5
+              Roadmap Belajar JLPT {levelLabel}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Centang materi yang sudah kamu kuasai. Progres tersimpan otomatis
@@ -58,7 +68,7 @@ export default function RoadmapSection({
               Progres Keseluruhan
             </span>
             <span className="font-bold text-indigojp-700">
-              {doneCount}/{TOTAL_ROADMAP_ITEMS} Materi ({percent}%)
+              {doneCount}/{totalItems} Materi ({percent}%)
             </span>
           </div>
           <div className="w-full h-2.5 sm:h-3 bg-slate-200 rounded-full overflow-hidden">
@@ -68,7 +78,7 @@ export default function RoadmapSection({
             />
           </div>
           <div className="hidden xl:grid grid-cols-4 gap-2.5 pt-1">
-            {ROADMAP_DATA.map((phase) => {
+            {roadmapData.map((phase) => {
               const pDone = phase.items.filter((it) =>
                 roadmapDone.has(it.id)
               ).length;
@@ -96,7 +106,7 @@ export default function RoadmapSection({
 
       {/* Phases Container: 1-col on HP, 2-col board on Tablet & Laptop */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:gap-5 items-start">
-        {ROADMAP_DATA.map((phase) => {
+        {roadmapData.map((phase) => {
           const pDone = phase.items.filter((it) =>
             roadmapDone.has(it.id)
           ).length;

@@ -1,7 +1,12 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ALL_KANJI_LIST, KANJI_GROUPS, type KanjiEntry } from '@/data/kanji';
+import {
+  ALL_KANJI_LIST,
+  KANJI_GROUPS,
+  type KanjiEntry,
+  type KanjiGroup,
+} from '@/data/kanji';
 import {
   getKanjiReadingLabel,
   getKanjiSpeechText,
@@ -28,12 +33,18 @@ interface KanjiSectionProps {
   kanjiMastered: Set<string>;
   onToggleMastered: (kanjiChar: string) => void;
   speakJP: (text: string) => void;
+  levelLabel?: string;
+  kanjiGroups?: KanjiGroup[];
+  allKanjiList?: KanjiEntry[];
 }
 
-function buildKanjiQuestion(pool: KanjiEntry[]): KanjiQuizState | null {
+function buildKanjiQuestion(
+  pool: KanjiEntry[],
+  fallbackPool: KanjiEntry[] = ALL_KANJI_LIST
+): KanjiQuizState | null {
   if (pool.length === 0) return null;
   const target = pool[Math.floor(Math.random() * pool.length)];
-  const source = pool.length >= 4 ? pool : ALL_KANJI_LIST;
+  const source = pool.length >= 4 ? pool : fallbackPool;
   const usedReadings = new Set<string>([target.reading]);
   const usedArtis = new Set<string>([target.arti]);
   const distractors: KanjiEntry[] = [];
@@ -62,6 +73,9 @@ export default function KanjiSection({
   kanjiMastered,
   onToggleMastered,
   speakJP,
+  levelLabel = 'N5',
+  kanjiGroups = KANJI_GROUPS,
+  allKanjiList = ALL_KANJI_LIST,
 }: KanjiSectionProps) {
   const [viewMode, setViewMode] = useState<KanjiViewMode>('group');
   const [category, setCategory] = useState<string>('all');
@@ -81,7 +95,7 @@ export default function KanjiSection({
 
   // Writing practice state
   const [writeOrder, setWriteOrder] = useState<WriteOrder>('random');
-  const [writePool, setWritePool] = useState<KanjiEntry[]>(ALL_KANJI_LIST);
+  const [writePool, setWritePool] = useState<KanjiEntry[]>(allKanjiList);
   const [writePos, setWritePos] = useState(0);
   const [strokes, setStrokes] = useState<NormPoint[][]>([]);
   const [revealed, setRevealed] = useState(false);
@@ -94,9 +108,9 @@ export default function KanjiSection({
   const isDrawingRef = useRef(false);
 
   const filteredList = useMemo(() => {
-    if (category === 'all') return ALL_KANJI_LIST;
-    return ALL_KANJI_LIST.filter((item) => item.groupId === category);
-  }, [category]);
+    if (category === 'all') return allKanjiList;
+    return allKanjiList.filter((item) => item.groupId === category);
+  }, [allKanjiList, category]);
 
   const getPracticePool = useCallback(
     (list: KanjiEntry[], hideMastered: boolean) => {
@@ -154,13 +168,13 @@ export default function KanjiSection({
     setCardFlipped(false);
     const nextList =
       nextCat === 'all'
-        ? ALL_KANJI_LIST
-        : ALL_KANJI_LIST.filter((item) => item.groupId === nextCat);
+        ? allKanjiList
+        : allKanjiList.filter((item) => item.groupId === nextCat);
     const nextPracticePool = getPracticePool(nextList, excludeMastered);
 
     if (viewMode === 'quiz') {
       clearQuizTimer();
-      setQuizQuestion(buildKanjiQuestion(nextPracticePool));
+      setQuizQuestion(buildKanjiQuestion(nextPracticePool, allKanjiList));
     }
     if (viewMode === 'write') {
       rebuildWritePool(nextPracticePool, writeOrder);
@@ -171,7 +185,7 @@ export default function KanjiSection({
     setViewMode(mode);
     if (mode === 'quiz') {
       clearQuizTimer();
-      setQuizQuestion(buildKanjiQuestion(practiceList));
+      setQuizQuestion(buildKanjiQuestion(practiceList, allKanjiList));
     }
     if (mode === 'write') {
       rebuildWritePool(practiceList, writeOrder);
@@ -184,7 +198,7 @@ export default function KanjiSection({
     const nextPool = getPracticePool(filteredList, next);
     if (viewMode === 'quiz') {
       clearQuizTimer();
-      setQuizQuestion(buildKanjiQuestion(nextPool));
+      setQuizQuestion(buildKanjiQuestion(nextPool, allKanjiList));
     }
     if (viewMode === 'write') {
       rebuildWritePool(nextPool, writeOrder);
@@ -409,7 +423,7 @@ export default function KanjiSection({
     speakKanji(target);
     clearQuizTimer();
     quizTimerRef.current = setTimeout(() => {
-      setQuizQuestion(buildKanjiQuestion(practiceList));
+      setQuizQuestion(buildKanjiQuestion(practiceList, allKanjiList));
     }, 1200);
   };
 
@@ -418,8 +432,8 @@ export default function KanjiSection({
     const q = search.trim().toLowerCase();
     const groupsToShow =
       category === 'all'
-        ? KANJI_GROUPS
-        : KANJI_GROUPS.filter((g) => g.id === category);
+        ? kanjiGroups
+        : kanjiGroups.filter((g) => g.id === category);
 
     return groupsToShow
       .map((group) => ({
@@ -437,14 +451,19 @@ export default function KanjiSection({
         }),
       }))
       .filter((g) => g.filteredItems.length > 0);
-  }, [category, search]);
+  }, [category, kanjiGroups, search]);
 
-  const masteredCount = kanjiMastered.size;
-  const masteredPct = Math.round((masteredCount / ALL_KANJI_LIST.length) * 100);
+  const masteredCount = useMemo(
+    () => allKanjiList.filter((item) => kanjiMastered.has(item.k)).length,
+    [allKanjiList, kanjiMastered]
+  );
+  const masteredPct = allKanjiList.length
+    ? Math.round((masteredCount / allKanjiList.length) * 100)
+    : 0;
 
   const safeCardIdx =
     filteredList.length > 0 ? cardIdx % filteredList.length : 0;
-  const currentCard = filteredList[safeCardIdx] ?? ALL_KANJI_LIST[0];
+  const currentCard = filteredList[safeCardIdx] ?? allKanjiList[0];
   const isCurrentCardMastered = kanjiMastered.has(currentCard.k);
   const isCurrentWritingMastered = currentWritingKanji
     ? kanjiMastered.has(currentWritingKanji.k)
@@ -452,13 +471,13 @@ export default function KanjiSection({
 
   const categoryPills = useMemo(
     () => [
-      { id: 'all', label: `Semua (${ALL_KANJI_LIST.length})` },
-      ...KANJI_GROUPS.map((g) => ({
+      { id: 'all', label: `Semua (${allKanjiList.length})` },
+      ...kanjiGroups.map((g) => ({
         id: g.id,
         label: `${g.shortTitle} (${g.items.length})`,
       })),
     ],
-    []
+    [allKanjiList.length, kanjiGroups]
   );
 
   return (
@@ -469,11 +488,11 @@ export default function KanjiSection({
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-full bg-sakura-50 text-sakura-700 text-xs font-bold">
-                {ALL_KANJI_LIST.length} Kanji • {KANJI_GROUPS.length} Kelompok
+                {allKanjiList.length} Kanji • {kanjiGroups.length} Kelompok
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Daftar &amp; Latihan Kanji JLPT N5
+              Daftar &amp; Latihan Kanji JLPT {levelLabel}
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
               Pelajari kata utuh berkanji, cara baca, Onyomi, Kunyomi, arti, dan
@@ -491,7 +510,7 @@ export default function KanjiSection({
                 Progres Hafalan Kanji
               </div>
               <div className="text-sm sm:text-base font-bold text-emerald-900">
-                {masteredCount} / {ALL_KANJI_LIST.length} Kanji Hafal (
+                {masteredCount} / {allKanjiList.length} Kanji Hafal (
                 {masteredPct}%)
               </div>
             </div>
@@ -838,7 +857,7 @@ export default function KanjiSection({
                   onClick={() => {
                     setQuizType('meaning');
                     clearQuizTimer();
-                    setQuizQuestion(buildKanjiQuestion(practiceList));
+                    setQuizQuestion(buildKanjiQuestion(practiceList, allKanjiList));
                   }}
                   className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                     quizType === 'meaning'
@@ -853,7 +872,7 @@ export default function KanjiSection({
                   onClick={() => {
                     setQuizType('reading');
                     clearQuizTimer();
-                    setQuizQuestion(buildKanjiQuestion(practiceList));
+                    setQuizQuestion(buildKanjiQuestion(practiceList, allKanjiList));
                   }}
                   className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                     quizType === 'reading'
@@ -1007,9 +1026,9 @@ export default function KanjiSection({
                 className="w-full sm:w-auto min-w-[230px] px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sakura-500/30 focus:border-sakura-500"
               >
                 <option value="all">
-                  Semua Kelompok ({ALL_KANJI_LIST.length} Kanji)
+                  Semua Kelompok ({allKanjiList.length} Kanji)
                 </option>
-                {KANJI_GROUPS.map((g) => (
+                {kanjiGroups.map((g) => (
                   <option key={g.id} value={g.id}>
                     {g.title} ({g.items.length})
                   </option>

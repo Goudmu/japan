@@ -1,42 +1,60 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ALL_BUNPOU_LIST, BUNPOU_GROUPS } from '@/data/bunpou';
+import {
+  ALL_BUNPOU_LIST,
+  BUNPOU_GROUPS,
+  type BunpouEntry,
+  type BunpouGroup,
+} from '@/data/bunpou';
 
 interface BunpouSectionProps {
   bunpouMastered: Set<string>;
   onToggleMastered: (id: string) => void;
   speakJP: (text: string) => void;
+  levelLabel?: string;
+  bunpouGroups?: BunpouGroup[];
+  allBunpouList?: BunpouEntry[];
+  subtitle?: string;
 }
 
 export default function BunpouSection({
   bunpouMastered,
   onToggleMastered,
   speakJP,
+  levelLabel = 'N5',
+  bunpouGroups = BUNPOU_GROUPS,
+  allBunpouList = ALL_BUNPOU_LIST,
+  subtitle = 'Kuasai partikel dasar, bentuk ～て, pola perbandingan, alasan, hingga perubahan kondisi.',
 }: BunpouSectionProps) {
   const [category, setCategory] = useState<string>('all');
   const [search, setSearch] = useState<string>('');
 
-  const masteredCount = bunpouMastered.size;
-  const masteredPct = Math.round((masteredCount / ALL_BUNPOU_LIST.length) * 100);
+  const masteredCount = useMemo(
+    () => allBunpouList.filter((item) => bunpouMastered.has(item.id)).length,
+    [allBunpouList, bunpouMastered]
+  );
+  const masteredPct = allBunpouList.length
+    ? Math.round((masteredCount / allBunpouList.length) * 100)
+    : 0;
 
   const pills = useMemo(
     () => [
-      { id: 'all', label: `Semua (${ALL_BUNPOU_LIST.length})` },
-      ...BUNPOU_GROUPS.map((g) => ({
+      { id: 'all', label: `Semua (${allBunpouList.length})` },
+      ...bunpouGroups.map((g) => ({
         id: g.id,
         label: `${g.shortTitle} (${g.items.length})`,
       })),
     ],
-    []
+    [allBunpouList.length, bunpouGroups]
   );
 
   const filteredGroups = useMemo(() => {
     const q = search.trim().toLowerCase();
     const groups =
       category === 'all'
-        ? BUNPOU_GROUPS
-        : BUNPOU_GROUPS.filter((g) => g.id === category);
+        ? bunpouGroups
+        : bunpouGroups.filter((g) => g.id === category);
 
     return groups
       .map((group) => {
@@ -56,7 +74,7 @@ export default function BunpouSection({
         return { ...group, filteredItems: items };
       })
       .filter((g) => g.filteredItems.length > 0);
-  }, [category, search]);
+  }, [bunpouGroups, category, search]);
 
   return (
     <section className="space-y-6">
@@ -65,16 +83,13 @@ export default function BunpouSection({
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-full bg-sakura-50 text-sakura-700 text-xs font-bold">
-                {ALL_BUNPOU_LIST.length} Pola • {BUNPOU_GROUPS.length} Kelompok
+                {allBunpouList.length} Pola • {bunpouGroups.length} Kelompok
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Tata Bahasa JLPT N5 (Bunpou)
+              Tata Bahasa JLPT {levelLabel} (Bunpou)
             </h2>
-            <p className="text-sm text-slate-600 mt-0.5">
-              Kuasai partikel dasar, bentuk ～て, pola perbandingan, alasan,
-              hingga perubahan kondisi.
-            </p>
+            <p className="text-sm text-slate-600 mt-0.5">{subtitle}</p>
           </div>
 
           <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl px-4 py-3 flex items-center gap-3 self-start md:self-center">
@@ -86,7 +101,7 @@ export default function BunpouSection({
                 Progres Hafalan Bunpou
               </div>
               <div className="text-sm sm:text-base font-bold text-emerald-900">
-                {masteredCount} / {ALL_BUNPOU_LIST.length} Pola Hafal (
+                {masteredCount} / {allBunpouList.length} Pola Hafal (
                 {masteredPct}%)
               </div>
             </div>

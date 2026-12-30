@@ -34,6 +34,13 @@ interface AccountModalProps {
     vocab: number;
     bunpou: number;
   };
+  totals?: {
+    roadmap: number;
+    kanji: number;
+    vocab: number;
+    bunpou: number;
+  };
+  levelLabel?: string;
   onLogin: (
     email: string,
     password: string,
@@ -58,6 +65,8 @@ export default function AccountModal({
   lastSyncedAt,
   deviceUid,
   stats,
+  totals,
+  levelLabel = 'N5',
   onLogin,
   onRegister,
   onLogout,
@@ -77,6 +86,13 @@ export default function AccountModal({
   const [regInfo, setRegInfo] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
+
+  const resolvedTotals = totals ?? {
+    roadmap: TOTAL_ROADMAP_ITEMS,
+    kanji: ALL_KANJI_LIST.length,
+    vocab: ALL_VOCAB_LIST.length,
+    bunpou: ALL_BUNPOU_LIST.length,
+  };
 
   if (!isOpen) return null;
 
@@ -183,7 +199,7 @@ export default function AccountModal({
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
               Masuk dengan email yang sama di laptop, HP, dan tablet agar
-              progres belajar JLPT N5 selalu tersinkronisasi.
+              progres belajar JLPT {levelLabel} selalu tersinkronisasi.
             </p>
           </div>
           <button
@@ -246,29 +262,35 @@ export default function AccountModal({
 
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-indigojp-100 text-xs">
                 <div className="bg-white rounded-xl p-2.5 border border-indigojp-100/80">
-                  <span className="text-slate-400 block">Roadmap</span>
-                  <span className="font-bold text-slate-800">
-                    {stats.roadmap} / {TOTAL_ROADMAP_ITEMS}
+                  <span className="text-slate-400 block">
+                    Roadmap {levelLabel}
                   </span>
-                </div>
-                <div className="bg-white rounded-xl p-2.5 border border-indigojp-100/80">
-                  <span className="text-slate-400 block">Kanji Hafal</span>
                   <span className="font-bold text-slate-800">
-                    {stats.kanji} / {ALL_KANJI_LIST.length}
-                  </span>
-                </div>
-                <div className="bg-white rounded-xl p-2.5 border border-indigojp-100/80">
-                  <span className="text-slate-400 block">Kosakata Hafal</span>
-                  <span className="font-bold text-slate-800">
-                    {stats.vocab} / {ALL_VOCAB_LIST.length}
+                    {stats.roadmap} / {resolvedTotals.roadmap}
                   </span>
                 </div>
                 <div className="bg-white rounded-xl p-2.5 border border-indigojp-100/80">
                   <span className="text-slate-400 block">
-                    Tata Bahasa Hafal
+                    Kanji {levelLabel} Hafal
                   </span>
                   <span className="font-bold text-slate-800">
-                    {stats.bunpou} / {ALL_BUNPOU_LIST.length}
+                    {stats.kanji} / {resolvedTotals.kanji}
+                  </span>
+                </div>
+                <div className="bg-white rounded-xl p-2.5 border border-indigojp-100/80">
+                  <span className="text-slate-400 block">
+                    Kosakata {levelLabel} Hafal
+                  </span>
+                  <span className="font-bold text-slate-800">
+                    {stats.vocab} / {resolvedTotals.vocab}
+                  </span>
+                </div>
+                <div className="bg-white rounded-xl p-2.5 border border-indigojp-100/80">
+                  <span className="text-slate-400 block">
+                    Tata Bahasa {levelLabel} Hafal
+                  </span>
+                  <span className="font-bold text-slate-800">
+                    {stats.bunpou} / {resolvedTotals.bunpou}
                   </span>
                 </div>
               </div>

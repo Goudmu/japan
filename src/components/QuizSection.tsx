@@ -5,11 +5,11 @@ import {
   QUIZ_TOPIC_GROUPS,
   QUIZ_TYPE_META,
   buildQuestionsForTopic,
-  getAllQuizItems,
   type QuizDialogQuestion,
   type QuizListeningQuestion,
   type QuizQuestion,
   type QuizQuestionType,
+  type QuizTopicGroup,
   type QuizTypeFilter,
 } from '@/data/quiz';
 import {
@@ -59,6 +59,9 @@ function emptyTypeStats(): TypeStatsMap {
 interface QuizSectionProps {
   speakJP: (text: string, voiceOverride?: GeminiVoiceName) => void;
   speakDialog: (payload: SpeakDialogPayload) => void;
+  levelLabel?: string;
+  topicGroups?: QuizTopicGroup[];
+  showDictation?: boolean;
 }
 
 function buildDialogSpeechPayload(q: QuizDialogQuestion): SpeakDialogPayload {
@@ -100,6 +103,9 @@ function buildListeningSpeechPayload(
 export default function QuizSection({
   speakJP,
   speakDialog,
+  levelLabel = 'N5',
+  topicGroups = QUIZ_TOPIC_GROUPS,
+  showDictation = true,
 }: QuizSectionProps) {
   const [screen, setScreen] = useState<QuizScreen>('lobby');
   const [typeFilter, setTypeFilter] = useState<QuizTypeFilter>('all');
@@ -207,12 +213,13 @@ export default function QuizSection({
     setActiveTopicId(topicId);
     let pool: QuizQuestion[] = [];
     if (topicId === 'all') {
-      pool = getAllQuizItems(typeFilter);
+      pool = topicGroups.flatMap((g) => buildQuestionsForTopic(g, typeFilter));
     } else {
-      const grp = QUIZ_TOPIC_GROUPS.find((g) => g.id === topicId);
+      const grp = topicGroups.find((g) => g.id === topicId);
       if (!grp) return;
       pool = buildQuestionsForTopic(grp, typeFilter);
     }
+    if (pool.length === 0) return;
 
     const shuffled = shuffleArray(pool);
     const nextQueue = lengthMode === '10' ? shuffled.slice(0, 10) : shuffled;
@@ -414,16 +421,44 @@ export default function QuizSection({
   };
 
   // Lobby counts
+  const availableTypes = useMemo(() => {
+    const counts: Record<QuizQuestionType, number> = {
+      furigana: 0,
+      grammar: 0,
+      arrange: 0,
+      dialog: 0,
+      reading: 0,
+      image: 0,
+      listening: 0,
+      listening_v4: 0,
+    };
+    for (const g of topicGroups) {
+      counts.furigana += g.furigana.length;
+      counts.grammar += g.grammar.length;
+      counts.arrange += g.arrange.length;
+      counts.dialog += g.dialog.length;
+      counts.reading += g.reading.length;
+      counts.image += g.image.length;
+      counts.listening += g.listening.length;
+      counts.listening_v4 += g.listeningV4.length;
+    }
+    return counts;
+  }, [topicGroups]);
+
   const allFilteredCount = useMemo(
-    () => getAllQuizItems(typeFilter).length,
-    [typeFilter]
+    () =>
+      topicGroups.reduce(
+        (sum, g) => sum + buildQuestionsForTopic(g, typeFilter).length,
+        0
+      ),
+    [topicGroups, typeFilter]
   );
   const allSessionCount =
     lengthMode === '10' ? Math.min(10, allFilteredCount) : allFilteredCount;
 
   const resultTotal = queue.length;
   const resultPct = resultTotal ? Math.round((score / resultTotal) * 100) : 0;
-  const activeTopicObj = QUIZ_TOPIC_GROUPS.find((g) => g.id === activeTopicId);
+  const activeTopicObj = topicGroups.find((g) => g.id === activeTopicId);
 
   return (
     <section className="space-y-6">
@@ -435,11 +470,12 @@ export default function QuizSection({
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold">
-                    {QUIZ_TOPIC_GROUPS.length} Kelompok Topik + 1 Kelompok Video Dictation
+                    {topicGroups.length} Kelompok Topik
+                    {showDictation ? ' + 1 Kelompok Video Dictation' : ''}
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                  Latihan Soal Interaktif JLPT N5
+                  Latihan Soal Interaktif JLPT {levelLabel}
                 </h2>
                 <p className="text-sm text-slate-600 mt-0.5">
                   Pilih kelompok topik, tipe soal, serta jumlah soal (10 acak
@@ -492,7 +528,9 @@ export default function QuizSection({
                     ['listening', '🎧 7. Listening (聴解)'],
                     ['listening_v4', '🎙️ 8. Listening Baru (Coba Eleven_v4)'],
                   ] as const
-                ).map(([t, label]) => {
+                )
+                  .filter(([t]) => t === 'all' || availableTypes[t] > 0)
+                  .map(([t, label]) => {
                   const active = typeFilter === t;
                   return (
                     <button
@@ -530,19 +568,21 @@ export default function QuizSection({
                   Semua Topik (Campuran)
                 </h3>
                 <p className="text-xs sm:text-sm xl:text-[15px] text-indigojp-200">
-                  Latihan acak lintas 9 kelompok kosakata &amp; tata bahasa N5.
+                  Latihan acak lintas {topicGroups.length} kelompok kosakata &amp;
+                  tata bahasa {levelLabel}.
                 </p>
               </div>
               <button
                 type="button"
+                disabled={allSessionCount === 0}
                 onClick={() => startTopicQuiz('all')}
-                className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors shadow-sm cursor-pointer"
+                className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-sakura-600 hover:bg-sakura-500 disabled:opacity-50 text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors shadow-sm cursor-pointer"
               >
                 Mulai ({allSessionCount} Soal) →
               </button>
             </div>
 
-            {QUIZ_TOPIC_GROUPS.map((g) => {
+            {topicGroups.map((g) => {
               const avail = buildQuestionsForTopic(g, typeFilter).length;
               const sessionCount =
                 lengthMode === '10' ? Math.min(10, avail) : avail;
@@ -564,36 +604,53 @@ export default function QuizSection({
                       {g.title}
                     </h3>
                     <div className="flex flex-wrap gap-1.5 text-xs text-slate-500">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        🔤 {g.furigana.length}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        🧩 {g.grammar.length}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        🧱 {g.arrange.length}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        💬 {g.dialog.length}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        📖 {g.reading.length}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        🖼️ {g.image.length}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        🎧 {g.listening.length}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                        🎙️ {g.listeningV4.length}
-                      </span>
+                      {g.furigana.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🔤 {g.furigana.length}
+                        </span>
+                      )}
+                      {g.grammar.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🧩 {g.grammar.length}
+                        </span>
+                      )}
+                      {g.arrange.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🧱 {g.arrange.length}
+                        </span>
+                      )}
+                      {g.dialog.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          💬 {g.dialog.length}
+                        </span>
+                      )}
+                      {g.reading.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          📖 {g.reading.length}
+                        </span>
+                      )}
+                      {g.image.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🖼️ {g.image.length}
+                        </span>
+                      )}
+                      {g.listening.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🎧 {g.listening.length}
+                        </span>
+                      )}
+                      {g.listeningV4.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🎙️ {g.listeningV4.length}
+                        </span>
+                      )}
                     </div>
                   </div>
                   <button
                     type="button"
+                    disabled={sessionCount === 0}
                     onClick={() => startTopicQuiz(g.id)}
-                    className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-indigojp-50 hover:bg-indigojp-700 text-indigojp-700 hover:text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer"
+                    className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-indigojp-50 hover:bg-indigojp-700 disabled:opacity-50 text-indigojp-700 hover:text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer"
                   >
                     Mulai ({sessionCount} Soal) →
                   </button>
@@ -603,6 +660,7 @@ export default function QuizSection({
           </div>
 
           {/* DEDICATED NEW GROUP: YOUTUBE VIDEO DICTATION */}
+          {showDictation && (
           <div className="bg-gradient-to-br from-slate-900 via-indigojp-900 to-indigojp-800 rounded-2xl md:rounded-3xl border border-indigojp-700/80 p-5 sm:p-6 md:p-7 shadow-sm space-y-5 text-white">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-1.5">
@@ -763,6 +821,7 @@ export default function QuizSection({
               })}
             </div>
           </div>
+          )}
         </div>
       )}
 
@@ -1733,7 +1792,7 @@ export default function QuizSection({
                   <div className="rounded-2xl bg-gradient-to-br from-indigojp-900 to-indigojp-800 text-white p-5 md:p-6 xl:p-7 space-y-4 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-indigojp-200">
-                        Situasi Percakapan (JLPT N5)
+                        Situasi Percakapan (JLPT {levelLabel})
                       </span>
                       <div className="flex items-center gap-1.5 text-xs">
                         <span className="px-2.5 py-0.5 rounded-full bg-white/15 font-semibold">
@@ -2034,7 +2093,7 @@ export default function QuizSection({
               </h3>
               <p className="text-sm md:text-base xl:text-lg text-slate-600 mt-1.5">
                 {resultPct >= 85
-                  ? 'Luar biasa! Pemahaman N5 kamu sangat mantap.'
+                  ? `Luar biasa! Pemahaman ${levelLabel} kamu sangat mantap.`
                   : 'Bagus! Cek evaluasi di bawah untuk memperkuat materi yang masih salah.'}
               </p>
             </div>

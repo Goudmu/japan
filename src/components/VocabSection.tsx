@@ -5,6 +5,7 @@ import {
   ALL_VOCAB_LIST,
   VOCAB_RAW_GROUPS,
   type VocabEntry,
+  type VocabMainGroup,
 } from '@/data/vocab';
 import {
   getVocabShadowTarget,
@@ -32,13 +33,17 @@ interface VocabSectionProps {
   vocabMastered: Set<string>;
   onToggleMastered: (id: string) => void;
   speakJP: (text: string) => void;
+  levelLabel?: string;
+  vocabGroups?: VocabMainGroup[];
+  allVocabList?: VocabEntry[];
 }
 
 function buildVocabOptions(
   target: VocabEntry,
-  queue: VocabEntry[]
+  queue: VocabEntry[],
+  fallbackPool: VocabEntry[] = ALL_VOCAB_LIST
 ): VocabEntry[] {
-  const source = (queue.length >= 4 ? queue : ALL_VOCAB_LIST).filter(
+  const source = (queue.length >= 4 ? queue : fallbackPool).filter(
     (x) => x.id !== target.id
   );
   return shuffleArray([target, ...shuffleArray(source).slice(0, 3)]);
@@ -48,6 +53,9 @@ export default function VocabSection({
   vocabMastered,
   onToggleMastered,
   speakJP,
+  levelLabel = 'N5',
+  vocabGroups = VOCAB_RAW_GROUPS,
+  allVocabList = ALL_VOCAB_LIST,
 }: VocabSectionProps) {
   const [viewMode, setViewMode] = useState<VocabViewMode>('list');
   const [mainCat, setMainCat] = useState<string>('all');
@@ -73,7 +81,7 @@ export default function VocabSection({
   // Writing practice state
   const [writeOrder, setWriteOrder] = useState<WriteOrder>('random');
   const [writeShowHint, setWriteShowHint] = useState(true);
-  const [writePool, setWritePool] = useState<VocabEntry[]>(ALL_VOCAB_LIST);
+  const [writePool, setWritePool] = useState<VocabEntry[]>(allVocabList);
   const [writePos, setWritePos] = useState(0);
   const [strokes, setStrokes] = useState<NormPoint[][]>([]);
   const [revealed, setRevealed] = useState(false);
@@ -96,13 +104,16 @@ export default function VocabSection({
     return () => clearQuizTimer();
   }, [clearQuizTimer]);
 
-  const filterVocab = useCallback((mCat: string, sCat: string) => {
-    return ALL_VOCAB_LIST.filter((v) => {
-      if (mCat !== 'all' && v.mainId !== mCat) return false;
-      if (sCat !== 'all' && v.subId !== sCat) return false;
-      return true;
-    });
-  }, []);
+  const filterVocab = useCallback(
+    (mCat: string, sCat: string) => {
+      return allVocabList.filter((v) => {
+        if (mCat !== 'all' && v.mainId !== mCat) return false;
+        if (sCat !== 'all' && v.subId !== sCat) return false;
+        return true;
+      });
+    },
+    [allVocabList]
+  );
 
   const filteredList = useMemo(
     () => filterVocab(mainCat, subCat),
@@ -124,17 +135,17 @@ export default function VocabSection({
 
   const activeCategoryLabel = useMemo(() => {
     if (subCat !== 'all') {
-      for (const g of VOCAB_RAW_GROUPS) {
+      for (const g of vocabGroups) {
         const sub = g.subcategories.find((s) => s.subId === subCat);
         if (sub) return `${g.mainShort} • ${sub.subTitle}`;
       }
     }
     if (mainCat !== 'all') {
-      const g = VOCAB_RAW_GROUPS.find((x) => x.mainId === mainCat);
+      const g = vocabGroups.find((x) => x.mainId === mainCat);
       if (g) return g.mainTitle;
     }
-    return `Semua Kosakata (${ALL_VOCAB_LIST.length})`;
-  }, [mainCat, subCat]);
+    return `Semua Kosakata (${allVocabList.length})`;
+  }, [allVocabList.length, mainCat, subCat, vocabGroups]);
 
   const speakVocab = useCallback(
     (v: VocabEntry) => {
@@ -155,7 +166,7 @@ export default function VocabSection({
       if (shuffled.length > 0) {
         setQuizStep({
           target: shuffled[0],
-          options: buildVocabOptions(shuffled[0], shuffled),
+          options: buildVocabOptions(shuffled[0], shuffled, allVocabList),
           selectedId: null,
           isCorrect: null,
         });
@@ -163,7 +174,7 @@ export default function VocabSection({
         setQuizStep(null);
       }
     },
-    [clearQuizTimer]
+    [allVocabList, clearQuizTimer]
   );
 
   const resetWritingItemState = useCallback(() => {
@@ -284,7 +295,7 @@ export default function VocabSection({
         const nextTarget = quizQueue[nextIdx];
         setQuizStep({
           target: nextTarget,
-          options: buildVocabOptions(nextTarget, quizQueue),
+          options: buildVocabOptions(nextTarget, quizQueue, allVocabList),
           selectedId: null,
           isCorrect: null,
         });
@@ -450,7 +461,7 @@ export default function VocabSection({
       applyCategoryChange(val.slice(5), 'all');
     } else if (val.startsWith('sub:')) {
       const targetSub = val.slice(4);
-      const parentGroup = VOCAB_RAW_GROUPS.find((g) =>
+      const parentGroup = vocabGroups.find((g) =>
         g.subcategories.some((s) => s.subId === targetSub)
       );
       applyCategoryChange(parentGroup ? parentGroup.mainId : 'all', targetSub);
@@ -498,20 +509,20 @@ export default function VocabSection({
 
   const mainPills = useMemo(
     () => [
-      { id: 'all', label: `Semua (${ALL_VOCAB_LIST.length})` },
-      ...VOCAB_RAW_GROUPS.map((g) => {
+      { id: 'all', label: `Semua (${allVocabList.length})` },
+      ...vocabGroups.map((g) => {
         const total = g.subcategories.reduce((s, x) => s + x.items.length, 0);
         return { id: g.mainId, label: `${g.mainShort} (${total})` };
       }),
     ],
-    []
+    [allVocabList.length, vocabGroups]
   );
 
   const subPills = useMemo(() => {
     const activeMainGroups =
       mainCat === 'all'
-        ? VOCAB_RAW_GROUPS
-        : VOCAB_RAW_GROUPS.filter((g) => g.mainId === mainCat);
+        ? vocabGroups
+        : vocabGroups.filter((g) => g.mainId === mainCat);
     return [
       { id: 'all', label: 'Semua Sub-kategori' },
       ...activeMainGroups.flatMap((g) =>
@@ -521,14 +532,19 @@ export default function VocabSection({
         }))
       ),
     ];
-  }, [mainCat]);
+  }, [mainCat, vocabGroups]);
 
-  const masteredCount = vocabMastered.size;
-  const masteredPct = Math.round((masteredCount / ALL_VOCAB_LIST.length) * 100);
+  const masteredCount = useMemo(
+    () => allVocabList.filter((item) => vocabMastered.has(item.id)).length,
+    [allVocabList, vocabMastered]
+  );
+  const masteredPct = allVocabList.length
+    ? Math.round((masteredCount / allVocabList.length) * 100)
+    : 0;
 
   const safeCardIdx =
     filteredList.length > 0 ? cardIdx % filteredList.length : 0;
-  const currentCard = filteredList[safeCardIdx] ?? ALL_VOCAB_LIST[0];
+  const currentCard = filteredList[safeCardIdx] ?? allVocabList[0];
   const isCurrentCardMastered = vocabMastered.has(currentCard.id);
   const isCurrentWritingMastered = currentWritingVocab
     ? vocabMastered.has(currentWritingVocab.id)
@@ -548,14 +564,14 @@ export default function VocabSection({
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold">
-                {ALL_VOCAB_LIST.length} Kosakata • Kata Kerja, Sifat &amp; Benda
+                {allVocabList.length} Kosakata • Kata Kerja, Sifat &amp; Benda
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Kamus &amp; Latihan Kosakata JLPT N5
+              Kamus &amp; Latihan Kosakata JLPT {levelLabel}
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
-              Pelajari kosakata inti N5 lengkap dengan bacaan hiragana,
+              Pelajari kosakata inti {levelLabel} lengkap dengan bacaan hiragana,
               pelafalan audio, flashcard, dan kuis.
             </p>
           </div>
@@ -569,7 +585,7 @@ export default function VocabSection({
                 Progres Hafalan Kosakata
               </div>
               <div className="text-sm sm:text-base font-bold text-emerald-900">
-                {masteredCount} / {ALL_VOCAB_LIST.length} Kata Hafal (
+                {masteredCount} / {allVocabList.length} Kata Hafal (
                 {masteredPct}%)
               </div>
             </div>
@@ -1189,9 +1205,9 @@ export default function VocabSection({
                 className="w-full sm:w-auto min-w-[240px] max-w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sakura-500/30 focus:border-sakura-500"
               >
                 <option value="all">
-                  Semua Kosakata ({ALL_VOCAB_LIST.length} Kata)
+                  Semua Kosakata ({allVocabList.length} Kata)
                 </option>
-                {VOCAB_RAW_GROUPS.map((g) => {
+                {vocabGroups.map((g) => {
                   const groupTotal = g.subcategories.reduce(
                     (sum, s) => sum + s.items.length,
                     0
