@@ -1128,7 +1128,7 @@ export default function QuizSection({
                 <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-1.5 pb-0.5 md:pb-0">
                   {(
                     [
-                      ['all', '✨ Semua 8 Tipe'],
+                      ['all', '✨ Semua Tipe'],
                       ['vocab', '🗂️ Kosakata'],
                       ['furigana', '🔤 Furigana'],
                       ['grammar', '🧩 Tata Bahasa'],
@@ -1138,7 +1138,9 @@ export default function QuizSection({
                       ['image', '🖼️ Gambar'],
                       ['listening_v4', '🎧 Listening (eleven_v4)'],
                     ] as const
-                  ).map(([t, label]) => {
+                  )
+                    .filter(([t]) => t === 'all' || availableTypes[t] > 0)
+                    .map(([t, label]) => {
                     const active = typeFilter === t;
                     return (
                       <button
@@ -1263,32 +1265,48 @@ export default function QuizSection({
                         </div>
                       </div>
 
-                      {/* All 8 Question Type Counts */}
+                      {/* Active Question Type Counts */}
                       <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-600">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          🗂️ {stage.vocabItems.length}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          🔤 {stage.furigana.length}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          🧩 {stage.grammar.length}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          🧱 {stage.arrange.length}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          💬 {stage.dialog.length}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          📖 {stage.reading.length}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          🖼️ {stage.image.length}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-indigojp-50 border border-indigojp-100 text-indigojp-700 font-semibold">
-                          🎧 {stage.listeningV4.length} (v4)
-                        </span>
+                        {stage.vocabItems.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                            🗂️ {stage.vocabItems.length}
+                          </span>
+                        )}
+                        {stage.furigana.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                            🔤 {stage.furigana.length}
+                          </span>
+                        )}
+                        {stage.grammar.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                            🧩 {stage.grammar.length}
+                          </span>
+                        )}
+                        {stage.arrange.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                            🧱 {stage.arrange.length}
+                          </span>
+                        )}
+                        {stage.dialog.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                            💬 {stage.dialog.length}
+                          </span>
+                        )}
+                        {stage.reading.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                            📖 {stage.reading.length}
+                          </span>
+                        )}
+                        {stage.image.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                            🖼️ {stage.image.length}
+                          </span>
+                        )}
+                        {stage.listeningV4.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md bg-indigojp-50 border border-indigojp-100 text-indigojp-700 font-semibold">
+                            🎧 {stage.listeningV4.length} (v4)
+                          </span>
+                        )}
                       </div>
                     </div>
 

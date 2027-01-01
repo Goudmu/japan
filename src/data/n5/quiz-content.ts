@@ -108,8 +108,8 @@ export const N5_QUIZ_CONTENT: Record<string, N5UnitQuizContent> = {
           },
           {
             speaker: 'B',
-            jp: 'リクです。今、東京の大学に___2___います。',
-            id: 'Saya Riku. Sekarang saya tinggal di dekat universitas Tokyo (tinggal di sini).',
+            jp: 'リクです。今、東京の大学の近くに___2___います。',
+            id: 'Saya Riku. Sekarang saya tinggal di dekat universitas Tokyo.',
           },
           {
             speaker: 'A',
@@ -516,7 +516,7 @@ export const N5_QUIZ_CONTENT: Record<string, N5UnitQuizContent> = {
   'n5-unit-4': {
     furigana: [
       [
-        '毎朝 <u>朝ご飯</u>と コーヒーを 飲みます。',
+        '毎朝 <u>朝ご飯</u>を 食べて コーヒーを 飲みます。',
         ['あさごはん', 'ひるごはん', 'ばんごはん', 'たべもの'],
         0,
         '毎朝朝ご飯を食べてコーヒーを飲みます。',

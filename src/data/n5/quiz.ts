@@ -1,12 +1,13 @@
 import type { QuizTopicGroup } from '@/data/quiz';
 import { N5_VOCAB_THEMES } from './vocab-themes';
 import { N5_QUIZ_CONTENT } from './quiz-content';
-import { build10StagesForN5Unit } from './stage-builder';
+import { buildAllN5UnitsStages } from './stage-builder';
+
+const STAGES_BY_UNIT = buildAllN5UnitsStages(N5_VOCAB_THEMES, N5_QUIZ_CONTENT);
 
 export const N5_QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = N5_VOCAB_THEMES.map(
   (theme) => {
-    const seedContent = N5_QUIZ_CONTENT[theme.id];
-    const stages = build10StagesForN5Unit(theme, seedContent);
+    const stages = STAGES_BY_UNIT[theme.id] ?? [];
     return {
       id: theme.id,
       icon: theme.icon,
