@@ -12,6 +12,7 @@ import {
   getKanjiSpeechText,
   shuffleArray,
 } from '@/lib/utils';
+import type { KanjiRecallMap } from '@/lib/kanji-recall';
 
 type KanjiViewMode = 'group' | 'flashcard' | 'quiz' | 'write';
 type KanjiQuizType = 'meaning' | 'reading';
@@ -32,6 +33,8 @@ interface KanjiQuizState {
 interface KanjiSectionProps {
   kanjiMastered: Set<string>;
   onToggleMastered: (kanjiChar: string) => void;
+  kanjiRecall?: KanjiRecallMap;
+  onAddToRecall?: (kanjiChar: string) => void;
   speakJP: (text: string) => void;
   levelLabel?: string;
   kanjiGroups?: KanjiGroup[];
@@ -72,6 +75,8 @@ function buildKanjiQuestion(
 export default function KanjiSection({
   kanjiMastered,
   onToggleMastered,
+  kanjiRecall = {},
+  onAddToRecall,
   speakJP,
   levelLabel = 'N5',
   kanjiGroups = KANJI_GROUPS,
@@ -414,7 +419,11 @@ export default function KanjiSection({
     const target = quizQuestion.target;
     const correct = selectedK === target.k;
     setQuizTotal((t) => t + 1);
-    if (correct) setQuizScore((s) => s + 1);
+    if (correct) {
+      setQuizScore((s) => s + 1);
+    } else if (onAddToRecall) {
+      onAddToRecall(target.k);
+    }
     setQuizQuestion({
       ...quizQuestion,
       selectedK,
@@ -465,9 +474,13 @@ export default function KanjiSection({
     filteredList.length > 0 ? cardIdx % filteredList.length : 0;
   const currentCard = filteredList[safeCardIdx] ?? allKanjiList[0];
   const isCurrentCardMastered = kanjiMastered.has(currentCard.k);
+  const currentCardRecall = kanjiRecall[currentCard.k];
   const isCurrentWritingMastered = currentWritingKanji
     ? kanjiMastered.has(currentWritingKanji.k)
     : false;
+  const currentWritingRecall = currentWritingKanji
+    ? kanjiRecall[currentWritingKanji.k]
+    : undefined;
 
   const categoryPills = useMemo(
     () => [
@@ -654,17 +667,39 @@ export default function KanjiSection({
                               <div className="font-bold text-sm text-slate-900 leading-snug">
                                 {item.arti}
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => onToggleMastered(item.k)}
-                                className={`shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
-                                  mastered
-                                    ? 'bg-emerald-600 text-white border-emerald-600'
-                                    : 'bg-white text-slate-500 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
-                                }`}
-                              >
-                                {mastered ? '✓ Hafal' : '☆ Hafal'}
-                              </button>
+                              <div className="flex items-center gap-1 shrink-0">
+                                {onAddToRecall && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onAddToRecall(item.k)}
+                                    title={
+                                      kanjiRecall[item.k]
+                                        ? `Di Recall Day ${kanjiRecall[item.k].day} — klik jika lupa lagi (reset Day 1)`
+                                        : 'Masukkan ke Recall (Day 1)'
+                                    }
+                                    className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                                      kanjiRecall[item.k]
+                                        ? 'bg-sakura-600 text-white border-sakura-600'
+                                        : 'bg-white text-sakura-600 border-sakura-200 hover:bg-sakura-50'
+                                    }`}
+                                  >
+                                    {kanjiRecall[item.k]
+                                      ? `🔁 D${kanjiRecall[item.k].day}`
+                                      : '🔁 Lupa'}
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => onToggleMastered(item.k)}
+                                  className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                                    mastered
+                                      ? 'bg-emerald-600 text-white border-emerald-600'
+                                      : 'bg-white text-slate-500 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
+                                  }`}
+                                >
+                                  {mastered ? '✓ Hafal' : '☆ Hafal'}
+                                </button>
+                              </div>
                             </div>
                             <div className="text-xs text-slate-700 flex items-center gap-1.5">
                               <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">
@@ -843,6 +878,22 @@ export default function KanjiSection({
               Berikutnya →
             </button>
           </div>
+
+          {onAddToRecall && (
+            <button
+              type="button"
+              onClick={() => onAddToRecall(currentCard.k)}
+              className={`w-full py-2.5 px-4 rounded-xl border font-semibold text-xs sm:text-sm transition-colors shadow-2xs cursor-pointer ${
+                currentCardRecall
+                  ? 'bg-sakura-600 hover:bg-sakura-700 text-white border-sakura-600'
+                  : 'bg-sakura-50 hover:bg-sakura-100 text-sakura-700 border-sakura-200'
+              }`}
+            >
+              {currentCardRecall
+                ? `🔁 Sudah di Recall (Day ${currentCardRecall.day}/7) — Klik jika lupa lagi (Reset Day 1)`
+                : '🔁 Lupa Kanji Ini — Masukkan ke Recall (Day 1)'}
+            </button>
+          )}
         </div>
       )}
 
@@ -1000,7 +1051,7 @@ export default function KanjiSection({
             {quizQuestion.isCorrect === true &&
               `✓ Benar! ${quizQuestion.target.word} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})`}
             {quizQuestion.isCorrect === false &&
-              `✗ Jawaban benar: ${quizQuestion.target.word} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})`}
+              `✗ Jawaban benar: ${quizQuestion.target.word} = ${quizQuestion.target.arti} (${getKanjiReadingLabel(quizQuestion.target)})${onAddToRecall ? ' • 🔁 Masuk Recall Day 1' : ''}`}
           </div>
             </>
           )}
@@ -1175,17 +1226,34 @@ export default function KanjiSection({
                 {revealed ? currentWritingKanji.word : '？'}
               </div>
               {revealed && (
-                <button
-                  type="button"
-                  onClick={() => onToggleMastered(currentWritingKanji.k)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
-                    isCurrentWritingMastered
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
-                  }`}
-                >
-                  {isCurrentWritingMastered ? '✓ Hafal' : '☆ Hafal'}
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onToggleMastered(currentWritingKanji.k)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                      isCurrentWritingMastered
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
+                    }`}
+                  >
+                    {isCurrentWritingMastered ? '✓ Hafal' : '☆ Hafal'}
+                  </button>
+                  {onAddToRecall && (
+                    <button
+                      type="button"
+                      onClick={() => onAddToRecall(currentWritingKanji.k)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                        currentWritingRecall
+                          ? 'bg-sakura-600 text-white border-sakura-600'
+                          : 'bg-sakura-50 text-sakura-700 border-sakura-200 hover:bg-sakura-100'
+                      }`}
+                    >
+                      {currentWritingRecall
+                        ? `🔁 D${currentWritingRecall.day}`
+                        : '🔁 Lupa'}
+                    </button>
+                  )}
+                </div>
               )}
             </div>
           </div>

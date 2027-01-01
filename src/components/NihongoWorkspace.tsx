@@ -20,10 +20,23 @@ import {
   createClient as createSupabaseClient,
   isSupabaseConfigured,
 } from '@/lib/supabase/client';
+import type { Json } from '@/lib/supabase/database.types';
+import {
+  addOrResetKanjiRecall,
+  formatIndonesianDate,
+  isRecallDue,
+  markRecallForgotten,
+  markRecallRemembered,
+  mergeKanjiRecallMaps,
+  parseKanjiRecallMap,
+  removeKanjiFromRecall,
+  type KanjiRecallMap,
+} from '@/lib/kanji-recall';
 
 import RoadmapSection from '@/components/RoadmapSection';
 import AksaraSection from '@/components/AksaraSection';
 import KanjiSection from '@/components/KanjiSection';
+import RecallSection from '@/components/RecallSection';
 import VocabSection from '@/components/VocabSection';
 import BunpouSection from '@/components/BunpouSection';
 import QuizSection from '@/components/QuizSection';
@@ -40,6 +53,7 @@ import AppShell, {
 interface ProgressSnapshot {
   roadmapDone: string[];
   kanjiMastered: string[];
+  kanjiRecall?: KanjiRecallMap;
   vocabMastered: string[];
   bunpouMastered: string[];
   updatedAt: number;
@@ -115,6 +129,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
   const [kanjiMastered, setKanjiMastered] = useState<Set<string>>(
     () => new Set()
   );
+  const [kanjiRecall, setKanjiRecall] = useState<KanjiRecallMap>(() => ({}));
   const [vocabMastered, setVocabMastered] = useState<Set<string>>(
     () => new Set()
   );
@@ -138,6 +153,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
   const progressRef = useRef({
     roadmapDone,
     kanjiMastered,
+    kanjiRecall,
     vocabMastered,
     bunpouMastered,
   });
@@ -145,10 +161,11 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
     progressRef.current = {
       roadmapDone,
       kanjiMastered,
+      kanjiRecall,
       vocabMastered,
       bunpouMastered,
     };
-  }, [roadmapDone, kanjiMastered, vocabMastered, bunpouMastered]);
+  }, [roadmapDone, kanjiMastered, kanjiRecall, vocabMastered, bunpouMastered]);
 
   const skipNextCloudPushRef = useRef(false);
   const cloudPushTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -185,6 +202,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
       sets: {
         roadmapDone: Set<string>;
         kanjiMastered: Set<string>;
+        kanjiRecall: KanjiRecallMap;
         vocabMastered: Set<string>;
         bunpouMastered: Set<string>;
       }
@@ -197,6 +215,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
           display_name: profile.displayName,
           roadmap_done: Array.from(sets.roadmapDone),
           kanji_mastered: Array.from(sets.kanjiMastered),
+          kanji_recall: sets.kanjiRecall as unknown as Json,
           vocab_mastered: Array.from(sets.vocabMastered),
           bunpou_mastered: Array.from(sets.bunpouMastered),
         },
@@ -226,7 +245,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
       const { data, error } = await supabase
         .from('user_progress')
         .select(
-          'display_name, roadmap_done, kanji_mastered, vocab_mastered, bunpou_mastered'
+          'display_name, roadmap_done, kanji_mastered, kanji_recall, vocab_mastered, bunpou_mastered'
         )
         .eq('user_id', user.id)
         .maybeSingle();
@@ -248,6 +267,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
       }
 
       const local = progressRef.current;
+      const remoteRecall = parseKanjiRecallMap(data.kanji_recall);
       const nextSets = mergeWithLocal
         ? {
             roadmapDone: new Set([
@@ -258,6 +278,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
               ...local.kanjiMastered,
               ...(data.kanji_mastered || []),
             ]),
+            kanjiRecall: mergeKanjiRecallMaps(local.kanjiRecall, remoteRecall),
             vocabMastered: new Set([
               ...local.vocabMastered,
               ...(data.vocab_mastered || []),
@@ -270,6 +291,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
         : {
             roadmapDone: new Set(data.roadmap_done || []),
             kanjiMastered: new Set(data.kanji_mastered || []),
+            kanjiRecall: remoteRecall,
             vocabMastered: new Set(data.vocab_mastered || []),
             bunpouMastered: new Set(data.bunpou_mastered || []),
           };
@@ -277,6 +299,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
       skipNextCloudPushRef.current = true;
       setRoadmapDone(nextSets.roadmapDone);
       setKanjiMastered(nextSets.kanjiMastered);
+      setKanjiRecall(nextSets.kanjiRecall);
       setVocabMastered(nextSets.vocabMastered);
       setBunpouMastered(nextSets.bunpouMastered);
 
@@ -320,6 +343,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
           setKanjiMastered(
             new Set(Array.isArray(data.kanjiMastered) ? data.kanjiMastered : [])
           );
+          setKanjiRecall(parseKanjiRecallMap(data.kanjiRecall));
           setVocabMastered(
             new Set(Array.isArray(data.vocabMastered) ? data.vocabMastered : [])
           );
@@ -388,6 +412,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
     const snapshot: ProgressSnapshot = {
       roadmapDone: Array.from(roadmapDone),
       kanjiMastered: Array.from(kanjiMastered),
+      kanjiRecall,
       vocabMastered: Array.from(vocabMastered),
       bunpouMastered: Array.from(bunpouMastered),
       updatedAt: Date.now(),
@@ -411,6 +436,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
       void pushProgressToSupabase(activeAccount, {
         roadmapDone,
         kanjiMastered,
+        kanjiRecall,
         vocabMastered,
         bunpouMastered,
       });
@@ -419,6 +445,7 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
     hydrated,
     roadmapDone,
     kanjiMastered,
+    kanjiRecall,
     vocabMastered,
     bunpouMastered,
     supabase,
@@ -741,6 +768,104 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
     });
   }, []);
 
+  // Kanji Recall (Day 1 - Day 7) callbacks
+  const handleAddOrResetRecall = useCallback(
+    (kanjiChar: string) => {
+      const result = addOrResetKanjiRecall(
+        progressRef.current.kanjiRecall,
+        kanjiChar
+      );
+      setKanjiRecall(result.nextMap);
+      setKanjiMastered((prev) => {
+        if (!prev.has(kanjiChar)) return prev;
+        const next = new Set(prev);
+        next.delete(kanjiChar);
+        return next;
+      });
+      if (result.wasReset && result.previousDay && result.previousDay > 1) {
+        showToast(
+          `🔁 Kanji 「${kanjiChar}」 direset dari Day ${result.previousDay} ke Day 1.`
+        );
+      } else if (result.wasReset) {
+        showToast(`🔁 Kanji 「${kanjiChar}」 tetap di Recall Day 1.`);
+      } else {
+        showToast(`🔁 Kanji 「${kanjiChar}」 masuk Recall (Day 1 / 7).`);
+      }
+    },
+    [showToast]
+  );
+
+  const handleMarkRecallRemembered = useCallback(
+    (kanjiChar: string) => {
+      const result = markRecallRemembered(
+        progressRef.current.kanjiRecall,
+        kanjiChar
+      );
+      if (result.lockedUntil) {
+        showToast(
+          `🔒 Kanji 「${kanjiChar}」 baru bisa dibuka pada ${formatIndonesianDate(result.lockedUntil, 'long')}.`
+        );
+        return;
+      }
+      setKanjiRecall(result.nextMap);
+      if (result.graduated) {
+        setKanjiMastered((prev) => {
+          const next = new Set(prev);
+          next.add(kanjiChar);
+          return next;
+        });
+        showToast(
+          `🏆 Selamat! Kanji 「${kanjiChar}」 lulus Recall 7 hari & ditandai Hafal!`
+        );
+      } else if (result.nextDay && result.nextReviewDate) {
+        showToast(
+          `✅ Mantap! Kanji 「${kanjiChar}」 naik ke Day ${result.nextDay} / 7 (terbuka ${formatIndonesianDate(result.nextReviewDate, 'short')}).`
+        );
+      }
+    },
+    [showToast]
+  );
+
+  const handleMarkRecallForgotten = useCallback(
+    (kanjiChar: string) => {
+      const result = markRecallForgotten(
+        progressRef.current.kanjiRecall,
+        kanjiChar
+      );
+      if (result.lockedUntil) {
+        showToast(
+          `🔒 Kanji 「${kanjiChar}」 baru bisa dibuka pada ${formatIndonesianDate(result.lockedUntil, 'long')}.`
+        );
+        return;
+      }
+      setKanjiRecall(result.nextMap);
+      setKanjiMastered((prev) => {
+        if (!prev.has(kanjiChar)) return prev;
+        const next = new Set(prev);
+        next.delete(kanjiChar);
+        return next;
+      });
+      if (result.previousDay && result.previousDay > 1) {
+        showToast(
+          `↺ Lupa di Day ${result.previousDay}! Kanji 「${kanjiChar}」 ulang dari Day 1.`
+        );
+      } else {
+        showToast(
+          `🔁 Kanji 「${kanjiChar}」 tetap di Day 1. Semangat ulang lagi!`
+        );
+      }
+    },
+    [showToast]
+  );
+
+  const handleRemoveRecall = useCallback(
+    (kanjiChar: string) => {
+      setKanjiRecall((prev) => removeKanjiFromRecall(prev, kanjiChar));
+      showToast(`🗑️ Kanji 「${kanjiChar}」 dihapus dari daftar Recall.`);
+    },
+    [showToast]
+  );
+
   const toggleVocabMastered = useCallback((vocabId: string) => {
     setVocabMastered((prev) => {
       const next = new Set(prev);
@@ -883,6 +1008,21 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
     [config.allKanjiList, kanjiMastered]
   );
 
+  const recallActiveCount = useMemo(
+    () =>
+      config.allKanjiList.filter((item) => Boolean(kanjiRecall[item.k])).length,
+    [config.allKanjiList, kanjiRecall]
+  );
+
+  const recallDueCount = useMemo(
+    () =>
+      config.allKanjiList.filter((item) => {
+        const entry = kanjiRecall[item.k];
+        return entry ? isRecallDue(entry) : false;
+      }).length,
+    [config.allKanjiList, kanjiRecall]
+  );
+
   const vocabDoneCount = useMemo(
     () =>
       config.allVocabList.filter((item) => vocabMastered.has(item.id)).length,
@@ -934,6 +1074,21 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
         progressLabel: `${kanjiDoneCount}/${config.allKanjiList.length} hafal`,
       },
       {
+        key: 'recall',
+        icon: '🔁',
+        label: 'Recall Kanji',
+        shortLabel: 'Recall',
+        description: 'Ulang kanji yang lupa selama 7 hari (Day 1 – Day 7)',
+        badge: recallDueCount > 0 ? recallDueCount : recallActiveCount,
+        badgeTone: recallDueCount > 0 ? 'sakura' : 'indigo',
+        progressLabel:
+          recallActiveCount === 0
+            ? 'Belum ada kanji lupa'
+            : recallDueCount > 0
+              ? `${recallDueCount} siap • ${recallActiveCount} aktif`
+              : `${recallActiveCount} aktif • beres hari ini`,
+      },
+      {
         key: 'kosakata',
         icon: '📖',
         label: 'Kosakata',
@@ -970,6 +1125,8 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
     bunpouDoneCount,
     config,
     kanjiDoneCount,
+    recallActiveCount,
+    recallDueCount,
     roadmapDoneCount,
     vocabDoneCount,
   ]);
@@ -1023,10 +1180,27 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
           <KanjiSection
             kanjiMastered={kanjiMastered}
             onToggleMastered={toggleKanjiMastered}
+            kanjiRecall={kanjiRecall}
+            onAddToRecall={handleAddOrResetRecall}
             speakJP={speakJP}
             levelLabel={config.label}
             kanjiGroups={config.kanjiGroups}
             allKanjiList={config.allKanjiList}
+          />
+        )}
+
+        {activeTab === 'recall' && (
+          <RecallSection
+            allKanjiList={config.allKanjiList}
+            kanjiMastered={kanjiMastered}
+            kanjiRecall={kanjiRecall}
+            onAddOrResetRecall={handleAddOrResetRecall}
+            onMarkRemembered={handleMarkRecallRemembered}
+            onMarkForgotten={handleMarkRecallForgotten}
+            onRemoveRecall={handleRemoveRecall}
+            onOpenKanjiTab={() => setActiveTab('kanji')}
+            speakJP={speakJP}
+            levelLabel={config.label}
           />
         )}
 

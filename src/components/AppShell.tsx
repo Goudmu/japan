@@ -11,6 +11,7 @@ export type TabKey =
   | 'roadmap'
   | 'aksara'
   | 'kanji'
+  | 'recall'
   | 'kosakata'
   | 'bunpou'
   | 'kuis';
@@ -81,7 +82,11 @@ export default function AppShell({
   const otherLevel: JlptLevel = level === 'n4' ? 'n5' : 'n4';
   const otherLevelLabel = otherLevel.toUpperCase();
   const mobileGridClass =
-    navTabs.length === 5 ? 'grid-cols-5' : 'grid-cols-6';
+    navTabs.length === 5
+      ? 'grid-cols-5'
+      : navTabs.length === 6
+        ? 'grid-cols-6'
+        : 'grid-cols-7';
 
   const statusDotClass = (() => {
     if (!account) return cloudEnabled ? 'bg-amber-400' : 'bg-slate-400';
@@ -184,6 +189,11 @@ export default function AppShell({
                   <span className="text-[10px] font-bold leading-tight text-center truncate max-w-full">
                     {tab.shortLabel}
                   </span>
+                  {tab.key === 'recall' && tab.badge !== undefined && tab.badge > 0 && (
+                    <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-sakura-600 text-white text-[9px] font-bold flex items-center justify-center">
+                      {tab.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -667,12 +677,17 @@ export default function AppShell({
                 key={tab.key}
                 type="button"
                 onClick={() => onSelectTab(tab.key)}
-                className={`flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl transition-all cursor-pointer ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl transition-all cursor-pointer ${
                   active
                     ? 'text-sakura-600 bg-sakura-50/90'
                     : 'text-slate-500 active:bg-slate-100'
                 }`}
               >
+                {tab.key === 'recall' && tab.badge !== undefined && tab.badge > 0 && (
+                  <span className="absolute top-0.5 right-1 min-w-4 h-4 px-1 rounded-full bg-sakura-600 text-white text-[9px] font-bold flex items-center justify-center">
+                    {tab.badge}
+                  </span>
+                )}
                 <span
                   className={`text-lg leading-none transition-transform ${
                     active ? 'scale-110' : ''
