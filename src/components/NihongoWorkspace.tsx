@@ -643,9 +643,12 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
       stopCurrentAudio();
 
       const fallbackText = cleanedLines.map((l) => l.text).join(' ');
-      const cacheKey = buildDialogAudioKey(payload.speakers, cleanedLines);
+      const baseKey = buildDialogAudioKey(payload.speakers, cleanedLines);
+      const cacheKey = payload.provider
+        ? `${payload.provider}|${payload.model || 'eleven_v4'}|${baseKey}`
+        : baseKey;
 
-      const staticUrl = staticAudioManifestRef.current[cacheKey];
+      const staticUrl = staticAudioManifestRef.current[baseKey];
       const cachedUrl = staticUrl || ttsBlobCacheRef.current.get(cacheKey);
       if (cachedUrl) {
         const audio = new Audio(cachedUrl);
@@ -679,6 +682,8 @@ export default function NihongoWorkspace({ level }: NihongoWorkspaceProps) {
         body: JSON.stringify({
           speakers: payload.speakers,
           lines: cleanedLines,
+          ...(payload.provider ? { provider: payload.provider } : {}),
+          ...(payload.model ? { model: payload.model } : {}),
         }),
         signal: controller.signal,
       })

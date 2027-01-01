@@ -1,5 +1,7 @@
 import { ALL_KANJI_LIST } from '@/data/kanji';
 import { ALL_VOCAB_LIST } from '@/data/vocab';
+import { N4_ALL_KANJI_LIST } from '@/data/n4/kanji';
+import { N4_ALL_VOCAB_LIST } from '@/data/n4/vocab';
 import { READING_EXTRA_FURIGANA } from '@/lib/furigana-readings';
 import { QUIZ_TOPIC_FURIGANA } from '@/lib/furigana-extra';
 
@@ -99,21 +101,21 @@ const EXTRA_FURIGANA: Record<string, string> = {
 
 const FURIGANA_DICT: Record<string, string> = {};
 
-// 1. Seed from 104 Kanji
-ALL_KANJI_LIST.forEach((item) => {
+// 1. Seed from N5 & N4 Kanji
+[...ALL_KANJI_LIST, ...N4_ALL_KANJI_LIST].forEach((item) => {
   const cleanKun =
     item.kun && item.kun !== '—'
       ? item.kun.split('・')[0].replace(/\(.*?\)/g, '')
       : '';
   const cleanOn =
     item.on && item.on !== '—' ? item.on.split('・')[0] : '';
-  if (item.k && (cleanKun || cleanOn)) {
+  if (item.k && (cleanKun || cleanOn) && !FURIGANA_DICT[item.k]) {
     FURIGANA_DICT[item.k] = cleanKun || cleanOn;
   }
 });
 
-// 2. Seed from all 472 vocabulary entries
-ALL_VOCAB_LIST.forEach((v) => {
+// 2. Seed from all N5 & N4 vocabulary entries
+[...ALL_VOCAB_LIST, ...N4_ALL_VOCAB_LIST].forEach((v) => {
   if (!v.r) return;
   const words = v.w.split('/').map((s) => s.trim());
   const readings = v.r.split('/').map((s) => s.trim());
@@ -129,7 +131,117 @@ Object.assign(
   FURIGANA_DICT,
   EXTRA_FURIGANA,
   READING_EXTRA_FURIGANA,
-  QUIZ_TOPIC_FURIGANA
+  QUIZ_TOPIC_FURIGANA,
+  {
+    '体験会': 'たいけんかい',
+    '集合時間': 'しゅうごうじかん',
+    '交流会': 'こうりゅうかい',
+    '担当者': 'たんとうしゃ',
+    '定休日': 'ていきゅうび',
+    '営業時間': 'えいぎょうじかん',
+    '見取り図': 'みとりず',
+    '座席表': 'ざせきひょう',
+    '価格表': 'かかくひょう',
+    '周辺地図': 'しゅうへんちず',
+    '路線図': 'ろせんず',
+    '所要時間': 'しょようじかん',
+    '片道運賃': 'かたみちうんちん',
+    '合計金額': 'ごうけいきんがく',
+    '振り返り': 'ふりかえり',
+    '伝言メモ': 'でんごんめも',
+    '問診図': 'もんしんず',
+    '部位': 'ぶい',
+    '予定表': 'よていひょう',
+    '開始時間': 'かいしじかん',
+    '持ち物': 'もちもの',
+    '持参': 'じさん',
+    '主催者': 'しゅさいしゃ',
+    '筆者': 'ひっしゃ',
+    '改善': 'かいぜん',
+    '調査': 'ちょうさ',
+    '比較': 'ひかく',
+    '変更点': 'へんこうてん',
+    '事前に': 'じぜんに',
+    '協力': 'きょうりょく',
+    '習慣': 'しゅうかん',
+    '手順': 'てじゅん',
+    '成果': 'せいか',
+    '努力': 'どりょく',
+    '実物': 'じつぶつ',
+    '偶然': 'ぐうぜん',
+    '周囲': 'しゅうい',
+    '目的地': 'もくてきち',
+    '税込価格': 'ぜいこみかかく',
+    '片道料金': 'かたみちりょうきん',
+    '席順': 'せきじゅん',
+    '強調': 'きょうちょう',
+    '閉館': 'へいかん',
+    '結局': 'けっきょく',
+    '比べ': 'くらべ',
+    '諦め': 'あきらめ',
+    '拾い': 'ひろい',
+    '難し': 'むずかし',
+    '若か': 'わかか',
+    '若く': 'わかく',
+    '呼び': 'よび',
+    '呼ん': 'よん',
+    '呼ば': 'よば',
+    '面白く': 'おもしろく',
+    '面白か': 'おもしろか',
+    '厚く': 'あつく',
+    '厚か': 'あつか',
+    '易しく': 'やさしく',
+    '易しか': 'やさしか',
+    '薄く': 'うすく',
+    '薄か': 'うすか',
+    '吸い': 'すい',
+    '吸っ': 'すっ',
+    '吸わ': 'すわ',
+    '頼み': 'たのみ',
+    '頼ん': 'たのん',
+    '頼ま': 'たのま',
+    '渡し': 'わたし',
+    '渡さ': 'わたさ',
+    '渡り': 'わたり',
+    '渡っ': 'わたっ',
+    '渡ら': 'わたら',
+    '履き': 'はき',
+    '履い': 'はい',
+    '脱ぎ': 'ぬぎ',
+    '脱い': 'ぬい',
+    '脱が': 'ぬが',
+    '探し': 'さがし',
+    '探さ': 'さがさ',
+    '狭く': 'せまく',
+    '狭か': 'せまか',
+    '引っ越し': 'ひっこし',
+    '引っ越さ': 'ひっこさ',
+    '危なく': 'あぶなく',
+    '危なか': 'あぶなか',
+    '浴び': 'あび',
+    '汚く': 'きたなく',
+    '汚か': 'きたなか',
+    '細く': 'ほそく',
+    '細か': 'ほそか',
+    '弾き': 'ひき',
+    '弾い': 'ひい',
+    '弾か': 'ひか',
+    '登り': 'のぼり',
+    '登っ': 'のぼっ',
+    '登ら': 'のぼら',
+    '嬉しく': 'うれしく',
+    '嬉しか': 'うれしか',
+    '悲しく': 'かなしく',
+    '悲しか': 'かなしか',
+    '税込み': 'ぜいこみ',
+    '集まり': 'あつまり',
+    '集まっ': 'あつまっ',
+    '戻し': 'もどし',
+    '学び': 'まなび',
+    '学ん': 'まなん',
+    '願': 'ねが',
+    'お願い': 'おねがい',
+  }
 );
 
 const FURIGANA_KEYS_SORTED = Object.keys(FURIGANA_DICT)

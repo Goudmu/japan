@@ -1,14 +1,16 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useSyncExternalStore } from 'react';
 import {
   QUIZ_TOPIC_GROUPS,
   QUIZ_TYPE_META,
+  buildQuestionsForStage,
   buildQuestionsForTopic,
   type QuizDialogQuestion,
   type QuizListeningQuestion,
   type QuizQuestion,
   type QuizQuestionType,
+  type QuizStage,
   type QuizTopicGroup,
   type QuizTypeFilter,
 } from '@/data/quiz';
@@ -28,8 +30,37 @@ import DictationQuizRunner from './DictationQuizRunner';
 import FuriganaText from './FuriganaText';
 import QuizVisualDiagram from './QuizVisualDiagram';
 
-type QuizScreen = 'lobby' | 'active' | 'result' | 'dictation';
+type QuizScreen = 'lobby' | 'unit_stages' | 'active' | 'result' | 'dictation';
 type QuizLengthMode = '10' | 'all';
+
+const STAGE_PROGRESS_STORAGE_KEY = 'nihongo_stage_progress_v1';
+const stageStoreListeners = new Set<() => void>();
+
+function subscribeStageProgress(cb: () => void): () => void {
+  stageStoreListeners.add(cb);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', cb);
+  }
+  return () => {
+    stageStoreListeners.delete(cb);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', cb);
+    }
+  };
+}
+
+function getStageProgressSnapshot(): string {
+  if (typeof window === 'undefined') return '[]';
+  try {
+    return localStorage.getItem(STAGE_PROGRESS_STORAGE_KEY) || '[]';
+  } catch {
+    return '[]';
+  }
+}
+
+function getStageProgressServerSnapshot(): string {
+  return '[]';
+}
 
 interface TokenItem {
   id: number;
@@ -45,13 +76,13 @@ type TypeStatsMap = Record<QuizQuestionType, { correct: number; total: number }>
 
 function emptyTypeStats(): TypeStatsMap {
   return {
+    vocab: { correct: 0, total: 0 },
     furigana: { correct: 0, total: 0 },
     grammar: { correct: 0, total: 0 },
     arrange: { correct: 0, total: 0 },
     dialog: { correct: 0, total: 0 },
     reading: { correct: 0, total: 0 },
     image: { correct: 0, total: 0 },
-    listening: { correct: 0, total: 0 },
     listening_v4: { correct: 0, total: 0 },
   };
 }
@@ -97,6 +128,8 @@ function buildListeningSpeechPayload(
       speaker: line.speaker,
       text: line.jp,
     })),
+    provider: 'elevenlabs',
+    model: 'eleven_v4',
   };
 }
 
@@ -111,6 +144,45 @@ export default function QuizSection({
   const [typeFilter, setTypeFilter] = useState<QuizTypeFilter>('all');
   const [lengthMode, setLengthMode] = useState<QuizLengthMode>('10');
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
+  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
+  const [activeStageId, setActiveStageId] = useState<string | null>(null);
+  const completedStagesRaw = useSyncExternalStore(
+    subscribeStageProgress,
+    getStageProgressSnapshot,
+    getStageProgressServerSnapshot
+  );
+  const completedStages = useMemo(() => {
+    try {
+      const parsed = JSON.parse(completedStagesRaw) as unknown;
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.filter((x): x is string => typeof x === 'string'));
+      }
+    } catch {
+      // ignore parse errors
+    }
+    return new Set<string>();
+  }, [completedStagesRaw]);
+  const [vocabPreviewTopicId, setVocabPreviewTopicId] = useState<string | null>(
+    null
+  );
+
+  const markStageCompleted = (stageId: string) => {
+    if (completedStages.has(stageId)) return;
+    const next = new Set(completedStages);
+    next.add(stageId);
+    try {
+      localStorage.setItem(
+        STAGE_PROGRESS_STORAGE_KEY,
+        JSON.stringify([...next])
+      );
+      stageStoreListeners.forEach((cb) => cb());
+    } catch {
+      // ignore storage errors
+    }
+  };
+  const [vocabPreviewPos, setVocabPreviewPos] = useState<
+    'all' | 'verb' | 'noun' | 'adj'
+  >('all');
   const [activeDictationLesson, setActiveDictationLesson] =
     useState<DictationVideoLesson | null>(null);
   const [dictationCatFilter, setDictationCatFilter] = useState<
@@ -199,7 +271,7 @@ export default function QuizSection({
       setDialogActiveSlot(0);
     } else if (q.type === 'reading') {
       setReadingAnswers([null, null, null]);
-    } else if (q.type === 'listening' || q.type === 'listening_v4') {
+    } else if (q.type === 'listening_v4') {
       setListeningShowTranscript(false);
     }
   };
@@ -209,8 +281,42 @@ export default function QuizSection({
     setScreen('dictation');
   };
 
+  const buildBalancedSessionQueue = (
+    pool: QuizQuestion[],
+    isAllFilter: boolean,
+    mode: QuizLengthMode
+  ): QuizQuestion[] => {
+    if (mode !== '10') return shuffleArray(pool);
+    if (!isAllFilter) return shuffleArray(pool).slice(0, 10);
+
+    const byType = new Map<QuizQuestionType, QuizQuestion[]>();
+    for (const q of pool) {
+      const arr = byType.get(q.type) ?? [];
+      arr.push(q);
+      byType.set(q.type, arr);
+    }
+
+    if (byType.size >= 4) {
+      const picked: QuizQuestion[] = [];
+      const leftovers: QuizQuestion[] = [];
+      for (const [, list] of byType) {
+        const s = shuffleArray(list);
+        picked.push(s[0]);
+        leftovers.push(...s.slice(1));
+      }
+      const need = Math.max(0, 10 - picked.length);
+      return shuffleArray([
+        ...picked,
+        ...shuffleArray(leftovers).slice(0, need),
+      ]).slice(0, 10);
+    }
+
+    return shuffleArray(pool).slice(0, 10);
+  };
+
   const startTopicQuiz = (topicId: string) => {
     setActiveTopicId(topicId);
+    setActiveStageId(null);
     let pool: QuizQuestion[] = [];
     if (topicId === 'all') {
       pool = topicGroups.flatMap((g) => buildQuestionsForTopic(g, typeFilter));
@@ -221,8 +327,37 @@ export default function QuizSection({
     }
     if (pool.length === 0) return;
 
-    const shuffled = shuffleArray(pool);
-    const nextQueue = lengthMode === '10' ? shuffled.slice(0, 10) : shuffled;
+    const nextQueue = buildBalancedSessionQueue(
+      pool,
+      typeFilter === 'all',
+      lengthMode
+    );
+    setQueue(nextQueue);
+    setIdx(0);
+    setScore(0);
+    setMissed([]);
+    setTypeStats(emptyTypeStats());
+    prepareQuestionState(nextQueue[0]);
+    setScreen('active');
+  };
+
+  const openUnitStages = (unitId: string) => {
+    setSelectedUnitId(unitId);
+    setActiveTopicId(unitId);
+    setScreen('unit_stages');
+  };
+
+  const startStageQuiz = (unit: QuizTopicGroup, stage: QuizStage) => {
+    const pool = buildQuestionsForStage(unit, stage, typeFilter);
+    if (pool.length === 0) return;
+    setSelectedUnitId(unit.id);
+    setActiveTopicId(unit.id);
+    setActiveStageId(stage.id);
+    const nextQueue = buildBalancedSessionQueue(
+      pool,
+      typeFilter === 'all',
+      lengthMode
+    );
     setQueue(nextQueue);
     setIdx(0);
     setScore(0);
@@ -255,7 +390,6 @@ export default function QuizSection({
       speakDialog(buildDialogSpeechPayload(q));
     } else if (
       q.type !== 'reading' &&
-      q.type !== 'listening' &&
       q.type !== 'listening_v4'
     ) {
       speakJP(q.fullJp);
@@ -265,10 +399,10 @@ export default function QuizSection({
   const handleChoiceAnswer = (choiceIdx: number) => {
     if (locked || !currentQuestion) return;
     if (
+      currentQuestion.type !== 'vocab' &&
       currentQuestion.type !== 'furigana' &&
       currentQuestion.type !== 'grammar' &&
       currentQuestion.type !== 'image' &&
-      currentQuestion.type !== 'listening' &&
       currentQuestion.type !== 'listening_v4'
     ) {
       return;
@@ -413,6 +547,9 @@ export default function QuizSection({
   const handleNextQuestion = () => {
     const nextIdx = idx + 1;
     if (nextIdx >= queue.length) {
+      if (activeStageId) {
+        markStageCompleted(activeStageId);
+      }
       setScreen('result');
     } else {
       setIdx(nextIdx);
@@ -423,27 +560,32 @@ export default function QuizSection({
   // Lobby counts
   const availableTypes = useMemo(() => {
     const counts: Record<QuizQuestionType, number> = {
+      vocab: 0,
       furigana: 0,
       grammar: 0,
       arrange: 0,
       dialog: 0,
       reading: 0,
       image: 0,
-      listening: 0,
       listening_v4: 0,
     };
     for (const g of topicGroups) {
+      counts.vocab += g.vocabItems ? g.vocabItems.length : 0;
       counts.furigana += g.furigana.length;
       counts.grammar += g.grammar.length;
       counts.arrange += g.arrange.length;
       counts.dialog += g.dialog.length;
       counts.reading += g.reading.length;
       counts.image += g.image.length;
-      counts.listening += g.listening.length;
       counts.listening_v4 += g.listeningV4.length;
     }
     return counts;
   }, [topicGroups]);
+
+  const vocabPreviewTopic = useMemo(
+    () => topicGroups.find((g) => g.id === vocabPreviewTopicId) ?? null,
+    [topicGroups, vocabPreviewTopicId]
+  );
 
   const allFilteredCount = useMemo(
     () =>
@@ -459,6 +601,15 @@ export default function QuizSection({
   const resultTotal = queue.length;
   const resultPct = resultTotal ? Math.round((score / resultTotal) * 100) : 0;
   const activeTopicObj = topicGroups.find((g) => g.id === activeTopicId);
+  const selectedUnitObj = topicGroups.find((g) => g.id === selectedUnitId) ?? null;
+  const activeStageObj =
+    activeTopicObj?.stages?.find((s) => s.id === activeStageId) ?? null;
+  const nextStageObj =
+    activeTopicObj?.stages && activeStageObj
+      ? activeTopicObj.stages.find(
+          (s) => s.stageNumber === activeStageObj.stageNumber + 1
+        ) ?? null
+      : null;
 
   return (
     <section className="space-y-6">
@@ -519,14 +670,14 @@ export default function QuizSection({
                 {(
                   [
                     ['all', '✨ Semua Tipe (Campuran)'],
+                    ['vocab', '🗂️ Kosakata (Arti)'],
                     ['furigana', '🔤 1. Tebak Furigana'],
                     ['grammar', '🧩 2. Tata Bahasa (Isian)'],
                     ['arrange', '🧱 3. Susun Kalimat (ID → JP)'],
                     ['dialog', '💬 4. Percakapan (Dialog)'],
                     ['reading', '📖 5. Bacaan Cerita (JLPT)'],
                     ['image', '🖼️ 6. Soal Gambar (JLPT)'],
-                    ['listening', '🎧 7. Listening (聴解)'],
-                    ['listening_v4', '🎙️ 8. Listening Baru (Coba Eleven_v4)'],
+                    ['listening_v4', '🎧 7. Listening (聴解)'],
                   ] as const
                 )
                   .filter(([t]) => t === 'all' || availableTypes[t] > 0)
@@ -586,6 +737,15 @@ export default function QuizSection({
               const avail = buildQuestionsForTopic(g, typeFilter).length;
               const sessionCount =
                 lengthMode === '10' ? Math.min(10, avail) : avail;
+              const vocabItems = g.vocabItems ?? [];
+              const verbCount = vocabItems.filter((v) => v.pos === 'verb').length;
+              const nounCount = vocabItems.filter((v) => v.pos === 'noun').length;
+              const adjCount = vocabItems.filter((v) => v.pos === 'adj').length;
+              const unitStages = g.stages ?? [];
+              const hasStages = unitStages.length > 0;
+              const doneStageCount = hasStages
+                ? unitStages.filter((s) => completedStages.has(s.id)).length
+                : 0;
               return (
                 <div
                   key={g.id}
@@ -593,17 +753,71 @@ export default function QuizSection({
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-indigojp-50 flex items-center justify-center text-xl xl:text-2xl">
-                        {g.icon}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
-                        {avail} Soal
+                      <div className="flex items-center gap-2">
+                        <span className="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-indigojp-50 flex items-center justify-center text-xl xl:text-2xl shrink-0">
+                          {g.icon}
+                        </span>
+                        {g.unitLabel && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-sakura-50 text-sakura-700 border border-sakura-100 text-[11px] font-bold">
+                            {g.unitLabel}
+                          </span>
+                        )}
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold shrink-0">
+                        {hasStages
+                          ? `${unitStages.length} Tahap • ${avail} Soal`
+                          : `${avail} Soal`}
                       </span>
                     </div>
-                    <h3 className="text-base md:text-lg xl:text-xl font-bold text-slate-900">
-                      {g.title}
-                    </h3>
+                    <div>
+                      <h3 className="text-base md:text-lg xl:text-xl font-bold text-slate-900 leading-snug">
+                        {g.title}
+                      </h3>
+                      {g.subtitle && (
+                        <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                          {g.subtitle}
+                        </p>
+                      )}
+                    </div>
+                    {hasStages && (
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                          <span>Progres Tahapan</span>
+                          <span className="text-emerald-700 font-bold">
+                            {doneStageCount} / {unitStages.length} Selesai
+                          </span>
+                        </div>
+                        <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-emerald-500 to-indigojp-600 rounded-full transition-all"
+                            style={{
+                              width: `${Math.round(
+                                (doneStageCount / unitStages.length) * 100
+                              )}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    )}
+                    {vocabItems.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-semibold">
+                        <span className="px-2 py-0.5 rounded-md bg-indigojp-50 text-indigojp-700 border border-indigojp-100">
+                          ⚡ {verbCount} KK
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-100">
+                          🏷️ {nounCount} KB
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-sakura-50 text-sakura-700 border border-sakura-100">
+                          ✨ {adjCount} KS
+                        </span>
+                      </div>
+                    )}
                     <div className="flex flex-wrap gap-1.5 text-xs text-slate-500">
+                      {vocabItems.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🗂️ {vocabItems.length}
+                        </span>
+                      )}
                       {g.furigana.length > 0 && (
                         <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
                           🔤 {g.furigana.length}
@@ -634,26 +848,45 @@ export default function QuizSection({
                           🖼️ {g.image.length}
                         </span>
                       )}
-                      {g.listening.length > 0 && (
-                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          🎧 {g.listening.length}
-                        </span>
-                      )}
                       {g.listeningV4.length > 0 && (
                         <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
-                          🎙️ {g.listeningV4.length}
+                          🎧 {g.listeningV4.length}
                         </span>
                       )}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    disabled={sessionCount === 0}
-                    onClick={() => startTopicQuiz(g.id)}
-                    className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-indigojp-50 hover:bg-indigojp-700 disabled:opacity-50 text-indigojp-700 hover:text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer"
-                  >
-                    Mulai ({sessionCount} Soal) →
-                  </button>
+                  <div className="space-y-2">
+                    {vocabItems.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVocabPreviewTopicId(g.id);
+                          setVocabPreviewPos('all');
+                        }}
+                        className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        📋 Lihat Daftar Kosakata ({vocabItems.length} Kata)
+                      </button>
+                    )}
+                    {hasStages ? (
+                      <button
+                        type="button"
+                        onClick={() => openUnitStages(g.id)}
+                        className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-indigojp-700 hover:bg-indigojp-800 text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors shadow-2xs cursor-pointer"
+                      >
+                        🗺️ Buka {unitStages.length} Tahapan →
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={sessionCount === 0}
+                        onClick={() => startTopicQuiz(g.id)}
+                        className="w-full py-2.5 xl:py-3 px-4 rounded-xl bg-indigojp-50 hover:bg-indigojp-700 disabled:opacity-50 text-indigojp-700 hover:text-white text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer"
+                      >
+                        Mulai ({sessionCount} Soal) →
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -825,6 +1058,261 @@ export default function QuizSection({
         </div>
       )}
 
+      {/* DUOLINGO-STYLE 10 STAGES VIEW PER UNIT */}
+      {screen === 'unit_stages' &&
+        selectedUnitObj &&
+        selectedUnitObj.stages && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setScreen('lobby')}
+                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      ← Semua Unit
+                    </button>
+                    {selectedUnitObj.unitLabel && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-sakura-50 text-sakura-700 border border-sakura-100 text-xs font-bold">
+                        {selectedUnitObj.unitLabel}
+                      </span>
+                    )}
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                      {
+                        selectedUnitObj.stages.filter((s) =>
+                          completedStages.has(s.id)
+                        ).length
+                      }{' '}
+                      / {selectedUnitObj.stages.length} Tahap Selesai
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                    <span>{selectedUnitObj.icon}</span>
+                    <span>{selectedUnitObj.title}</span>
+                  </h2>
+                  {selectedUnitObj.subtitle && (
+                    <p className="text-sm text-slate-600">
+                      {selectedUnitObj.subtitle}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 self-start md:self-center shrink-0">
+                  {selectedUnitObj.vocabItems &&
+                    selectedUnitObj.vocabItems.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVocabPreviewTopicId(selectedUnitObj.id);
+                          setVocabPreviewPos('all');
+                        }}
+                        className="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        📋 Kosakata Unit ({selectedUnitObj.vocabItems.length})
+                      </button>
+                    )}
+                  <button
+                    type="button"
+                    onClick={() => startTopicQuiz(selectedUnitObj.id)}
+                    className="px-3.5 py-2 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-2xs cursor-pointer"
+                  >
+                    🎲 Campuran Seluruh Unit
+                  </button>
+                </div>
+              </div>
+
+              {/* Filter & Length Controls for Stage */}
+              <div className="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div className="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-1.5 pb-0.5 md:pb-0">
+                  {(
+                    [
+                      ['all', '✨ Semua 8 Tipe'],
+                      ['vocab', '🗂️ Kosakata'],
+                      ['furigana', '🔤 Furigana'],
+                      ['grammar', '🧩 Tata Bahasa'],
+                      ['arrange', '🧱 Susun'],
+                      ['dialog', '💬 Dialog'],
+                      ['reading', '📖 Cerita'],
+                      ['image', '🖼️ Gambar'],
+                      ['listening_v4', '🎧 Listening (eleven_v4)'],
+                    ] as const
+                  ).map(([t, label]) => {
+                    const active = typeFilter === t;
+                    return (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => setTypeFilter(t)}
+                        className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                          active
+                            ? 'bg-indigojp-700 text-white border-indigojp-700 shadow-2xs'
+                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigojp-50 hover:text-indigojp-700'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="inline-flex bg-slate-100 p-1 rounded-xl self-start lg:self-center shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setLengthMode('10')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      lengthMode === '10'
+                        ? 'bg-white text-sakura-600 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    🎲 10 Soal Acak
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLengthMode('all')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      lengthMode === 'all'
+                        ? 'bg-white text-sakura-600 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    📚 Full Tahap
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* 10 Stage Path Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {selectedUnitObj.stages.map((stage) => {
+                const isDone = completedStages.has(stage.id);
+                const availCount = buildQuestionsForStage(
+                  selectedUnitObj,
+                  stage,
+                  typeFilter
+                ).length;
+                const sessionCount =
+                  lengthMode === '10'
+                    ? Math.min(10, availCount)
+                    : availCount;
+                return (
+                  <div
+                    key={stage.id}
+                    className={`rounded-2xl border p-5 shadow-sm flex flex-col justify-between gap-4 transition-all ${
+                      isDone
+                        ? 'bg-emerald-50/40 border-emerald-200 hover:border-emerald-300'
+                        : 'bg-white border-slate-200 hover:border-indigojp-300'
+                    }`}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`w-11 h-11 rounded-2xl font-bold text-base flex items-center justify-center shrink-0 shadow-2xs ${
+                              isDone
+                                ? 'bg-emerald-600 text-white'
+                                : 'bg-gradient-to-br from-indigojp-600 to-indigojp-800 text-white'
+                            }`}
+                          >
+                            {isDone ? '✓' : stage.stageNumber}
+                          </span>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-indigojp-600">
+                                Tahap {stage.stageNumber} / 10
+                              </span>
+                              {isDone && (
+                                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                                  Selesai
+                                </span>
+                              )}
+                            </div>
+                            <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                              {stage.title}
+                            </h3>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold shrink-0">
+                          {availCount} Soal
+                        </span>
+                      </div>
+
+                      {/* Stage Vocabulary Chips */}
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                          Kosakata Tahap Ini ({stage.vocabItems.length} kata)
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {stage.vocabItems.map((v, vIdx) => (
+                            <span
+                              key={`${stage.id}-v-${vIdx}`}
+                              title={`${v.w}${v.r ? ` (${v.r})` : ''} — ${v.m}`}
+                              className={`px-2 py-0.5 rounded-lg text-xs font-jp font-semibold border ${
+                                v.pos === 'verb'
+                                  ? 'bg-indigojp-50/70 text-indigojp-800 border-indigojp-100'
+                                  : v.pos === 'adj'
+                                    ? 'bg-sakura-50/70 text-sakura-800 border-sakura-100'
+                                    : 'bg-amber-50/70 text-amber-900 border-amber-100'
+                              }`}
+                            >
+                              {v.w}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* All 8 Question Type Counts */}
+                      <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-600">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🗂️ {stage.vocabItems.length}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🔤 {stage.furigana.length}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🧩 {stage.grammar.length}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🧱 {stage.arrange.length}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          💬 {stage.dialog.length}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          📖 {stage.reading.length}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
+                          🖼️ {stage.image.length}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-indigojp-50 border border-indigojp-100 text-indigojp-700 font-semibold">
+                          🎧 {stage.listeningV4.length} (v4)
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={sessionCount === 0}
+                      onClick={() => startStageQuiz(selectedUnitObj, stage)}
+                      className={`w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50 ${
+                        isDone
+                          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                          : 'bg-indigojp-50 hover:bg-indigojp-700 text-indigojp-700 hover:text-white'
+                      }`}
+                    >
+                      {isDone
+                        ? `↺ Latih Ulang Tahap ${stage.stageNumber} (${sessionCount} Soal)`
+                        : `▶ Mulai Tahap ${stage.stageNumber} (${sessionCount} Soal) →`}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
       {/* YOUTUBE DICTATION RUNNER */}
       {screen === 'dictation' && activeDictationLesson && (
         <DictationQuizRunner
@@ -843,10 +1331,12 @@ export default function QuizSection({
             <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
               <button
                 type="button"
-                onClick={() => setScreen('lobby')}
+                onClick={() =>
+                  setScreen(activeStageId && selectedUnitObj ? 'unit_stages' : 'lobby')
+                }
                 className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm xl:text-base font-semibold transition-colors cursor-pointer"
               >
-                ← Pilih Topik
+                {activeStageId && selectedUnitObj ? '← Daftar Tahapan' : '← Pilih Topik'}
               </button>
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm xl:text-base">
                 <span className="px-3 py-1 rounded-full bg-indigojp-50 text-indigojp-700 font-bold">
@@ -883,6 +1373,112 @@ export default function QuizSection({
                 memunculkan/menyembunyikan furigana kecil.
               </span>
             </div>
+
+            {/* TYPE 0: VOCABULARY DRILL (JP -> ID / ID -> JP) */}
+            {currentQuestion.type === 'vocab' && (
+              <div key={currentQuestion.uid} className="space-y-5 md:space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm sm:text-base md:text-lg xl:text-xl font-semibold text-slate-500">
+                    {currentQuestion.direction === 'jp2id'
+                      ? 'Pilih arti bahasa Indonesia yang tepat untuk kosakata berikut:'
+                      : 'Pilih kosakata bahasa Jepang yang tepat untuk arti berikut:'}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-indigojp-50 text-indigojp-700 border border-indigojp-100 text-xs font-bold">
+                      {currentQuestion.pos === 'verb'
+                        ? '⚡ Kata Kerja'
+                        : currentQuestion.pos === 'adj'
+                          ? '✨ Kata Sifat'
+                          : '🏷️ Kata Benda'}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+                      {currentQuestion.direction === 'jp2id'
+                        ? 'JP → ID'
+                        : 'ID → JP'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 md:p-8 xl:p-10 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3">
+                  {currentQuestion.direction === 'jp2id' ? (
+                    <>
+                      <div className="font-jp text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-snug">
+                        <FuriganaText text={currentQuestion.promptText} />
+                      </div>
+                      {currentQuestion.promptReading && (
+                        <div className="font-jp text-sm sm:text-base text-slate-500">
+                          {currentQuestion.promptReading}
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => speakJP(currentQuestion.fullJp)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-indigojp-50 border border-slate-200 text-indigojp-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        🔊 Dengar Pelafalan
+                      </button>
+                    </>
+                  ) : (
+                    <div className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-snug">
+                      “{currentQuestion.promptText}”
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 xl:gap-5">
+                  {currentQuestion.options.map((opt, optIdx) => {
+                    let style =
+                      'border-slate-200 bg-white hover:bg-indigojp-50 hover:border-indigojp-300 text-slate-800';
+                    if (locked) {
+                      if (optIdx === currentQuestion.answerIdx) {
+                        style =
+                          'border-emerald-500 bg-emerald-50 text-emerald-800';
+                      } else if (
+                        optIdx === selectedChoiceIdx &&
+                        !lastIsCorrect
+                      ) {
+                        style = 'border-sakura-500 bg-sakura-50 text-sakura-700';
+                      }
+                    }
+                    const optReading = currentQuestion.optionReadings?.[optIdx];
+                    return (
+                      <button
+                        key={`${currentQuestion.uid}-vopt-${optIdx}`}
+                        type="button"
+                        disabled={locked}
+                        onClick={() => handleChoiceAnswer(optIdx)}
+                        className={`py-4 md:py-5 px-5 md:px-6 rounded-2xl border-2 transition-all text-left flex items-center gap-3.5 cursor-pointer disabled:cursor-default ${style}`}
+                      >
+                        <span className="w-8 h-8 md:w-9 md:h-9 rounded-xl bg-slate-100 text-slate-600 text-sm md:text-base font-sans font-bold flex items-center justify-center shrink-0">
+                          {String.fromCharCode(65 + optIdx)}
+                        </span>
+                        <div className="min-w-0">
+                          <div
+                            className={
+                              currentQuestion.direction === 'id2jp'
+                                ? 'font-jp font-bold text-lg sm:text-xl md:text-2xl'
+                                : 'font-semibold text-sm sm:text-base md:text-lg'
+                            }
+                          >
+                            {currentQuestion.direction === 'id2jp' ? (
+                              <FuriganaText text={opt} />
+                            ) : (
+                              opt
+                            )}
+                          </div>
+                          {currentQuestion.direction === 'id2jp' &&
+                            optReading && (
+                              <div className="font-jp text-xs sm:text-sm text-slate-500 mt-0.5">
+                                {optReading}
+                              </div>
+                            )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* TYPE 1 & 2: FURIGANA / GRAMMAR */}
             {(currentQuestion.type === 'furigana' ||
@@ -1744,9 +2340,8 @@ export default function QuizSection({
               </div>
             )}
 
-            {/* TYPE 7 & 8: LISTENING (聴解 JLPT) & LISTENING V4 */}
-            {(currentQuestion.type === 'listening' ||
-              currentQuestion.type === 'listening_v4') && (() => {
+            {/* TYPE 7: LISTENING (聴解 JLPT - v4) */}
+            {currentQuestion.type === 'listening_v4' && (() => {
               const listeningSpeakers = pickDialogSpeakerPair(
                 currentQuestion.uid
               );
@@ -1756,10 +2351,7 @@ export default function QuizSection({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="px-2.5 py-1 rounded-lg bg-indigojp-50 text-indigojp-700 border border-indigojp-200 text-xs font-bold">
-                        {currentQuestion.type === 'listening_v4'
-                          ? '🎙️ 聴解 (Eleven v4)'
-                          : '🎧 聴解'}{' '}
-                        · {currentQuestion.title}
+                        🎧 聴解 · {currentQuestion.title}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -2029,7 +2621,6 @@ export default function QuizSection({
                               buildDialogSpeechPayload(currentQuestion)
                             );
                           } else if (
-                            currentQuestion.type === 'listening' ||
                             currentQuestion.type === 'listening_v4'
                           ) {
                             speakDialog(
@@ -2042,7 +2633,6 @@ export default function QuizSection({
                         className="px-3.5 py-2 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                       >
                         {currentQuestion.type === 'dialog' ||
-                        currentQuestion.type === 'listening' ||
                         currentQuestion.type === 'listening_v4'
                           ? '🔊 Dengar Dialog (2 Suara)'
                           : '🔊 Dengar Kalimat'}
@@ -2177,16 +2767,39 @@ export default function QuizSection({
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              {nextStageObj && activeTopicObj && (
+                <button
+                  type="button"
+                  onClick={() => startStageQuiz(activeTopicObj, nextStageObj)}
+                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer"
+                >
+                  ▶ Lanjut ke Tahap {nextStageObj.stageNumber} →
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
-                  if (activeTopicId) startTopicQuiz(activeTopicId);
-                  else setScreen('lobby');
+                  if (activeTopicObj && activeStageObj) {
+                    startStageQuiz(activeTopicObj, activeStageObj);
+                  } else if (activeTopicId) {
+                    startTopicQuiz(activeTopicId);
+                  } else {
+                    setScreen('lobby');
+                  }
                 }}
                 className="px-5 py-3 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer"
               >
                 ↺ Ulangi Latihan Ini
               </button>
+              {activeStageObj && selectedUnitObj && (
+                <button
+                  type="button"
+                  onClick={() => setScreen('unit_stages')}
+                  className="px-5 py-3 rounded-xl bg-indigojp-50 hover:bg-indigojp-100 border border-indigojp-200 text-indigojp-700 font-semibold text-sm transition-colors cursor-pointer"
+                >
+                  🗺️ Kembali ke 10 Tahapan
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setScreen('lobby')}
@@ -2194,6 +2807,148 @@ export default function QuizSection({
               >
                 📋 Pilih Kelompok Lain
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* UNIT VOCABULARY PREVIEW MODAL */}
+      {vocabPreviewTopic && vocabPreviewTopic.vocabItems && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+          onClick={() => setVocabPreviewTopicId(null)}
+        >
+          <div
+            className="bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">{vocabPreviewTopic.icon}</span>
+                  {vocabPreviewTopic.unitLabel && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-sakura-50 text-sakura-700 border border-sakura-100 text-xs font-bold">
+                      {vocabPreviewTopic.unitLabel}
+                    </span>
+                  )}
+                  <span className="px-2.5 py-0.5 rounded-full bg-indigojp-50 text-indigojp-700 text-xs font-bold">
+                    {vocabPreviewTopic.vocabItems.length} Kosakata
+                  </span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                  {vocabPreviewTopic.title}
+                </h3>
+                {vocabPreviewTopic.subtitle && (
+                  <p className="text-xs sm:text-sm text-slate-500">
+                    {vocabPreviewTopic.subtitle}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setVocabPreviewTopicId(null)}
+                className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center shrink-0 cursor-pointer"
+                aria-label="Tutup"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="px-4 sm:px-6 py-3 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    ['all', '✨ Semua'],
+                    ['verb', '⚡ Kata Kerja'],
+                    ['noun', '🏷️ Kata Benda'],
+                    ['adj', '✨ Kata Sifat'],
+                  ] as const
+                ).map(([posKey, label]) => {
+                  const count =
+                    posKey === 'all'
+                      ? vocabPreviewTopic.vocabItems!.length
+                      : vocabPreviewTopic.vocabItems!.filter(
+                          (v) => v.pos === posKey
+                        ).length;
+                  const active = vocabPreviewPos === posKey;
+                  return (
+                    <button
+                      key={posKey}
+                      type="button"
+                      onClick={() => setVocabPreviewPos(posKey)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-indigojp-700 text-white border-indigojp-700'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-indigojp-50'
+                      }`}
+                    >
+                      {label} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const id = vocabPreviewTopic.id;
+                  setVocabPreviewTopicId(null);
+                  startTopicQuiz(id);
+                }}
+                className="px-3.5 py-1.5 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Mulai Latihan Unit Ini →
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {vocabPreviewTopic.vocabItems
+                .filter(
+                  (v) => vocabPreviewPos === 'all' || v.pos === vocabPreviewPos
+                )
+                .map((item, vIdx) => (
+                  <div
+                    key={`${vocabPreviewTopic.id}-pv-${vIdx}`}
+                    className="rounded-xl border border-slate-200 bg-white p-3 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-jp font-bold text-base text-slate-900">
+                          {item.w}
+                        </span>
+                        {item.r && (
+                          <span className="font-jp text-xs text-slate-500">
+                            {item.r}
+                          </span>
+                        )}
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                            item.pos === 'verb'
+                              ? 'bg-indigojp-50 text-indigojp-700'
+                              : item.pos === 'adj'
+                                ? 'bg-sakura-50 text-sakura-700'
+                                : 'bg-amber-50 text-amber-800'
+                          }`}
+                        >
+                          {item.pos === 'verb'
+                            ? 'KK'
+                            : item.pos === 'adj'
+                              ? 'KS'
+                              : 'KB'}
+                        </span>
+                      </div>
+                      <div className="text-xs text-slate-600 mt-0.5">
+                        {item.m}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => speakJP(item.w)}
+                      className="w-8 h-8 rounded-lg bg-slate-50 hover:bg-indigojp-50 border border-slate-200 text-indigojp-700 text-xs flex items-center justify-center shrink-0 cursor-pointer"
+                      title="Dengar pelafalan"
+                    >
+                      🔊
+                    </button>
+                  </div>
+                ))}
             </div>
           </div>
         </div>

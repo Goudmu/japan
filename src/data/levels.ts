@@ -56,8 +56,8 @@ export const LEVEL_CONFIGS: Record<JlptLevel, LevelConfig> = {
     roadmapDescription: 'Target 12 minggu • 4 fase belajar terstruktur',
     bunpouSubtitle:
       'Kuasai partikel dasar, bentuk ～て, pola perbandingan, alasan, hingga perubahan kondisi.',
-    quizNavDescription: '5+ tipe soal interaktif lintas 9 topik JLPT N5',
-    quizNavProgressLabel: 'Furigana, Isian, Susun, Dialog, Cerita',
+    quizNavDescription: '8 unit × 10 tahapan (8 tipe soal lengkap) + Video Dictation N5',
+    quizNavProgressLabel: 'Kosakata, Furigana, Isian, Susun, Dialog, Cerita, Gambar, Listening v4',
     includeAksara: true,
     includeDictation: true,
     roadmapData: ROADMAP_DATA,
@@ -82,8 +82,8 @@ export const LEVEL_CONFIGS: Record<JlptLevel, LevelConfig> = {
     roadmapDescription: 'Target 16 minggu • 4 fase belajar terstruktur',
     bunpouSubtitle:
       'Kuasai bentuk potensial, pengandaian, pasif, kausatif, memberi-menerima, dugaan, hingga keigo dasar.',
-    quizNavDescription: 'Latihan soal interaktif lintas topik inti JLPT N4',
-    quizNavProgressLabel: 'Furigana, Isian, Susun, Dialog, Cerita',
+    quizNavDescription: '12 unit × 10 tahapan (8 tipe soal lengkap) JLPT N4',
+    quizNavProgressLabel: 'Kosakata, Furigana, Isian, Susun, Dialog, Cerita, Gambar, Listening v4',
     includeAksara: false,
     includeDictation: false,
     roadmapData: N4_ROADMAP_DATA,

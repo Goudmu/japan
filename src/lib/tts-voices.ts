@@ -254,6 +254,8 @@ export interface SpeakDialogPayload {
     B: GeminiVoiceName;
   };
   lines: DialogTurnInput[];
+  provider?: 'elevenlabs';
+  model?: string;
 }
 
 export const AUDIO_MANIFEST_URL = '/audio/manifest.json';

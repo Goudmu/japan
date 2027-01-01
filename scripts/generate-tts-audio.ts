@@ -29,7 +29,6 @@ type Category =
   | 'quiz'
   | 'reading'
   | 'dialog'
-  | 'listening'
   | 'listening_v4';
 
 interface SingleJob {
@@ -42,7 +41,7 @@ interface SingleJob {
 
 interface DialogJob {
   kind: 'dialog';
-  category: 'dialog' | 'listening' | 'listening_v4';
+  category: 'dialog' | 'listening_v4';
   key: string;
   speakers: { A: GeminiVoiceName; B: GeminiVoiceName };
   lines: DialogTurnInput[];
@@ -1206,8 +1205,8 @@ function collectAllJobs(onlyFilter: Set<Category> | null): AudioJob[] {
           lines: completedLines,
         });
       }
-    } else if (q.type === 'listening' || q.type === 'listening_v4') {
-      const cat: 'listening' | 'listening_v4' = q.type;
+    } else if (q.type === 'listening_v4') {
+      const cat = 'listening_v4' as const;
       if (onlyFilter && !onlyFilter.has(cat)) continue;
       const speakers = pickDialogSpeakerPair(q.uid);
       const listeningLines: DialogTurnInput[] = q.lines.map((line) => ({
@@ -1325,16 +1324,13 @@ async function main() {
     quiz: 0,
     reading: 0,
     dialog: 0,
-    listening: 0,
     listening_v4: 0,
   };
   let dialogMultiCount = 0;
-  let listeningMultiCount = 0;
   let listeningV4MultiCount = 0;
   for (const job of allJobs) {
     counts[job.category] += 1;
     if (job.kind === 'dialog' && job.category === 'dialog') dialogMultiCount += 1;
-    if (job.kind === 'dialog' && job.category === 'listening') listeningMultiCount += 1;
     if (job.kind === 'dialog' && job.category === 'listening_v4') listeningV4MultiCount += 1;
   }
 
@@ -1360,7 +1356,6 @@ async function main() {
   console.log(`  - Kuis    : ${counts.quiz}`);
   console.log(`  - Reading  : ${counts.reading}`);
   console.log(`  - Dialog   : ${counts.dialog} (${dialogMultiCount} dialog 2-suara + ${counts.dialog - dialogMultiCount} baris per pembicara)`);
-  console.log(`  - Listening: ${counts.listening} (${listeningMultiCount} dialog 2-suara + ${counts.listening - listeningMultiCount} baris & pertanyaan)`);
   console.log(`  - Listen v4: ${counts.listening_v4} (${listeningV4MultiCount} dialog 2-suara + ${counts.listening_v4 - listeningV4MultiCount} baris & pertanyaan)`);
   console.log(`TOTAL       : ${allJobs.length} file audio\n`);
 

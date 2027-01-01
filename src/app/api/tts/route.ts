@@ -16,7 +16,124 @@ const GEMINI_TIMEOUT_MS = 20000;
 interface CachedAudio {
   data: Uint8Array;
   contentType: string;
-  provider: 'gemini' | 'edge';
+  provider: 'elevenlabs' | 'gemini' | 'edge';
+}
+
+interface ElevenLabsVoiceMeta {
+  voice_id: string;
+  gender: 'female' | 'male' | 'unknown';
+  isJapanese: boolean;
+}
+
+let cachedElevenLabsVoices: ElevenLabsVoiceMeta[] | null = null;
+
+async function getElevenLabsVoices(
+  apiKey: string
+): Promise<ElevenLabsVoiceMeta[]> {
+  if (cachedElevenLabsVoices && cachedElevenLabsVoices.length > 0) {
+    return cachedElevenLabsVoices;
+  }
+  const res = await fetch('https://api.elevenlabs.io/v1/voices', {
+    headers: { 'xi-api-key': apiKey },
+  });
+  if (!res.ok) {
+    throw new Error(`ElevenLabs /v1/voices HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as {
+    voices?: Array<{
+      voice_id?: string;
+      name?: string;
+      labels?: Record<string, string>;
+    }>;
+  };
+  const list: ElevenLabsVoiceMeta[] = [];
+  for (const v of data.voices ?? []) {
+    if (!v.voice_id) continue;
+    const genderRaw = (v.labels?.gender || '').toLowerCase();
+    const accentRaw = `${v.labels?.accent || ''} ${v.labels?.language || ''} ${v.name || ''}`.toLowerCase();
+    const gender: ElevenLabsVoiceMeta['gender'] = genderRaw.includes('female')
+      ? 'female'
+      : genderRaw.includes('male')
+        ? 'male'
+        : 'unknown';
+    list.push({
+      voice_id: v.voice_id,
+      gender,
+      isJapanese: accentRaw.includes('japan') || accentRaw.includes('ja'),
+    });
+  }
+  cachedElevenLabsVoices = list;
+  return list;
+}
+
+function pickElevenLabsVoiceId(
+  voices: ElevenLabsVoiceMeta[],
+  targetGender: 'female' | 'male',
+  excludeId?: string
+): string | null {
+  if (voices.length === 0) return null;
+  const ranked = [...voices].sort((a, b) => {
+    const score = (v: ElevenLabsVoiceMeta) =>
+      (v.gender === targetGender ? 100 : 0) +
+      (v.isJapanese ? 30 : 0) +
+      (excludeId && v.voice_id === excludeId ? -50 : 0);
+    return score(b) - score(a);
+  });
+  return ranked[0]?.voice_id ?? null;
+}
+
+async function synthesizeElevenLabsDialog(
+  lines: DialogTurnInput[],
+  speakerA: TTSVoiceOption,
+  speakerB: TTSVoiceOption,
+  apiKey: string,
+  modelId: string
+): Promise<Buffer> {
+  const voices = await getElevenLabsVoices(apiKey);
+  const voiceIdA = pickElevenLabsVoiceId(voices, speakerA.gender);
+  const voiceIdB = pickElevenLabsVoiceId(
+    voices,
+    speakerB.gender,
+    voiceIdA ?? undefined
+  );
+  if (!voiceIdA || !voiceIdB) {
+    throw new Error('No ElevenLabs voices available');
+  }
+
+  const buffers: Buffer[] = [];
+  for (const line of lines) {
+    const voiceId = line.speaker === 'A' ? voiceIdA : voiceIdB;
+    const endpoint = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_64`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'xi-api-key': apiKey,
+        'Content-Type': 'application/json',
+        Accept: 'audio/mpeg',
+      },
+      body: JSON.stringify({
+        text: line.text,
+        model_id: modelId,
+        voice_settings: {
+          stability: 0.65,
+          similarity_boost: 0.78,
+          speed: 0.92,
+        },
+      }),
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(
+        `ElevenLabs HTTP ${res.status}: ${errText.slice(0, 180)}`
+      );
+    }
+    const chunk = Buffer.from(await res.arrayBuffer());
+    if (chunk.length > 0) buffers.push(chunk);
+  }
+  if (buffers.length === 0) {
+    throw new Error('ElevenLabs returned empty audio');
+  }
+  return Buffer.concat(buffers);
 }
 
 // In-memory LRU cache on the server so repeated Japanese phrases & dialogs return instantly
@@ -443,6 +560,8 @@ export async function POST(request: Request) {
   const body = payload as {
     speakers?: { A?: string; B?: string };
     lines?: Array<{ speaker?: string; text?: string }>;
+    provider?: string;
+    model?: string;
   };
 
   if (!Array.isArray(body.lines) || body.lines.length === 0) {
@@ -485,15 +604,52 @@ export async function POST(request: Request) {
 
   const speakerA = getVoiceOption(body.speakers?.A ?? 'Puck');
   const speakerB = getVoiceOption(body.speakers?.B ?? 'Leda');
+  const elevenLabsKey = process.env.ELEVENLABS_API_KEY?.trim() || '';
+  const wantElevenLabs =
+    body.provider === 'elevenlabs' && Boolean(elevenLabsKey);
+  const elevenModel =
+    typeof body.model === 'string' && body.model.trim()
+      ? body.model.trim()
+      : 'eleven_v4';
   const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY?.trim());
   const transcriptKey = cleanedLines
     .map((l) => `${l.speaker}:${l.text}`)
     .join('|');
-  const cacheKey = `dialog|${hasGeminiKey ? 'gemini' : 'edge'}|${speakerA.id}|${speakerB.id}|${transcriptKey}`;
+  const cacheProviderTag = wantElevenLabs
+    ? `elevenlabs:${elevenModel}`
+    : hasGeminiKey
+      ? 'gemini'
+      : 'edge';
+  const cacheKey = `dialog|${cacheProviderTag}|${speakerA.id}|${speakerB.id}|${transcriptKey}`;
 
   const cached = getCachedAudio(cacheKey);
   if (cached) {
     return buildAudioResponse(cached, 'HIT');
+  }
+
+  // 0. Try ElevenLabs (eleven_v4) multi-speaker TTS when requested and ELEVENLABS_API_KEY is configured
+  if (wantElevenLabs) {
+    try {
+      const buffer = await synthesizeElevenLabsDialog(
+        cleanedLines,
+        speakerA,
+        speakerB,
+        elevenLabsKey,
+        elevenModel
+      );
+      const entry: CachedAudio = {
+        data: new Uint8Array(buffer),
+        contentType: 'audio/mpeg',
+        provider: 'elevenlabs',
+      };
+      setCachedAudio(cacheKey, entry);
+      return buildAudioResponse(entry, 'MISS');
+    } catch (err) {
+      console.warn(
+        `[api/tts] ElevenLabs (${elevenModel}) dialog TTS failed, falling back:`,
+        err instanceof Error ? err.message : err
+      );
+    }
   }
 
   // 1. Try Gemini multi-speaker TTS when GEMINI_API_KEY is configured
