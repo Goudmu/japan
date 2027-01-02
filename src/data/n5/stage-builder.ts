@@ -5,6 +5,7 @@ import { LEGACY_CHOICE_BASE_BY_TOPIC } from './legacy-choice-base';
 import { N5_ALL_DIALOGS_BY_UNIT } from './dialogs';
 import { N5_ALL_READINGS_BY_UNIT } from './readings';
 import { N5_ALL_LISTENING_BY_UNIT } from './listening';
+import { N5_LISTENING_VISUAL_BY_UNIT_STAGES } from '@/data/listening-visual';
 import { QUIZ_EXTRA_BY_TOPIC } from '@/data/quiz-extra';
 import { QUIZ_VISUALS_BY_TOPIC } from '@/data/visuals';
 import type {
@@ -233,6 +234,8 @@ export function buildAllN5UnitsStages(
       N5_ALL_LISTENING_BY_UNIT[theme.id] ?? [],
       (item) => item.level
     );
+    const listeningVisualStages =
+      N5_LISTENING_VISUAL_BY_UNIT_STAGES[theme.id] ?? [];
 
     result[theme.id] = vocabBuckets.map((stageVocab, idx) => {
       const stageNumber = idx + 1;
@@ -249,6 +252,7 @@ export function buildAllN5UnitsStages(
         reading: readingBuckets[idx],
         image: imageByUnit[theme.id][idx],
         listeningV4: listeningBuckets[idx],
+        listeningVisual: listeningVisualStages[idx] ?? [],
       };
     });
   }

@@ -23,6 +23,7 @@ export const N5_QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = N5_VOCAB_THEMES.map(
       reading: stages.flatMap((s) => s.reading),
       image: stages.flatMap((s) => s.image),
       listeningV4: stages.flatMap((s) => s.listeningV4),
+      listeningVisual: stages.flatMap((s) => s.listeningVisual ?? []),
     };
   }
 );

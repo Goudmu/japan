@@ -18,6 +18,11 @@ import {
   type QuizListeningRaw,
 } from './listening/types';
 import {
+  type ListeningVisualMode,
+  type ListeningVisualScene,
+  type QuizListeningVisualRaw,
+} from './listening-visual/types';
+import {
   type QuizDialogLine,
   type QuizDialogRaw,
 } from './dialogs';
@@ -37,6 +42,9 @@ export type {
   QuizVisualSpec,
   QuizListeningLine,
   QuizListeningRaw,
+  ListeningVisualMode,
+  ListeningVisualScene,
+  QuizListeningVisualRaw,
 };
 
 export type QuizQuestionType =
@@ -47,7 +55,8 @@ export type QuizQuestionType =
   | 'dialog'
   | 'reading'
   | 'image'
-  | 'listening_v4';
+  | 'listening_v4'
+  | 'listening_visual';
 export type QuizTypeFilter = 'all' | QuizQuestionType;
 
 export interface QuizTopicVocabRef {
@@ -81,6 +90,7 @@ export interface QuizStage {
   reading: QuizReadingRaw[];
   image: QuizVisualRaw[];
   listeningV4: QuizListeningRaw[];
+  listeningVisual?: QuizListeningVisualRaw[];
 }
 
 export interface QuizTopicGroup extends QuizTopicGroupBase {
@@ -88,6 +98,7 @@ export interface QuizTopicGroup extends QuizTopicGroupBase {
   reading: QuizReadingRaw[];
   image: QuizVisualRaw[];
   listeningV4: QuizListeningRaw[];
+  listeningVisual?: QuizListeningVisualRaw[];
   stages?: QuizStage[];
 }
 
@@ -189,6 +200,33 @@ export interface QuizListeningQuestion {
   exp: string;
 }
 
+export interface QuizListeningVisualQuestion {
+  uid: string;
+  topicId: string;
+  topicTitle: string;
+  type: 'listening_visual';
+  level: QuizDifficultyLevel;
+  mode: ListeningVisualMode;
+  title: string;
+  situation: string;
+  lines: QuizListeningLine[];
+  questionJp: string;
+  questionId: string;
+  scene?: ListeningVisualScene;
+  optionScenes?: [
+    ListeningVisualScene,
+    ListeningVisualScene,
+    ListeningVisualScene,
+    ListeningVisualScene,
+  ];
+  options: string[];
+  optionsId: string[];
+  answerIdx: number;
+  fullJp: string;
+  artiId: string;
+  exp: string;
+}
+
 export interface QuizVocabQuestion {
   uid: string;
   topicId: string;
@@ -214,7 +252,8 @@ export type QuizQuestion =
   | QuizDialogQuestion
   | QuizReadingQuestion
   | QuizImageQuestion
-  | QuizListeningQuestion;
+  | QuizListeningQuestion
+  | QuizListeningVisualQuestion;
 
 export const QUIZ_TYPE_META: Record<
   QuizQuestionType,
@@ -228,6 +267,10 @@ export const QUIZ_TYPE_META: Record<
   reading: { label: '📖 Bacaan Cerita', short: 'Cerita' },
   image: { label: '🖼️ Soal Gambar', short: 'Gambar' },
   listening_v4: { label: '🎧 Listening (聴解)', short: 'Listening' },
+  listening_visual: {
+    label: '🎧🖼️ Listening + Gambar',
+    short: 'Listen+Gambar',
+  },
 };
 
 export const QUIZ_TOPIC_GROUPS: QuizTopicGroup[] = N5_QUIZ_TOPIC_GROUPS;
@@ -492,6 +535,32 @@ export function buildQuestionsForTopic(
     });
   }
 
+  if (typeFilter === 'all' || typeFilter === 'listening_visual') {
+    (topicGroup.listeningVisual || []).forEach((item, idx) => {
+      items.push({
+        uid: `${topicGroup.id}-lvis-${idx}`,
+        topicId: topicGroup.id,
+        topicTitle: topicGroup.title,
+        type: 'listening_visual',
+        level: item.level,
+        mode: item.mode,
+        title: item.title,
+        situation: item.situation,
+        lines: item.lines,
+        questionJp: item.questionJp,
+        questionId: item.questionId,
+        scene: item.scene,
+        optionScenes: item.optionScenes,
+        options: item.options,
+        optionsId: item.optionsId,
+        answerIdx: item.answerIdx,
+        fullJp: `${item.lines.map((l) => l.jp).join(' ')}`,
+        artiId: `${item.lines.map((l) => l.id).join(' ')}`,
+        exp: item.exp,
+      });
+    });
+  }
+
   return items;
 }
 
@@ -512,6 +581,7 @@ export function buildQuestionsForStage(
     reading: stage.reading,
     image: stage.image,
     listeningV4: stage.listeningV4,
+    listeningVisual: stage.listeningVisual,
   };
   return buildQuestionsForTopic(
     virtualGroup,

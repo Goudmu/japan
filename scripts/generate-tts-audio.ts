@@ -29,7 +29,8 @@ type Category =
   | 'quiz'
   | 'reading'
   | 'dialog'
-  | 'listening_v4';
+  | 'listening_v4'
+  | 'listening_visual';
 
 interface SingleJob {
   kind: 'single';
@@ -41,7 +42,7 @@ interface SingleJob {
 
 interface DialogJob {
   kind: 'dialog';
-  category: 'dialog' | 'listening_v4';
+  category: 'dialog' | 'listening_v4' | 'listening_visual';
   key: string;
   speakers: { A: GeminiVoiceName; B: GeminiVoiceName };
   lines: DialogTurnInput[];
@@ -1067,7 +1068,8 @@ async function synthesizeElevenLabsDialog(
   speakerB: TTSVoiceOption,
   apiKey: string,
   modelId: string,
-  voiceMap: Map<GeminiVoiceName, ElevenLabsVoiceInfo>
+  voiceMap: Map<GeminiVoiceName, ElevenLabsVoiceInfo>,
+  pauseSec = 0.32
 ): Promise<{ buffer: Buffer; ext: 'mp3'; reusedLines: number }> {
   const turnBuffers: Buffer[] = [];
   let reusedLines = 0;
@@ -1094,7 +1096,7 @@ async function synthesizeElevenLabsDialog(
     turnBuffers.push(buffer);
   }
   return {
-    buffer: concatMp3WithPause(turnBuffers, 0.32),
+    buffer: concatMp3WithPause(turnBuffers, pauseSec),
     ext: 'mp3',
     reusedLines,
   };
@@ -1237,6 +1239,40 @@ function collectAllJobs(onlyFilter: Set<Category> | null): AudioJob[] {
 
       // Listening question audio
       addSingle(cat, q.questionJp);
+    } else if (q.type === 'listening_visual') {
+      const cat = 'listening_visual' as const;
+      if (onlyFilter && !onlyFilter.has(cat)) continue;
+      const speakerSeed = `${q.title}|${q.lines[0]?.jp ?? ''}`;
+      const speakers = pickDialogSpeakerPair(speakerSeed);
+      const lvLines: DialogTurnInput[] = q.lines.map((line) => ({
+        speaker: line.speaker,
+        text: line.jp,
+      }));
+
+      // Per-line clips FIRST so multi-turn audio stitches with 0 extra credits
+      for (const line of lvLines) {
+        const lineVoice = line.speaker === 'A' ? speakers.A.id : speakers.B.id;
+        addSingle(cat, line.text, lineVoice);
+      }
+
+      if (lvLines.length >= 2) {
+        const dialogKey = buildDialogAudioKey(
+          { A: speakers.A.id, B: speakers.B.id },
+          lvLines
+        );
+        if (!jobsByKey.has(dialogKey)) {
+          jobsByKey.set(dialogKey, {
+            kind: 'dialog',
+            category: cat,
+            key: dialogKey,
+            speakers: { A: speakers.A.id, B: speakers.B.id },
+            lines: lvLines,
+          });
+        }
+      }
+
+      // Listening+Visual question prompt audio (heavily deduplicated across 80 stages)
+      addSingle(cat, q.questionJp);
     } else if (q.type === 'reading') {
       for (const para of q.paragraphs) {
         addSingle('reading', para.jp);
@@ -1325,13 +1361,16 @@ async function main() {
     reading: 0,
     dialog: 0,
     listening_v4: 0,
+    listening_visual: 0,
   };
   let dialogMultiCount = 0;
   let listeningV4MultiCount = 0;
+  let listeningVisualMultiCount = 0;
   for (const job of allJobs) {
     counts[job.category] += 1;
     if (job.kind === 'dialog' && job.category === 'dialog') dialogMultiCount += 1;
     if (job.kind === 'dialog' && job.category === 'listening_v4') listeningV4MultiCount += 1;
+    if (job.kind === 'dialog' && job.category === 'listening_visual') listeningVisualMultiCount += 1;
   }
 
   const providerLabel =
@@ -1357,6 +1396,7 @@ async function main() {
   console.log(`  - Reading  : ${counts.reading}`);
   console.log(`  - Dialog   : ${counts.dialog} (${dialogMultiCount} dialog 2-suara + ${counts.dialog - dialogMultiCount} baris per pembicara)`);
   console.log(`  - Listen v4: ${counts.listening_v4} (${listeningV4MultiCount} dialog 2-suara + ${counts.listening_v4 - listeningV4MultiCount} baris & pertanyaan)`);
+  console.log(`  - Listen+Img: ${counts.listening_visual} (${listeningVisualMultiCount} dialog 2-suara + ${counts.listening_visual - listeningVisualMultiCount} baris & pertanyaan)`);
   console.log(`TOTAL       : ${allJobs.length} file audio\n`);
 
   if (dryRun) {
@@ -1489,7 +1529,10 @@ async function main() {
             spB,
             elevenLabsApiKey,
             elevenLabsModel,
-            elevenLabsVoiceMap
+            elevenLabsVoiceMap,
+            job.category === 'listening_visual' && job.lines.length >= 5
+              ? 0.58
+              : 0.32
           );
           result = { buffer: elRes.buffer, ext: elRes.ext };
           stitchedLocally = elRes.reusedLines === job.lines.length;

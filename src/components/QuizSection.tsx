@@ -8,6 +8,7 @@ import {
   buildQuestionsForTopic,
   type QuizDialogQuestion,
   type QuizListeningQuestion,
+  type QuizListeningVisualQuestion,
   type QuizQuestion,
   type QuizQuestionType,
   type QuizStage,
@@ -28,6 +29,7 @@ import {
 } from '@/data/dictation';
 import DictationQuizRunner from './DictationQuizRunner';
 import FuriganaText from './FuriganaText';
+import ListeningVisualCanvas from './ListeningVisualCanvas';
 import QuizVisualDiagram from './QuizVisualDiagram';
 
 type QuizScreen = 'lobby' | 'unit_stages' | 'active' | 'result' | 'dictation';
@@ -84,6 +86,7 @@ function emptyTypeStats(): TypeStatsMap {
     reading: { correct: 0, total: 0 },
     image: { correct: 0, total: 0 },
     listening_v4: { correct: 0, total: 0 },
+    listening_visual: { correct: 0, total: 0 },
   };
 }
 
@@ -132,6 +135,51 @@ function buildListeningSpeechPayload(
     model: 'eleven_v4',
   };
 }
+
+function getListeningVisualSpeakers(q: QuizListeningVisualQuestion) {
+  const seed = `${q.title}|${q.lines[0]?.jp ?? ''}`;
+  return pickDialogSpeakerPair(seed);
+}
+
+function buildListeningVisualSpeechPayload(
+  q: QuizListeningVisualQuestion
+): SpeakDialogPayload {
+  const speakers = getListeningVisualSpeakers(q);
+  return {
+    id: q.uid,
+    speakers: {
+      A: speakers.A.id,
+      B: speakers.B.id,
+    },
+    lines: q.lines.map((line) => ({
+      speaker: line.speaker,
+      text: line.jp,
+    })),
+    provider: 'elevenlabs',
+  };
+}
+
+const LISTENING_VISUAL_MODE_META: Record<
+  QuizListeningVisualQuestion['mode'],
+  { badge: string; hint: string }
+> = {
+  explain_image: {
+    badge: '🖼️ Gambar Polos + Penjelasan Audio',
+    hint: 'Gambar tidak memiliki keterangan teks — dengarkan audio untuk memahami isi gambar lalu pilih jawaban.',
+  },
+  choose_image: {
+    badge: '🎧 Dengar Audio → Pilih Gambar',
+    hint: 'Dengarkan penjelasan audio, lalu pilih 1 dari 4 gambar yang paling sesuai.',
+  },
+  verify_image: {
+    badge: '⭕❌ Cek Kebenaran Gambar',
+    hint: 'Lihat gambar dan dengarkan pernyataan audio — tentukan apakah sesuai (⭕) atau tidak (❌).',
+  },
+  action_result: {
+    badge: '🧭 Instruksi Audio → Pilih Hasil',
+    hint: 'Ikuti instruksi atau perubahan dalam audio, lalu pilih gambar hasil akhirnya.',
+  },
+};
 
 export default function QuizSection({
   speakJP,
@@ -271,7 +319,10 @@ export default function QuizSection({
       setDialogActiveSlot(0);
     } else if (q.type === 'reading') {
       setReadingAnswers([null, null, null]);
-    } else if (q.type === 'listening_v4') {
+    } else if (
+      q.type === 'listening_v4' ||
+      q.type === 'listening_visual'
+    ) {
       setListeningShowTranscript(false);
     }
   };
@@ -390,7 +441,8 @@ export default function QuizSection({
       speakDialog(buildDialogSpeechPayload(q));
     } else if (
       q.type !== 'reading' &&
-      q.type !== 'listening_v4'
+      q.type !== 'listening_v4' &&
+      q.type !== 'listening_visual'
     ) {
       speakJP(q.fullJp);
     }
@@ -403,7 +455,8 @@ export default function QuizSection({
       currentQuestion.type !== 'furigana' &&
       currentQuestion.type !== 'grammar' &&
       currentQuestion.type !== 'image' &&
-      currentQuestion.type !== 'listening_v4'
+      currentQuestion.type !== 'listening_v4' &&
+      currentQuestion.type !== 'listening_visual'
     ) {
       return;
     }
@@ -568,6 +621,7 @@ export default function QuizSection({
       reading: 0,
       image: 0,
       listening_v4: 0,
+      listening_visual: 0,
     };
     for (const g of topicGroups) {
       counts.vocab += g.vocabItems ? g.vocabItems.length : 0;
@@ -578,6 +632,7 @@ export default function QuizSection({
       counts.reading += g.reading.length;
       counts.image += g.image.length;
       counts.listening_v4 += g.listeningV4.length;
+      counts.listening_visual += g.listeningVisual ? g.listeningVisual.length : 0;
     }
     return counts;
   }, [topicGroups]);
@@ -678,6 +733,7 @@ export default function QuizSection({
                     ['reading', '📖 5. Bacaan Cerita (JLPT)'],
                     ['image', '🖼️ 6. Soal Gambar (JLPT)'],
                     ['listening_v4', '🎧 7. Listening (聴解)'],
+                    ['listening_visual', '🎧🖼️ 8. Listening + Gambar'],
                   ] as const
                 )
                   .filter(([t]) => t === 'all' || availableTypes[t] > 0)
@@ -851,6 +907,11 @@ export default function QuizSection({
                       {g.listeningV4.length > 0 && (
                         <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-100">
                           🎧 {g.listeningV4.length}
+                        </span>
+                      )}
+                      {g.listeningVisual && g.listeningVisual.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-md bg-sakura-50 border border-sakura-100 text-sakura-700 font-semibold">
+                          🎧🖼️ {g.listeningVisual.length}
                         </span>
                       )}
                     </div>
@@ -1137,6 +1198,7 @@ export default function QuizSection({
                       ['reading', '📖 Cerita'],
                       ['image', '🖼️ Gambar'],
                       ['listening_v4', '🎧 Listening (eleven_v4)'],
+                      ['listening_visual', '🎧🖼️ Listen + Gambar'],
                     ] as const
                   )
                     .filter(([t]) => t === 'all' || availableTypes[t] > 0)
@@ -1307,6 +1369,12 @@ export default function QuizSection({
                             🎧 {stage.listeningV4.length} (v4)
                           </span>
                         )}
+                        {stage.listeningVisual &&
+                          stage.listeningVisual.length > 0 && (
+                            <span className="px-2 py-0.5 rounded-md bg-sakura-50 border border-sakura-100 text-sakura-700 font-semibold">
+                              🎧🖼️ {stage.listeningVisual.length}
+                            </span>
+                          )}
                       </div>
                     </div>
 
@@ -2583,6 +2651,328 @@ export default function QuizSection({
               );
             })()}
 
+            {/* TYPE 8: LISTENING + IMAGE (聴解＋絵) */}
+            {currentQuestion.type === 'listening_visual' && (() => {
+              const lvSpeakers = getListeningVisualSpeakers(currentQuestion);
+              const modeMeta = LISTENING_VISUAL_MODE_META[currentQuestion.mode];
+              const isMultiSpeaker = currentQuestion.lines.length >= 2;
+              const showScript = locked || listeningShowTranscript;
+              const isImageOptionMode =
+                (currentQuestion.mode === 'choose_image' ||
+                  currentQuestion.mode === 'action_result') &&
+                Boolean(currentQuestion.optionScenes);
+
+              const playMainAudio = () => {
+                if (isMultiSpeaker) {
+                  speakDialog(
+                    buildListeningVisualSpeechPayload(currentQuestion)
+                  );
+                } else if (currentQuestion.lines[0]) {
+                  speakJP(currentQuestion.lines[0].jp, lvSpeakers.A.id);
+                }
+              };
+
+              return (
+                <div key={currentQuestion.uid} className="space-y-4">
+                  {/* Top Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-lg bg-sakura-50 text-sakura-700 border border-sakura-200 text-xs font-bold">
+                        {modeMeta.badge}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-indigojp-50 text-indigojp-700 border border-indigojp-200 text-xs font-semibold">
+                        {currentQuestion.title}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setListeningShowFurigana((v) => !v)}
+                        className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                          listeningShowFurigana
+                            ? 'bg-indigojp-50 text-indigojp-700 border-indigojp-200'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        あ Furigana: {listeningShowFurigana ? 'ON' : 'OFF'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setListeningShowTranslation((v) => !v)}
+                        className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                          listeningShowTranslation
+                            ? 'bg-sakura-50 text-sakura-700 border-sakura-200'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        🇮🇩 Arti: {listeningShowTranslation ? 'ON' : 'OFF'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Audio Player Panel */}
+                  <div className="rounded-2xl bg-gradient-to-br from-indigojp-900 to-indigojp-800 text-white p-5 md:p-6 space-y-3.5 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-indigojp-200">
+                        Listening + Gambar (JLPT {levelLabel})
+                      </span>
+                      <div className="flex items-center gap-1.5 text-xs">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/15 font-semibold">
+                          {isMultiSpeaker ? 'A' : 'Narator'}: {lvSpeakers.A.emoji}{' '}
+                          {lvSpeakers.A.shortLabel}
+                        </span>
+                        {isMultiSpeaker && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-white/15 font-semibold">
+                            B: {lvSpeakers.B.emoji} {lvSpeakers.B.shortLabel}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="text-sm sm:text-base text-indigojp-100 leading-relaxed">
+                      {currentQuestion.situation}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={playMainAudio}
+                        className="px-5 py-3 rounded-xl bg-sakura-600 hover:bg-sakura-500 text-white text-sm md:text-base font-bold shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
+                      >
+                        <span>🎧</span>
+                        <span>
+                          {isMultiSpeaker
+                            ? 'Putar Audio Percakapan (2 Suara)'
+                            : 'Putar Audio Penjelasan'}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => speakJP(currentQuestion.questionJp)}
+                        className="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        🔊 Dengar Pertanyaan
+                      </button>
+                      {!locked && (
+                        <button
+                          type="button"
+                          onClick={() => setListeningShowTranscript((v) => !v)}
+                          className="ml-auto px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-indigojp-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                        >
+                          {listeningShowTranscript
+                            ? '🙈 Sembunyikan Transkrip'
+                            : '📝 Intip Transkrip'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Collapsible Transcript */}
+                  {showScript && (
+                    <div className="space-y-2.5 bg-slate-50/90 border border-slate-200 rounded-2xl p-4 md:p-5">
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Transkrip Audio
+                      </div>
+                      {currentQuestion.lines.map((line, lineIdx) => {
+                        const isA = line.speaker === 'A';
+                        const lineVoice = isA
+                          ? lvSpeakers.A.id
+                          : lvSpeakers.B.id;
+                        return (
+                          <div
+                            key={`${currentQuestion.uid}-lv-line-${lineIdx}`}
+                            className="flex items-start gap-3"
+                          >
+                            <span
+                              className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
+                                isA
+                                  ? 'bg-indigojp-700 text-white'
+                                  : 'bg-sakura-600 text-white'
+                              }`}
+                            >
+                              {line.speaker}
+                            </span>
+                            <div className="flex-1 bg-white rounded-xl border border-slate-200/80 px-4 py-3 space-y-1">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="font-jp text-base sm:text-lg font-medium text-slate-900 leading-relaxed flex-1">
+                                  <FuriganaText
+                                    text={line.jp}
+                                    forceShow={listeningShowFurigana}
+                                  />
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => speakJP(line.jp, lineVoice)}
+                                  className="shrink-0 w-8 h-8 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-500 hover:text-indigojp-700 border border-slate-200 flex items-center justify-center text-sm transition-colors cursor-pointer"
+                                >
+                                  🔊
+                                </button>
+                              </div>
+                              {(locked || listeningShowTranslation) && (
+                                <div className="text-xs sm:text-sm text-slate-500 pt-1 border-t border-slate-100">
+                                  {line.id}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Main Label-Free Image (for explain_image / verify_image) */}
+                  {currentQuestion.scene && (
+                    <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-2">
+                      <div className="text-center text-[11px] font-semibold text-slate-400">
+                        {modeMeta.hint}
+                      </div>
+                      <ListeningVisualCanvas scene={currentQuestion.scene} />
+                    </div>
+                  )}
+
+                  {/* Question Box */}
+                  <div className="rounded-2xl bg-white border border-slate-200 p-4 md:p-5 space-y-1.5">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="font-jp text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-relaxed">
+                        <FuriganaText
+                          text={currentQuestion.questionJp}
+                          forceShow={listeningShowFurigana}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => speakJP(currentQuestion.questionJp)}
+                        className="shrink-0 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-indigojp-50 text-slate-600 hover:text-indigojp-700 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        🔊 Soal
+                      </button>
+                    </div>
+                    {listeningShowTranslation && (
+                      <div className="text-sm text-slate-500">
+                        {currentQuestion.questionId}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Options Area */}
+                  {isImageOptionMode && currentQuestion.optionScenes ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4">
+                      {currentQuestion.optionScenes.map((optScene, cIdx) => {
+                        let cardStyle =
+                          'bg-white border-slate-200 hover:border-indigojp-400 hover:bg-indigojp-50/30';
+                        if (locked) {
+                          if (cIdx === currentQuestion.answerIdx) {
+                            cardStyle =
+                              'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-200';
+                          } else if (cIdx === selectedChoiceIdx) {
+                            cardStyle =
+                              'bg-sakura-50 border-sakura-500 ring-2 ring-sakura-200';
+                          } else {
+                            cardStyle =
+                              'bg-slate-50 border-slate-200 opacity-65';
+                          }
+                        }
+                        return (
+                          <button
+                            key={`${currentQuestion.uid}-imgopt-${cIdx}`}
+                            type="button"
+                            disabled={locked}
+                            onClick={() => handleChoiceAnswer(cIdx)}
+                            className={`p-3 sm:p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer disabled:cursor-default space-y-2.5 ${cardStyle}`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="w-7 h-7 rounded-lg bg-indigojp-700 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                {String.fromCharCode(65 + cIdx)}
+                              </span>
+                              {locked && (
+                                <span className="text-xs font-bold text-slate-700 truncate">
+                                  {cIdx === currentQuestion.answerIdx
+                                    ? '✓ Benar'
+                                    : cIdx === selectedChoiceIdx
+                                      ? '✗ Pilihanmu'
+                                      : ''}
+                                </span>
+                              )}
+                            </div>
+                            <ListeningVisualCanvas scene={optScene} compact />
+                            {locked && (
+                              <div className="pt-1 border-t border-slate-200/70 space-y-0.5">
+                                <div className="font-jp text-xs sm:text-sm font-bold text-slate-800">
+                                  <FuriganaText
+                                    text={currentQuestion.options[cIdx] ?? ''}
+                                    forceShow={listeningShowFurigana}
+                                  />
+                                </div>
+                                {currentQuestion.optionsId[cIdx] && (
+                                  <div className="text-[11px] sm:text-xs text-slate-500">
+                                    {currentQuestion.optionsId[cIdx]}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div
+                      className={`grid grid-cols-1 ${
+                        currentQuestion.mode === 'verify_image'
+                          ? 'sm:grid-cols-2'
+                          : 'sm:grid-cols-2'
+                      } gap-3 md:gap-4`}
+                    >
+                      {currentQuestion.options.map((opt, cIdx) => {
+                        let btnStyle =
+                          'bg-white border-slate-200 hover:border-indigojp-400 hover:bg-indigojp-50/40 text-slate-900';
+                        if (locked) {
+                          if (cIdx === currentQuestion.answerIdx) {
+                            btnStyle =
+                              'bg-emerald-50 border-emerald-500 text-emerald-800 ring-1 ring-emerald-200';
+                          } else if (cIdx === selectedChoiceIdx) {
+                            btnStyle =
+                              'bg-sakura-50 border-sakura-500 text-sakura-700';
+                          } else {
+                            btnStyle =
+                              'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                          }
+                        }
+                        return (
+                          <button
+                            key={`${currentQuestion.uid}-lvopt-${cIdx}`}
+                            type="button"
+                            disabled={locked}
+                            onClick={() => handleChoiceAnswer(cIdx)}
+                            className={`p-4 md:p-5 rounded-2xl border-2 text-left transition-all cursor-pointer disabled:cursor-default ${btnStyle}`}
+                          >
+                            <div className="flex items-start gap-3">
+                              <span className="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                {String.fromCharCode(65 + cIdx)}
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="font-jp text-base sm:text-lg md:text-xl font-bold leading-snug">
+                                  <FuriganaText
+                                    text={opt}
+                                    forceShow={listeningShowFurigana}
+                                  />
+                                </div>
+                                {(listeningShowTranslation || locked) &&
+                                  currentQuestion.optionsId[cIdx] && (
+                                    <div className="text-xs sm:text-sm text-slate-500 mt-1">
+                                      {currentQuestion.optionsId[cIdx]}
+                                    </div>
+                                  )}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
             {/* Shared Feedback & Explanation Box */}
             {locked && lastIsCorrect !== null && (
               <div
@@ -2644,6 +3034,20 @@ export default function QuizSection({
                             speakDialog(
                               buildListeningSpeechPayload(currentQuestion)
                             );
+                          } else if (
+                            currentQuestion.type === 'listening_visual'
+                          ) {
+                            if (currentQuestion.lines.length >= 2) {
+                              speakDialog(
+                                buildListeningVisualSpeechPayload(
+                                  currentQuestion
+                                )
+                              );
+                            } else if (currentQuestion.lines[0]) {
+                              const lvSp =
+                                getListeningVisualSpeakers(currentQuestion);
+                              speakJP(currentQuestion.lines[0].jp, lvSp.A.id);
+                            }
                           } else {
                             speakJP(currentQuestion.fullJp);
                           }
@@ -2651,7 +3055,9 @@ export default function QuizSection({
                         className="px-3.5 py-2 rounded-xl bg-white hover:bg-indigojp-50 text-indigojp-700 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                       >
                         {currentQuestion.type === 'dialog' ||
-                        currentQuestion.type === 'listening_v4'
+                        currentQuestion.type === 'listening_v4' ||
+                        (currentQuestion.type === 'listening_visual' &&
+                          currentQuestion.lines.length >= 2)
                           ? '🔊 Dengar Dialog (2 Suara)'
                           : '🔊 Dengar Kalimat'}
                       </button>
